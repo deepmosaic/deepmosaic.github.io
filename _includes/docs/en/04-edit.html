@@ -1,7 +1,7 @@
 {%- comment -%}
 source: _includes/docs/04-edit.html
 hash:
-  edit-overview: a6eeaec08c90adfb
+  edit-overview: 36af245feabf9212
   edit-player: 69de7b7ca32fdce8
   edit-zoom: feda739f7e19206f
   edit-bbox: 3c929e61f83cce2e
@@ -35,7 +35,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Header (right)</div>
-        <div class="kv-val">The Open folder / <a href="#edit-persons">Person gallery</a> / <a href="#premiere">Import into Premiere Pro</a> / Multi-window / <a href="#edit-encode">Export</a> buttons and the save status. While the same project is open in two or more windows, a link switch also appears to the right of "Multi-window" ("Editing in multiple windows" below). Check the export queue under "<a href="#queue">Queue</a>" in the menu bar</div>
+        <div class="kv-val">The Open folder / <a href="#edit-persons">Person gallery</a> / <a href="#premiere">Import into Premiere Pro</a> / Multi-window / <a href="#edit-encode">Export</a> buttons and the save status. In added windows, a link switch also appears to the right of "Multi-window" ("Editing in multiple windows" below). Check the export queue under "<a href="#queue">Queue</a>" in the menu bar</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Save status</div>
@@ -72,7 +72,7 @@ hash:
       <li>When you change boxes, mosaic settings, or the timeline in any window, the change is reflected in the other windows as soon as the operation is finished (for example, when you release the mouse button; about 0.1 seconds). Changes in the middle of a drag aren't reflected</li>
       <li>The <kbd>Ctrl+Z</kbd> history (<kbd>Ctrl+Shift+Z</kbd> for timeline editing) is shared by all windows. Pressing it in any window undoes the last operation in that history (including operations made in other windows), and the result is reflected in all windows. In a window opened later, you can't undo operations made before it opened</li>
       <li>The playback position, zoom, selected box, preview toggle (boxes / mosaic preview), and playback speed are separate for each window</li>
-      <li>While the project is open in two or more windows, a link switch appears to the right of "Multi-window" (hovering over it shows "Link with the main window"). Windows with the switch turned on stay on the same frame when you step frames, seek, or use the wheel, and play together when you press <kbd>Space</kbd> (sound comes only from the window where playback started; during playback they can be off by 1 to 2 frames, and they line up again when you stop). The switch is off by default, and windows with it off don't move. Linking pauses during the trim preview and in tracking mode</li>
+      <li>In an added window, a link switch appears to the right of "Multi-window" (hovering over it shows "Link with the main window"). The switch appears only while the main window has the same project open, and the main window itself has no switch. When you turn the switch on, that window moves to the main window's playback position. After that, stepping frames, seeking, or using the wheel in either window keeps both on the same frame, and pressing <kbd>Space</kbd> plays them together (you don't need to do anything in the main window; sound comes only from the window where playback started; during playback they can be off by 1 to 2 frames, and they line up again when you stop). If the switch is on in more than one window, all of them stay on the same frame through the main window. The switch is off by default, and windows with it off don't move. While the main window is back on the home screen or has another project open, linking pauses (the switch is hidden and stays on), and it resumes when you open the same project again in the main window. Linking also pauses during the trim preview and in tracking mode</li>
       <li>If operations in two windows hit the same part at almost the same time (within about 0.1 seconds), the operation that arrived later is undone as a whole, and "Your last change was undone because it overlapped with a change in another window." is shown</li>
       <li><a href="#edit-encode">Export</a> includes the latest edits made in the other windows. When you press "Regroup people" in the <a href="#edit-persons">Person gallery</a>, the other windows can't be used until the processing finishes, and then they reload automatically and return to their playback positions (the <kbd>Ctrl+Z</kbd> history is cleared in every window)</li>
       <li><a href="#edit-track">Tracking</a> runs in only one window at a time. If you start tracking in another window, tracking in the previous window stops</li>
