@@ -2,7 +2,7 @@
 # tiers は ja の tiers[].code をキーにし、ja の tier が持つ文の欄だけを持つ。
 # 円の記号はデータに書かない (currency_prefix / currency_suffix で付ける)。ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/plans.yml"
-_source_hash: "bd05a32588d337d971d2b97f7916f1ab505e64aae322a678cadbbbc163543d8b"
+_source_hash: "3ea803552b07bbaa41d7274e1adc06f6c8d48acfb22a93f9a5bd0df4118eb87e"
 tax_note: "未稅"
 rollout_note: ""
 currency_prefix: ""
@@ -43,6 +43,8 @@ tiers:
     subscribe_label: "訂閱"
   enterprise:
     summary: "適合製作公司與後製公司。從 1 個帳號起。"
+    price_unit: "/ 帳號 / 月"
+    price_note: "+ 維護管理費用 / 月"
     quote_label: "個別報價"
     quote_note: "將依使用規模與運用方式個別說明"
     specs:

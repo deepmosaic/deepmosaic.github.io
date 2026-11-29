@@ -112,7 +112,7 @@
   // 月間の消費時間
   const hoursPerMonth = $derived(videos * lengthH);
 
-  // お見積りのプラン (Enterprise) は金額の代わりにお見積りの案内を出す (quote: true、cost: null)。料金カードの「お見積り」と揃える
+  // お見積りのプラン (Enterprise) は金額の代わりにお見積りの案内を出す (quote: true、cost: null)。維持管理費用がお見積りなので費用を試算しない
   const best = $derived(roiFit(tiers, hoursPerMonth));
   const isQuote = $derived(best !== null && best.quote);
   const breakdown = $derived(best && !best.quote ? planBreakdown(best.tier, hoursPerMonth, lang) : '');

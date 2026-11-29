@@ -1,10 +1,10 @@
-// プランの金額の欄の有無 (お見積りのプランと public が false のプランは持たない) の仕様テスト。
+// プランの金額の欄の有無 (public が false のプランは持たない) の仕様テスト。
 //
 //   node --test src/lib/plan-visibility.test.js
 //
-//   - 金額を出すプラン = 公開 (`public: true`) で、お見積り (`quote_label`) でないもの。
-//   - それ以外のプランは `_data/plans.yml` に金額の欄 (price・price_display・price_incl_display・price_unit) を持たない。
-//   - 試算の部品に渡すプラン (`roiTiers`) と試算の結果 (`roiFit`) は、金額の欄の有無で変わらない。
+//   - 金額を出すプラン = 公開 (`public: true`) のもの。お見積りで契約するプラン (`quote_label`) も料金カードに金額を出す。
+//   - public が false のプランは `_data/plans.yml` に金額の欄 (price・price_display・price_incl_display・price_unit) を持たない。
+//   - 試算の部品に渡すプラン (`roiTiers`) と試算の結果 (`roiFit`) は、お見積りのプランの金額の欄の有無で変わらない。
 //   - 出力 (_site) の data-plans の検査は scripts/i18n/checks/plan-visibility.mjs (check-site)。ここでは純ロジックを見る。
 //   - `_site` は読まない。
 
@@ -27,18 +27,17 @@ const island = (tiers) => `<div data-island="roi"\n         data-plans='${JSON.s
 
 // ── データ ──────────────────────────────────────────────────────────
 
-test('showsPrice: 公開でお見積りでないプランだけが金額を出す', () => {
+test('showsPrice: 公開のプランだけが金額を出す (お見積りのプランも出す)', () => {
 	assert.equal(showsPrice({ public: true }), true)
-	assert.equal(showsPrice({ public: true, quote_label: '' }), true)
-	assert.equal(showsPrice({ public: true, quote_label: 'お見積り' }), false)
+	assert.equal(showsPrice({ public: true, quote_label: 'お見積り' }), true)
 	assert.equal(showsPrice({ public: false }), false)
 	assert.equal(showsPrice({}), false, 'public が無いものは公開として扱わない')
 })
 
-test('plans.yml: 金額を出すプランは Free と Light', () => {
+test('plans.yml: 金額を出すプランは Free と HOBBY と Enterprise', () => {
 	assert.deepEqual(
 		TIERS.filter(showsPrice).map((t) => t.code),
-		['free', 'light'],
+		['free', 'light', 'enterprise'],
 	)
 	for (const t of TIERS.filter(showsPrice)) {
 		assert.equal(typeof t.price, 'number', `${t.code}: price が無い`)
@@ -46,9 +45,9 @@ test('plans.yml: 金額を出すプランは Free と Light', () => {
 	}
 })
 
-test('plans.yml: お見積りのプランと public が false のプランは金額の欄を持たない', () => {
+test('plans.yml: public が false のプランは金額の欄を持たない', () => {
 	const noPrice = TIERS.filter((t) => !showsPrice(t))
-	assert.deepEqual(noPrice.map((t) => t.code), ['pro', 'enterprise'], '陽性対照: 金額の欄の無いプランが読めていない')
+	assert.deepEqual(noPrice.map((t) => t.code), ['pro'], '陽性対照: 金額の欄の無いプランが読めていない')
 	for (const t of noPrice) {
 		for (const k of PRICE_KEYS) assert.ok(!(k in t), `${t.code}: ${k} が残っている`)
 	}
@@ -82,13 +81,16 @@ test('roiFit: 試算の結果は 5 時間まで HOBBY、超えたら Enterprise 
 })
 
 test('roiFit: お見積りのプランに金額の欄があっても無くても結果は同じ', () => {
-	const ent = byCode('enterprise')
-	const withPrice = publicTiers.map((t) => (t.code === 'enterprise' ? { ...ent, price: 1, price_display: '1' } : t))
+	const withoutPrice = publicTiers.map((t) =>
+		t.code === 'enterprise' ? Object.fromEntries(Object.entries(t).filter(([k]) => !PRICE_KEYS.includes(k))) : t,
+	)
+	assert.equal(byCode('enterprise').price, 8000, '陽性対照: Enterprise の金額の欄が読めていない')
+	assert.ok(!('price' in withoutPrice.find((t) => t.code === 'enterprise')))
 	const summary = (fit) => fit && { code: fit.tier.code, cost: fit.cost, quote: fit.quote }
 	for (let h = 0.5; h <= 60; h += 0.5) {
-		assert.deepEqual(summary(roiFit(roiTiers(withPrice), h)), summary(roiFit(roiTiers(publicTiers), h)), `${h} 時間`)
+		assert.deepEqual(summary(roiFit(roiTiers(publicTiers), h)), summary(roiFit(roiTiers(withoutPrice), h)), `${h} 時間`)
 	}
-	assert.deepEqual(roiTiers(withPrice).map((t) => t.code), ['light', 'enterprise'])
+	assert.deepEqual(roiTiers(withoutPrice).map((t) => t.code), ['light', 'enterprise'])
 })
 
 // ── 出力の検査 (check-site のモジュール) ────────────────────────────
@@ -100,19 +102,16 @@ test('findPlanData: data-plans の JSON を読み、実体参照を戻す', () =
 	assert.throws(() => findPlanData(`<div data-plans='[{'></div>`), /data-plans/)
 })
 
-test('planDataErrors: 公開で金額を出すプランと、金額の欄の無いお見積りのプランは通す (陽性対照)', () => {
+test('planDataErrors: 公開のプランは金額の欄があっても無くても通す (陽性対照)', () => {
 	const ok = [
 		{ code: 'light', public: true, price: 100, price_display: '100', price_unit: '/ 月' },
-		{ code: 'enterprise', public: true, quote_label: 'お見積り', included_hours: 20 },
+		{ code: 'enterprise', public: true, quote_label: 'お見積り', price: 8000, price_display: '8,000', included_hours: 20 },
+		{ code: 'other', public: true, quote_label: 'お見積り', included_hours: 20 },
 	]
 	assert.deepEqual(planDataErrors(island(ok)), [])
 })
 
-test('planDataErrors: お見積りのプランの金額の欄と、public が false のプランを止める (陰性対照)', () => {
-	for (const k of PRICE_KEYS) {
-		const bad = [{ code: 'enterprise', public: true, quote_label: 'お見積り', [k]: 1 }]
-		assert.equal(planDataErrors(island(bad)).length, 1, k)
-	}
+test('planDataErrors: public が false のプランと配列でない値を止める (陰性対照)', () => {
 	assert.equal(planDataErrors(island([{ code: 'pro', public: false }])).length, 1)
 	assert.equal(planDataErrors(island([{ code: 'x' }])).length, 1, 'public の無いプラン')
 	assert.equal(planDataErrors(`<div data-plans='{"code":"x"}'></div>`).length, 1, '配列でない')
@@ -121,12 +120,12 @@ test('planDataErrors: お見積りのプランの金額の欄と、public が fa
 test('check: 全ページの data-plans を見て、ページのパスを添えて返す', () => {
 	const pages = {
 		'index.html': island([{ code: 'light', public: true, price: 100 }]),
-		'en/index.html': island([{ code: 'enterprise', public: true, quote_label: 'Quote', price: 1 }]),
+		'en/index.html': island([{ code: 'pro', public: false, price: 1 }]),
 		'spec/index.html': '<p>なし</p>',
 	}
 	const ctx = { listHtml: () => Object.keys(pages).sort(), read: (rel) => pages[rel] }
 	const errors = check(ctx)
 	assert.equal(errors.length, 1)
 	assert.match(errors[0], /^en\/index\.html: /)
-	assert.match(errors[0], /enterprise/)
+	assert.match(errors[0], /pro/)
 })

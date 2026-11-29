@@ -3,11 +3,13 @@
 //   node --test src/lib/site-copy-current-pricing.test.js
 //
 //   今の料金: 公開しているのは HOBBY (tier の id は `light`) だけ (1 アカウント 1 本まで・合計 月 5 時間)。Pro は新規の受付を終了 (契約中の人はそのまま)。
-//   Enterprise はお見積り (アカウント数 × 20 時間をプール共有・月ごとの請求書払い)。
+//   Enterprise はアカウント単価 + 維持管理費用でお見積り (アカウント数 × 20 時間をプール共有・月ごとの請求書払い)。
+//   Enterprise の単価・単位・維持管理費用の注記を出すのは料金カード (plans.yml の enterprise の金額の欄) だけ。
 //
 //   - docs (日本語だけ) の見える文で、Premiere Pro 以外の「Pro」は `02-account.html` の #plan の案内の 1 か所だけ。
 //   - docs と docs 以外の公開ページ (ja / en / zh-tw) に、今の料金と合わない語 (Enterprise に付いた金額・アカウント単位の価格・
-//     plans.yml に無い契約の本数や月の時間・プランの数) が無い。データとして残す plans.yml の pro の tier だけは除く。
+//     plans.yml に無い契約の本数や月の時間・プランの数) が無い。データとして残す plans.yml の pro の tier と、料金カードに出す
+//     enterprise の金額の欄だけは除く。
 //   - 通貨の付いた金額 (¥1,234・1,234円・1,234 日圓) は、金額を出すプランの価格・税込額とその契約本数ぶん、と資本金だけ。
 //
 // `_site` は読まない (ビルド出力の検査は e2e/docs-plans.spec.ts)。
@@ -105,7 +107,7 @@ const CAPITAL = '1,000,000';
 /** 許す金額: 金額を出すプランの価格・税込額と、その契約本数ぶんの合計 */
 function allowedAmounts() {
   const out = new Set([CAPITAL]);
-  for (const t of loadTiers().filter((x) => x.public === true && !x.quote_label && x.price > 0)) {
+  for (const t of loadTiers().filter((x) => x.public === true && x.price > 0)) {
     out.add(t.price_display);
     if (t.price_incl_display) out.add(t.price_incl_display);
     for (let n = 1; n <= (t.max_contracts ?? 1); n += 1) out.add(formatYen(t.price * n).slice(1));
@@ -335,7 +337,10 @@ function publicFiles() {
   return [...new Set(files)];
 }
 
-/** `_data/plans.yml`: pro の tier の範囲を落とす (込み時間の突き合わせのため残すデータ) */
+/**
+ * `_data/plans.yml`: pro の tier の範囲 (込み時間の突き合わせのため残すデータ) と、
+ * 料金カードに出す enterprise のアカウント単価の単位・維持管理費用の注記の行を落とす
+ */
 function dropPlansYmlData(src) {
   const lines = src.split('\n');
   const out = [];
@@ -345,6 +350,7 @@ function dropPlansYmlData(src) {
     if (m) tier = m[1];
     else if (/^\S/.test(line)) tier = null;
     if (tier === 'pro') continue;
+    if (tier === 'enterprise' && /^ {4}price_(unit|note):/.test(line)) continue;
     out.push(line);
   }
   return out.join('\n');

@@ -5,8 +5,8 @@
 // Node 組み込みの test runner のみを使う (vitest / jsdom を持ち込まない)。
 // プラン定義は **実際の `_data/plans.yml` を読む** ので、料金を変えたらここが落ちる
 // = サイトの表示と計算機が食い違ったまま公開されることがない。
-// お見積りのプラン (Enterprise) と public が false のプラン (Pro) は plans.yml に金額を持たないので、計算の規則は
-// 実データの込み時間・契約本数に仮の単価 (TEST_PRICE) を足した写しで確かめる。
+// public が false のプラン (Pro) は plans.yml に金額を持たないので、計算の規則は Pro と Enterprise の
+// 実データの込み時間・契約本数に仮の単価 (TEST_PRICE) を置いた写しで確かめる。
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,7 +42,7 @@ const byCode = (code) => {
 
 /** 計算の規則を確かめるための仮の単価。実在の単価ではない */
 const TEST_PRICE = { pro: 7000, enterprise: 4000 };
-/** plans.yml の pro / enterprise に仮の単価を足した写し */
+/** plans.yml の pro / enterprise に仮の単価を置いた写し */
 const PRO = { ...byCode('pro'), price: TEST_PRICE.pro };
 const ENT = { ...byCode('enterprise'), price: TEST_PRICE.enterprise };
 /** 計算の規則を確かめる有料プランの並び (plans.yml の順) */
@@ -74,8 +74,8 @@ test('計算に使う全フィールドが読めている (取りこぼしの検
       assert.notEqual(tier[key], undefined, `${tier.code}: ${key} が undefined`);
     }
   }
-  // 金額を出すプラン (公開でお見積りでない) は price を持つ
-  for (const tier of TIERS.filter((t) => t.public === true && !t.quote_label)) {
+  // 金額を出すプラン (公開のプラン) は price を持つ
+  for (const tier of TIERS.filter((t) => t.public === true)) {
     assert.equal(typeof tier.price, 'number', `${tier.code}: price が読めていない`);
   }
   // pooled プランは min_seats が無いとアカウント数を計算できない
@@ -97,16 +97,18 @@ test('料金と込み時間が料金カードの値と一致する', () => {
   assert.equal(byCode('free').included_hours, 2);
 });
 
-test('Enterprise はお見積りの表示を持ち、金額の欄と price_note を持たない', () => {
-  // 料金カードは金額の代わりに「お見積り」を出すカード (`_includes/pricing-cards.html` の `quote_label` 分岐)。
+test('Enterprise はアカウント単価と維持管理費用の注記を持ち、お見積りで契約するプランである', () => {
+  // 料金カードは金額・単位・税と、その直下に price_note を出す (`_includes/pricing-cards.html`)。
   const ent = byCode('enterprise');
+  assert.equal(ent.price, 8000);
+  assert.equal(ent.price_display, '8,000');
+  assert.equal(ent.price_incl_display, '8,800');
+  assert.equal(ent.price_unit, '/ アカウント・月');
+  assert.equal(ent.price_note, '+ 維持管理費用 / 月');
+  // ROI 計算機・JSON-LD・llms-full.txt はお見積りで契約するプランとして扱う
   for (const key of ['quote_label', 'quote_note']) {
     assert.equal(typeof ent[key], 'string', `enterprise.${key} が読めていない`);
     assert.ok(ent[key].trim().length > 0, `enterprise.${key} が空`);
-  }
-  assert.equal(ent.price_note, undefined, 'enterprise.price_note が残っている');
-  for (const key of ['price', 'price_display', 'price_incl_display', 'price_unit']) {
-    assert.ok(!(key in ent), `enterprise.${key} が残っている`);
   }
 
   // ⚠️ CTA (「導入について相談する」/ `/enterprise/inquiry/`) はここでは検査できない。
@@ -114,7 +116,7 @@ test('Enterprise はお見積りの表示を持ち、金額の欄と price_note 
   //    相談導線が静かに消えないことは **ビルド出力への CI grep** が固定する —
   //    `.github/workflows/jekyll.yml` の `Verify build output`:
   //      grep -q 'href="/enterprise/inquiry/"' _site/price/index.html
-  //      grep -q 'お見積り'                     _site/price/index.html (と quote_note の文)
+  //      grep -q '+ 維持管理費用 / 月'          _site/price/index.html (と単位の / アカウント・月)
 });
 
 test('無料トライアルはどのプランにも設けない', () => {
@@ -314,7 +316,7 @@ test('/price/ の meta description が plans.yml の金額と一致している'
   const light = byCode('light');
   assert.ok(line.includes(light.price_display), `description に Light の金額 ${light.price_display} が無い (plans.yml と乖離)`);
   // 桁区切りの数 (金額) は金額を出すプランの価格・税込額だけ
-  const shown = TIERS.filter((t) => t.public === true && !t.quote_label).flatMap((t) => [t.price_display, t.price_incl_display]);
+  const shown = TIERS.filter((t) => t.public === true).flatMap((t) => [t.price_display, t.price_incl_display]);
   const amounts = line.match(/\d{1,3}(?:,\d{3})+/g) ?? [];
   assert.ok(amounts.length > 0, '陽性対照: description の金額が読めていない');
   for (const a of amounts) assert.ok(shown.includes(a), `description にカードに無い金額 ${a} がある`);

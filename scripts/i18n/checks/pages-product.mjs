@@ -2,7 +2,7 @@
 //
 //   - 8 ページが存在し、`<html lang>` が言語と一致する (en / zh-Hant-TW)。
 //   - 料金 (`/en/price/`・`/zh-tw/price/`): `data-dl` があり値の集合が ja の `_site/price/index.html` と同じ、導入相談 (`/<lang>/enterprise/inquiry/`) への
-//     リンクがある (ja の CI の「導入相談の導線」と同じ役割)、Enterprise のお見積りの表示 (l10n plans の enterprise の `quote_label` / `quote_note`) がある。
+//     リンクがある (ja の CI の「導入相談の導線」と同じ役割)、Enterprise の維持管理費用の注記 (l10n plans の enterprise の `price_note`) がある。
 //     zh-tw に `¥` が無く `日圓` がある。
 //   - 動作環境 (`/en/spec/`・`/zh-tw/spec/`): `data-dl` がある、kv-table の行 (`class="kv-row`) の数が ja の `/spec/` と同じ。
 //   - 申し込み (`/en/subscribe/`・`/zh-tw/subscribe/`): 申し込みのボタン (`?checkout=` を含む href) はすべて Web 版の表示言語のパラメータ
@@ -101,11 +101,9 @@ function checkPrice(ctx, rel, html, ja, dir) {
 	}
 	if (!html.includes(`href="/${dir}/enterprise/inquiry/"`)) errors.push(`${rel}: 導入相談 (/${dir}/enterprise/inquiry/) へのリンクが無い`)
 	const plans = readRoot(ctx, `_data/l10n/${dir}/plans.yml`)
-	for (const key of ['quote_label', 'quote_note']) {
-		const text = plans === null ? null : yamlScalar(plans, key)
-		if (!text) errors.push(`${rel}: _data/l10n/${dir}/plans.yml の ${key} を読めない`)
-		else if (!decode(html).includes(text)) errors.push(`${rel}: Enterprise のお見積りの表示 (${key}「${text}」) が無い`)
-	}
+	const note = plans === null ? null : yamlScalar(plans, 'price_note')
+	if (!note) errors.push(`${rel}: _data/l10n/${dir}/plans.yml の price_note を読めない`)
+	else if (!decode(html).includes(note)) errors.push(`${rel}: Enterprise の維持管理費用の注記 (price_note「${note}」) が無い`)
 	if (dir === 'zh-tw') {
 		if (/[¥￥]|&yen;|&#165;|&#xa5;/i.test(html)) errors.push(`${rel}: ¥ がある (zh-tw は「日圓」)`)
 		if (!html.includes('日圓')) errors.push(`${rel}: 日圓 が無い`)

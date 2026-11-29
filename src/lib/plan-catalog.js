@@ -20,7 +20,7 @@
 //   plans.yml `min_seats`          ⇔ カタログ `min_seats`
 //   plans.yml `free_window_days`   ⇔ カタログ `free_window_days` (無料プランだけ)
 //
-// public が false のプランとお見積りのプランは plans.yml に月額を持たないので、月額は突き合わせない。
+// public が false のプランは plans.yml に月額を持たないので、月額は突き合わせない。
 //
 // **比較は「分」で行う。** 時間に割ってから比べると 300 / 60 のように割り切れない値
 // (例: 90 分) で浮動小数の誤差が入り、一致しているのに落ちる / 逆に見逃す。
@@ -163,7 +163,7 @@ export function diffPlanCatalog(tiers, plans) {
       siteIncludedMinutes(tier),
       catalogIncludedMinutes(plan),
     );
-    // public が false のプランとお見積りのプランは plans.yml に月額を持たないので、月額だけは突き合わせない
+    // public が false のプランは plans.yml に月額を持たないので、月額だけは突き合わせない
     if (showsPrice(tier) || tier.price !== undefined) {
       compareField(
         out,

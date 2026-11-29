@@ -319,7 +319,7 @@ for (const lang of LANGS) {
 		assert.deepEqual(Object.keys(tiers.free).sort(), ['bullets', 'summary'])
 		assert.deepEqual(Object.keys(tiers.light).sort(), ['cta_label', 'price_unit', 'specs', 'subscribe_label', 'summary'])
 		assert.deepEqual(Object.keys(tiers.pro).sort(), ['cta_label', 'specs', 'subscribe_label', 'summary'])
-		assert.deepEqual(Object.keys(tiers.enterprise).sort(), ['cta_label', 'note', 'note_title', 'quote_label', 'quote_note', 'specs', 'summary'])
+		assert.deepEqual(Object.keys(tiers.enterprise).sort(), ['cta_label', 'note', 'note_title', 'price_note', 'price_unit', 'quote_label', 'quote_note', 'specs', 'summary'])
 	})
 
 	test(`plans (${lang}): 込み時間の数字が ja の値と同じ (訳で数字を変えない)`, () => {

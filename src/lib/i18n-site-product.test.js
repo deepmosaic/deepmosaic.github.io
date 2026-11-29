@@ -307,9 +307,7 @@ function yamlList(rel, key) {
 
 function model(lang) {
 	const L = lang === 'ja' ? null : lang
-	const quote = L
-		? [yamlScalar(`_data/l10n/${L}/plans.yml`, 'quote_label'), yamlScalar(`_data/l10n/${L}/plans.yml`, 'quote_note')]
-		: ['お見積り', 'ご利用規模・運用形態に応じて個別にご案内します']
+	const priceNote = L ? yamlScalar(`_data/l10n/${L}/plans.yml`, 'price_note') : '+ 維持管理費用 / 月'
 	const yen = lang === 'zh-tw' ? '2,980 日圓' : '¥2,980'
 	const pre = L ? `/${L}` : ''
 	// 英中の申し込みのボタンは Web 版の表示言語のパラメータを後ろに付ける (HTML では &amp;)
@@ -323,7 +321,7 @@ function model(lang) {
 	const word = { ja: 'かける', en: 'Deepmosaic is software that adds mosaic', 'zh-tw': 'Deepmosaic 是加上馬賽克的軟體' }[lang]
 	const ld = '<script type="application/ld+json">{"@type": "FAQPage", "mainEntity": [{"@type": "Question"}, {"@type": "Question"}]}</script>\n'
 	return {
-		price: page(HTML_LANG[lang], '', `<p>${yen}</p><p>${quote[0]}</p><p>${quote[1]}</p><a href="${pre}/enterprise/inquiry/">x</a><a href="https://apps.microsoft.com/detail/9PDKMKWHN9RW" data-dl="pricing-free">d</a><a data-dl="cta">c</a>`),
+		price: page(HTML_LANG[lang], '', `<p>${yen}</p><p>${priceNote}</p><a href="${pre}/enterprise/inquiry/">x</a><a href="https://apps.microsoft.com/detail/9PDKMKWHN9RW" data-dl="pricing-free">d</a><a data-dl="cta">c</a>`),
 		spec: page(HTML_LANG[lang], '', `${kv}<a data-dl="cta">c</a>`),
 		subscribe: page(
 			HTML_LANG[lang],
@@ -390,8 +388,8 @@ const BAD_CASES = [
 	['html の lang が違う', edit('zh-tw/spec/index.html', (s) => s.replace('lang="zh-Hant-TW"', 'lang="ja"')), 'lang'],
 	['料金の data-dl の集合が ja と違う', edit('en/price/index.html', (s) => s.replace('data-dl="pricing-free"', 'data-dl="pricing-x"')), 'data-dl'],
 	['料金の導入相談の導線が無い', edit('en/price/index.html', (s) => s.replace('/en/enterprise/inquiry/', '/enterprise/inquiry/')), 'enterprise/inquiry'],
-	['料金のお見積りの表示が無い', edit('zh-tw/price/index.html', (s) => s.replace(yamlScalar('_data/l10n/zh-tw/plans.yml', 'quote_label'), '')), 'quote_label'],
-	['料金のお見積りの説明が無い', edit('en/price/index.html', (s) => s.replace(yamlScalar('_data/l10n/en/plans.yml', 'quote_note'), '')), 'quote_note'],
+	['料金の維持管理費用の注記が無い (zh-tw)', edit('zh-tw/price/index.html', (s) => s.replace(yamlScalar('_data/l10n/zh-tw/plans.yml', 'price_note'), '')), 'price_note'],
+	['料金の維持管理費用の注記が無い (en)', edit('en/price/index.html', (s) => s.replace(yamlScalar('_data/l10n/en/plans.yml', 'price_note'), '')), 'price_note'],
 	['zh-tw の料金に ¥', edit('zh-tw/price/index.html', (s) => s.replace('2,980 日圓', '¥2,980')), '¥'],
 	['zh-tw の料金に &yen;', edit('zh-tw/price/index.html', (s) => s.replace('2,980 日圓', '&yen;2,980 日圓')), '¥'],
 	['動作環境の data-dl が無い', edit('en/spec/index.html', (s) => s.replace(' data-dl="cta"', '')), 'data-dl'],

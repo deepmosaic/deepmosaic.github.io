@@ -187,9 +187,20 @@ test('月額のずれを検知する', () => {
   assert.match(errors[0], new RegExp(`月額が食い違っている — サイト ${site} 円 / カタログ ${site + 500} 円`));
 });
 
-test('public が false のプランとお見積りのプランは月額を突き合わせない', () => {
-  const noPrice = TIERS.filter((t) => t.public !== true || t.quote_label);
-  assert.deepEqual(noPrice.map((t) => t.code), ['pro', 'enterprise'], '陽性対照: 月額の欄の無いプランが読めていない');
+test('Enterprise (アカウント単価) の月額のずれを検知する', () => {
+  const site = byCode('enterprise').price;
+  assert.equal(site, 8000);
+  const plans = catalogFrom(TIERS, (p) => {
+    find(p, 'enterprise').monthly_price_jpy = site + 1000;
+  });
+  const { errors } = diffPlanCatalog(TIERS, plans);
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], new RegExp(`^enterprise: 月額が食い違っている — サイト ${site} 円 / カタログ ${site + 1000} 円`));
+});
+
+test('public が false のプランは月額を突き合わせない', () => {
+  const noPrice = TIERS.filter((t) => t.public !== true);
+  assert.deepEqual(noPrice.map((t) => t.code), ['pro'], '陽性対照: 月額の欄の無いプランが読めていない');
   const plans = catalogFrom(TIERS, (p) => {
     for (const t of noPrice) find(p, t.code).monthly_price_jpy = byCode('light').price + 1;
   });

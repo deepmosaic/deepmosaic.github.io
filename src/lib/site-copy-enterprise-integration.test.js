@@ -4,7 +4,7 @@
 //
 //   - 料金カード (`_data/plans.yml` の enterprise の `note_title` / `note` → `/price/` とトップの PRICING 節) は
 //     囲み「API 利用・システム組み込み」。**API の語を許すのはこの囲みだけ**
-//     囲みの文とお見積りの表示の固定は site-copy-pricing-cards.test.js。
+//     囲みの文と金額の欄の固定は site-copy-pricing-cards.test.js。
 //     同じ `note_title` / `note` を差し込む `/docs/#team` の「Enterprise プランの内容」の一覧も同じ扱いで、
 //     固定は site-copy-pricing-text.test.js。
 //   - トップの「組織で使う（Enterprise）」カードにも同じ趣旨の 1 文。
@@ -69,9 +69,8 @@ test('料金カード: Enterprise の囲み (note_title / note) に API 利用�
 	assert.ok(enterprise.note.includes('御社のシステム・サービス'), '囲みの本文に「御社のシステム・サービス」が無い')
 })
 
-test('料金カード: お見積りの表示と相談の CTA を残し、維持管理費用の注記は出さない', () => {
-	assert.equal(enterprise.quote_label, 'お見積り')
-	assert.equal(enterprise.price_note, undefined)
+test('料金カード: 維持管理費用の注記と相談の CTA がある', () => {
+	assert.equal(enterprise.price_note, '+ 維持管理費用 / 月')
 	const yml = read('_data/plans.yml')
 	const block = yml.slice(yml.indexOf('  - code: enterprise'))
 	assert.match(block, /label: "導入について相談する"/)

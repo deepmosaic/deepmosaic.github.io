@@ -1,19 +1,17 @@
 // ビルド出力 (_site) の全 HTML の data-plans (試算の部品に渡すプランの JSON) の検査 (check-site のモジュール)。
 //
-//   - 載せてよいのは公開のプラン (`public: true`) だけ。
-//   - お見積りのプラン (`quote_label` を持つ) は金額の欄 (PRICE_KEYS) を持たない。
+//   - 載せてよいのは公開のプラン (`public: true`) だけ。public が false のプランは金額の欄 (PRICE_KEYS) を持たない。
 //   - 純ロジック (showsPrice・findPlanData・planDataErrors) は src/lib/plan-visibility.test.js が検査する。
 
-/** 金額の欄。お見積りのプランと public が false のプランは持たない。 */
+/** 金額の欄。public が false のプランは持たない。 */
 export const PRICE_KEYS = ['price', 'price_display', 'price_incl_display', 'price_unit']
 
 /**
- * 画面に金額を出すプランか (公開で、お見積りでない)。
+ * 画面に金額を出すプランか (公開のプラン)。
  * @param {Record<string, unknown>} tier
  */
 export function showsPrice(tier) {
-	const quote = typeof tier.quote_label === 'string' && tier.quote_label.trim() !== ''
-	return tier.public === true && !quote
+	return tier.public === true
 }
 
 const ENTITIES = { '&quot;': '"', '&#39;': "'", '&#x27;': "'", '&lt;': '<', '&gt;': '>', '&amp;': '&' }
@@ -57,13 +55,7 @@ export function planDataErrors(html) {
 		}
 		for (const tier of list) {
 			const code = tier?.code ?? '(code なし)'
-			if (tier?.public !== true) {
-				errors.push(`data-plans に公開でないプラン ${code} がある`)
-				continue
-			}
-			if (showsPrice(tier)) continue
-			const keys = PRICE_KEYS.filter((k) => k in tier)
-			if (keys.length > 0) errors.push(`data-plans のお見積りのプラン ${code} に金額の欄がある: ${keys.join(', ')}`)
+			if (tier?.public !== true) errors.push(`data-plans に公開でないプラン ${code} がある`)
 		}
 	}
 	return errors

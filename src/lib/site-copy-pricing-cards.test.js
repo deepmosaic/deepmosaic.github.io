@@ -4,7 +4,7 @@
 //
 //   - Pro はカードに出さない。tier は `public: false` で残し (込み時間の突き合わせ・英中の欄のため)、金額の欄を持たない。
 //   - HOBBY (tier の id は `light`) は 1 アカウントあたり 1 本まで (`max_contracts: 1`)。主ボタンの配色の featured は HOBBY だけ。
-//   - Enterprise は「お見積り」のカードで、金額の欄を持たない。
+//   - Enterprise のカードはアカウント単価 (金額・単位・税) と、その直下の維持管理費用の注記 (`price_note`) を出す。summary は出さない。
 //   - API の語は料金カードの囲み (`note_title` / `note`) だけに許す (ほかの検査は site-copy-enterprise-integration.test.js)。
 //
 // ビルド出力の検査は `e2e/enterprise-integration.spec.ts`。ここは plans.yml・l10n・include・CI のソースだけを読む。
@@ -21,8 +21,8 @@ import { loadSpecs, loadTiers, PLANS_YML } from './plans-yml.js'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8')
 
-const QUOTE_LABEL = 'お見積り'
-const QUOTE_NOTE = 'ご利用規模・運用形態に応じて個別にご案内します'
+const PRICE_UNIT = '/ アカウント・月'
+const PRICE_NOTE = '+ 維持管理費用 / 月'
 const NOTE_TITLE = 'API 利用・システム組み込み'
 const NOTE = 'API 経由でのご利用や、御社のシステム・サービスへの組み込みをご希望の場合も、こちらからご相談ください。'
 const ENTERPRISE_SPECS = [
@@ -105,33 +105,33 @@ test('Light の CTA は主ボタンの配色 (variant: "secondary" を持たな�
 	assert.throws(() => assertLightPrimary(broken), '陰性対照: secondary を足すと落ちる')
 })
 
-test('Enterprise: お見積りの表示・囲みの見出しと本文がデザインと同じで、price_note を持たない', () => {
+test('Enterprise: アカウント単価と維持管理費用の注記・囲みの見出しと本文がデザインと同じ', () => {
 	const ent = byCode('enterprise')
-	assert.equal(ent.quote_label, QUOTE_LABEL)
-	assert.equal(ent.quote_note, QUOTE_NOTE)
+	assert.equal(ent.price, 8000)
+	assert.equal(ent.price_display, '8,000')
+	assert.equal(ent.price_incl_display, '8,800')
+	assert.equal(ent.price_unit, PRICE_UNIT)
+	assert.equal(ent.price_note, PRICE_NOTE)
 	assert.equal(ent.note_title, NOTE_TITLE)
 	assert.equal(ent.note, NOTE)
-	assert.equal(ent.price_note, undefined, 'price_note が残っている')
-	for (const k of ['price', 'price_display', 'price_incl_display', 'price_unit']) assert.ok(!(k in ent), `enterprise.${k} が残っている`)
 	assert.equal(ent.min_seats, 1)
 	assert.deepEqual(loadSpecs('enterprise'), ENTERPRISE_SPECS)
 })
 
-test('pricing-cards.html: quote_label の分岐では金額・単位・税と summary を出さない', () => {
+test('pricing-cards.html: どのカードも金額・単位・税を出し、price_note は金額の直下、summary はお見積りのプランで出さない', () => {
 	const src = read('_includes/pricing-cards.html')
-	const start = src.indexOf('{%- if plan.quote_label %}')
-	assert.ok(start >= 0, 'quote_label の分岐が無い')
-	const elseAt = src.indexOf('{%- else %}', start)
-	assert.ok(elseAt > start, 'quote_label の分岐に else が無い')
-	const quoteBranch = src.slice(start, elseAt)
-	assert.match(quoteBranch, /plan\.quote_label/)
-	assert.match(quoteBranch, /plan\.quote_note/)
-	for (const re of [/plan\.price_display/, /price_unit/, /tax_note/, /plan\.summary/, /price_note/]) {
-		assert.doesNotMatch(quoteBranch, re, `お見積りの分岐に ${re} がある`)
-	}
+	assert.doesNotMatch(src, /plan\.quote_note/, 'カードに quote_note の表示が残っている')
+	assert.doesNotMatch(src, /\{%-? if plan\.quote_label %\}/, 'カードにお見積りの表示の分岐が残っている')
+	const price = src.indexOf('plan.price_display')
+	const note = src.indexOf('{%- if plan.price_note %}')
+	const unless = src.indexOf('{%- unless plan.quote_label %}')
+	const summary = src.indexOf('plan.summary', unless)
+	const endUnless = src.indexOf('{%- endunless %}', unless)
+	assert.ok(price >= 0 && note > price, 'price_note の分岐が金額の後に無い')
+	assert.ok(unless > note && summary > unless && endUnless > summary, 'summary がお見積りのプランで出ない分岐の中に無い')
 	// 英中は l10n から引く
-	assert.match(quoteBranch, /pc_T\.quote_label \| default: plan\.quote_label/)
-	assert.match(quoteBranch, /pc_T\.quote_note \| default: plan\.quote_note/)
+	assert.match(src, /pc_T\.price_unit \| default: plan\.price_unit/)
+	assert.match(src, /pc_T\.price_note \| default: plan\.price_note/)
 	// note の汎用の分岐は残り、囲み (note_title) は l10n から引く
 	assert.match(src, /\{%-? if plan\.note %\}/)
 	assert.match(src, /pc_T\.note_title \| default: plan\.note_title/)
@@ -139,26 +139,31 @@ test('pricing-cards.html: quote_label の分岐では金額・単位・税と su
 	assert.doesNotMatch(src, /#[0-9a-fA-F]{3,8}\b/, 'pricing-cards.html に直書きの色がある')
 })
 
-for (const [lang, quoteRe] of [['en', /quote/i], ['zh-tw', /報價/]]) {
-	test(`l10n (${lang}): enterprise の quote_label は用語集の語を含み、price_note を持たない`, () => {
+for (const [lang, accountRe, quoteRe, unit, note] of [
+	['en', /\baccount\b/, /quote/i, '/ account / month', '+ maintenance fee / month'],
+	['zh-tw', /帳號/, /報價/, '/ 帳號 / 月', '+ 維護管理費用 / 月'],
+]) {
+	test(`l10n (${lang}): enterprise の price_unit は用語集のアカウントの語を含み、price_note は維持管理費用の注記`, () => {
 		const yml = read(`_data/l10n/${lang}/plans.yml`)
 		const block = yml.slice(yml.indexOf('  enterprise:'))
 		const field = (k) => (block.match(new RegExp(`^ {4}${k}: "(.*)"$`, 'm')) ?? [])[1]
+		assert.match(field('price_unit') ?? '', accountRe)
+		assert.equal(field('price_unit'), unit)
+		assert.equal(field('price_note'), note)
+		// docs の #team の「Enterprise プランの内容」が引くお見積りの訳は用語集の語を含む
 		assert.match(field('quote_label') ?? '', quoteRe)
-		for (const k of ['quote_note', 'note_title', 'note']) {
+		for (const k of ['price_unit', 'price_note', 'quote_note', 'note_title', 'note']) {
 			const v = field(k) ?? ''
 			assert.ok(v.trim() !== '', `${k} が空`)
 			assert.doesNotMatch(v, KANA, `${k} に仮名: ${v}`)
 		}
-		assert.doesNotMatch(block, /^ {4}price_note:/m, 'price_note が残っている')
 	})
 }
 
-test('jekyll.yml: お見積りと quote_note の grep と相談導線の grep がある', () => {
+test('jekyll.yml: アカウント単価の単位・維持管理費用の注記の grep と相談導線の grep がある', () => {
 	const ci = read('.github/workflows/jekyll.yml')
-	assert.doesNotMatch(ci, /grep -q '維持管理費用'/)
-	assert.ok(ci.includes(`grep -q '${QUOTE_LABEL}' _site/price/index.html`), 'お見積りの grep が無い')
-	assert.ok(ci.includes(`grep -q '${QUOTE_NOTE}' _site/price/index.html`), 'quote_note の grep が無い')
+	assert.ok(ci.includes(`grep -q '${PRICE_UNIT}' _site/price/index.html`), 'アカウント単価の単位の grep が無い')
+	assert.ok(ci.includes(`grep -q '${PRICE_NOTE}' _site/price/index.html`), '維持管理費用の注記の grep が無い')
 	assert.ok(ci.includes(`grep -q 'href="/enterprise/inquiry/"' _site/price/index.html`), '相談導線の grep が消えた')
 })
 

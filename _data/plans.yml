@@ -11,14 +11,16 @@
 #   overage_per_hour   超過 1 時間あたりの単価。全プラン null (ROI 計算機 src/lib/pricing.js が参照するキー)
 #   carryover_hours    未使用分の翌月繰越の上限。全プラン null
 #   price_incl_display 税込額の写し (Liquid に桁区切りが無いため)。規則は src/lib/pricing.js の taxIncluded
+#   price_note         料金カードの金額の直下に出す小さな注記 (月額に加わる費用があること。金額は書かない)
 #   specs              カード内の「ラベル | 値」行。「追加契約」行は書かない (max_contracts から組み立てる)
 #   public             false のプランは料金カード・申し込みのページ・ROI 計算機に出さない
-#                      public: false のプランと quote_label のあるプランは price / price_display /
-#                      price_incl_display / price_unit を持たない
+#                      public: false のプランは price / price_display / price_incl_display / price_unit を持たない
 #   subscribe          あると申し込みのページ (/subscribe/#plan-<code>) にそのプランの申し込みボタンを出す
 #   cta                料金カードのボタン。kind: download は Microsoft Store のインストーラを直接ダウンロードする文字のボタン
 #                      (文は label)、kind: link は href へのボタン
-#   quote_label        あると料金カードは金額・単位・税の代わりにこれを出し、直下に quote_note を出す
+#   quote_label        お見積りで契約するプラン。ROI 計算機は金額を出さずにお見積りの案内を出し、JSON-LD の
+#                      AggregateOffer に含めない。料金カードは summary を出さない。llms-full.txt と docs の #team の
+#                      「Enterprise プランの内容」はこれと quote_note を出す
 #   note_title / note  料金カードの囲み (見出し + 本文)
 
 currency: "JPY"
@@ -109,6 +111,11 @@ tiers:
   - code: enterprise
     name: "Enterprise"
     display: card
+    price: 8000
+    price_display: "8,000"
+    price_incl_display: "8,800"
+    price_unit: "/ アカウント・月"
+    price_note: "+ 維持管理費用 / 月"
     quote_label: "お見積り"
     quote_note: "ご利用規模・運用形態に応じて個別にご案内します"
     included_hours: 20

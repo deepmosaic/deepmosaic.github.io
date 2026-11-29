@@ -12,7 +12,8 @@ DeepMosaic 公式サイト。Jekyll ベースの静的サイト (GitHub Pages �
 
 - ページのソースに HTML コメント (`<!-- -->`) を残さない。出力に出ない説明が要るときは、部品の使い方だけを Liquid のコメントに書く。出力の HTML コメントは `node scripts/i18n/check-site.mjs _site` の `checks/public.mjs` (CI の Verify build output) が、ページのソースのものは `npm test` の `src/lib/public-repo.test.js` が止める。
 - このリポに置くのはサイトのソース・検査・道具だけ。作業の記録は置かない (`docs_draft/` を作らない。`src/lib/public-repo.test.js` が追跡しているファイルを見る)。
-- `public: false` のプランとお見積りのプラン (`quote_label` あり) は、金額の欄 (`price`・`price_display`・`price_incl_display`・`price_unit`) を `_data/plans.yml` に持たない。データは `npm test` の `src/lib/plan-visibility.test.js` が、出力の `data-plans` は `checks/plan-visibility.mjs` が止める。
+- `public: false` のプランは、金額の欄 (`price`・`price_display`・`price_incl_display`・`price_unit`) を `_data/plans.yml` に持たない。データは `npm test` の `src/lib/plan-visibility.test.js` が、出力の `data-plans` に公開でないプランが載らないことは `checks/plan-visibility.mjs` が止める。
+- Enterprise (お見積りで契約するプラン、`quote_label` あり) は料金カードにアカウント単価 (`price` ほかの金額の欄) と維持管理費用の注記 (`price_note`) を出す。試算 (ROI 計算機) は金額を出さずにお見積りの案内を出し、JSON-LD の AggregateOffer には含めない。
 - 公開ページに出さない名前 (使っている部品・サービス・モデルの名前) の一覧は `src/lib/name-guard.js` に名前のハッシュで持つ (名前そのものをソースに書かない。足すときは `nameHash('<名前>')` の値を足す)。
 - コミットの文は何を変えたかだけを書く。
 - テストのコメントは何を確かめるかだけを書く。

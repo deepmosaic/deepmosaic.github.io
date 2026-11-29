@@ -1,10 +1,10 @@
-// Enterprise の料金カード (お見積りのカード) と導入の相談のビルド出力の E2E。
+// Enterprise の料金カード (アカウント単価と維持管理費用の注記) と導入の相談のビルド出力の E2E。
 //
 // ## 何を守るのか
 //
-// - `/price/`・トップの PRICING 節・英中の `/price/` の ENTERPRISE カードが「お見積り」のカードであること
-//   (`_data/plans.yml` の `quote_label` / `quote_note` / `note_title` / `note`)。金額 (桁区切りの数・通貨の記号)・
-//   アカウント単位の価格 (`/ アカウント`)・維持管理費用の字が出ないこと。導入相談の CTA が 1 本あること
+// - `/price/`・トップの PRICING 節・英中の `/price/` の ENTERPRISE カードが、アカウント単価 (金額・単位・税) と、その直下の
+//   維持管理費用の注記を出すこと (`_data/plans.yml` の `price_display` / `price_unit` / `price_incl_display` / `price_note` と
+//   `note_title` / `note`)。お見積りの表示 (`quote_label` / `quote_note`) と summary がカードに出ないこと。導入相談の CTA が 1 本あること
 //   (`.github/workflows/jekyll.yml` の grep と同じ固定を、カード単位・3 言語で見る)。
 // - Pro は public: false: 料金カードに PRO の見出しが無く、HOBBY が featured のカード。`/subscribe/` に Pro が無い。
 // - トップの「組織で使う（Enterprise）」カードにも導入の相談の 1 文があること (API 等は書かない)。
@@ -18,44 +18,49 @@ const INQUIRY_HREF = '/enterprise/inquiry/';
 
 type CardText = {
   prefix: string;
-  quoteLabel: string;
-  quoteNote: string;
+  price: string;
+  unit: string;
+  priceNote: string;
   noteTitle: string;
   note: string;
   cta: string;
   forbidden: Array<string | RegExp>;
 };
 
-/** 金額 (桁区切りの数) と通貨の記号 */
-const COMMON_FORBIDDEN: RegExp[] = [/\d{1,3}(?:,\d{3})+/, /¥|日圓/];
-
 const CARD_TEXT: Record<'ja' | 'en' | 'zh-tw', CardText> = {
   ja: {
     prefix: '',
-    quoteLabel: 'お見積り',
-    quoteNote: 'ご利用規模・運用形態に応じて個別にご案内します',
+    price: '¥8,000',
+    unit: '/ アカウント・月（税別・税込 ¥8,800）',
+    priceNote: '+ 維持管理費用 / 月',
     noteTitle: 'API 利用・システム組み込み',
     note: 'API 経由でのご利用や、御社のシステム・サービスへの組み込みをご希望の場合も、こちらからご相談ください。',
     cta: '導入について相談する',
-    forbidden: [...COMMON_FORBIDDEN, '維持管理費用', '/ アカウント', '税別'],
+    forbidden: [
+      'お見積り',
+      'ご利用規模・運用形態に応じて個別にご案内します',
+      'メーカー・ポストプロダクション向け',
+    ],
   },
   en: {
     prefix: '/en',
-    quoteLabel: 'Custom quote',
-    quoteNote: 'We will guide you individually based on your scale of use and how you operate',
+    price: '¥8,000',
+    unit: '/ account / month (excl. tax, ¥8,800 incl. tax)',
+    priceNote: '+ maintenance fee / month',
     noteTitle: 'API use and system integration',
     note: "If you would like to use it via an API or integrate it into your company's systems and services, please contact us here as well.",
     cta: 'Talk to us about getting started',
-    forbidden: [...COMMON_FORBIDDEN, 'maintenance', '/ account / month', 'excl. tax'],
+    forbidden: ['Custom quote', 'For production companies'],
   },
   'zh-tw': {
     prefix: '/zh-tw',
-    quoteLabel: '個別報價',
-    quoteNote: '將依使用規模與運用方式個別說明',
+    price: '8,000 日圓',
+    unit: '/ 帳號 / 月（未稅，含稅 8,800 日圓）',
+    priceNote: '+ 維護管理費用 / 月',
     noteTitle: 'API 使用與系統整合',
     note: '若希望透過 API 使用，或整合至貴公司的系統與服務，也請由此洽詢。',
     cta: '洽詢導入事宜',
-    forbidden: [...COMMON_FORBIDDEN, '維護管理', '/ 帳號 / 月', '未稅'],
+    forbidden: ['個別報價', '¥', '適合製作公司與後製公司'],
   },
 };
 
@@ -64,10 +69,10 @@ function pricingCard(page: Page, name: RegExp): Locator {
   return page.locator('.plan-card, .plan-card-featured').filter({ has: page.locator('h3', { hasText: name }) });
 }
 
-async function expectEnterpriseQuoteCard(page: Page, t: CardText): Promise<void> {
+async function expectEnterprisePriceCard(page: Page, t: CardText): Promise<void> {
   const card = pricingCard(page, /^ENTERPRISE$/);
   await expect(card).toHaveCount(1);
-  for (const text of [t.quoteLabel, t.quoteNote, t.noteTitle, t.note]) {
+  for (const text of [t.price, t.unit, t.priceNote, t.noteTitle, t.note]) {
     await expect(card).toContainText(text);
   }
   for (const text of t.forbidden) {
@@ -92,9 +97,9 @@ const PRICING_PAGES: Array<[string, CardText]> = [
 ];
 
 for (const [path, t] of PRICING_PAGES) {
-  test(`${path} の ENTERPRISE 料金カードはお見積りのカードで、単価・維持管理費用が無く、相談の CTA がある`, async ({ page }) => {
+  test(`${path} の ENTERPRISE 料金カードはアカウント単価と維持管理費用の注記を出し、相談の CTA がある`, async ({ page }) => {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
-    await expectEnterpriseQuoteCard(page, t);
+    await expectEnterprisePriceCard(page, t);
   });
 
   test(`${path} の料金カードに PRO が無く、HOBBY が featured`, async ({ page }) => {

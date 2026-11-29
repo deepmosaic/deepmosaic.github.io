@@ -17,7 +17,7 @@
  * @typedef {object} Tier
  * @property {string}      code
  * @property {string}      name
- * @property {number}      [price]            1 ユーザー / 1 シートあたりの月額 (お見積りのプランと public が false のプランは持たない)
+ * @property {number}      [price]            1 ユーザー / 1 シートあたりの月額 (public が false のプランは持たない)
  * @property {number|null} included_hours     pooled では 1 シートあたりの時間
  * @property {string}      included_basis
  * @property {number}      [min_seats]        pooled の最低シート数
@@ -278,7 +278,7 @@ export function suggestEnterpriseOver(tiers) {
 }
 
 /**
- * お見積りのプラン (料金カードが金額の代わりに `quote_label` を出す tier。今は Enterprise) か。
+ * お見積りで契約するプラン (`quote_label` を持つ tier。今は Enterprise) か。
  *
  * @param {Tier & {quote_label?: string|null}} tier
  * @returns {boolean}
@@ -303,8 +303,7 @@ export function selfServeMaxHours(tiers) {
 
 /**
  * ROI 計算機に渡すプラン: 公開のプランのうち、金額のある有料プランとお見積りのプラン。
- * Free (金額 0) と public が false のプランは渡さない。お見積りのプランは金額の欄を持たないので、金額の有無でなく
- * `isQuoteTier` で選ぶ。
+ * Free (金額 0) と public が false のプランは渡さない。お見積りのプランは金額の欄の有無でなく `isQuoteTier` で選ぶ。
  *
  * @param {Tier[]} tiers
  * @returns {Tier[]}
@@ -315,8 +314,8 @@ export function roiTiers(tiers) {
 
 /**
  * ROI 計算機の適合プラン。お見積りでないプランから `cheapestPlan` で選び、賄えなければ
- * お見積りのプランを金額なし (`cost: null`) で返す。お見積りのプランの単価は料金カードに出さないので、
- * ここでも金額にしない。どちらも無ければ null。
+ * お見積りのプランを金額なし (`cost: null`) で返す。お見積りのプランは単価のほかに維持管理費用がお見積りでかかるので、
+ * 単価があっても金額にしない。どちらも無ければ null。
  *
  * @param {Tier[]} tiers 有料プランのみを渡す
  * @param {number} hours
