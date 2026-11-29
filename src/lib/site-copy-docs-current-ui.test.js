@@ -5,8 +5,8 @@
 //   - docs のどこにも「モデルファイル」の語を書かない (画面には出ない語)。
 //   - 04-edit #edit-overview: ヘッダーの「マルチウィンドウ」・連動のスイッチのツールチップ・同時の操作がぶつかったときの知らせを書き、
 //     複数のウィンドウの小見出しがある。
-//   - 04-edit #edit-mosaic: 各タブの「モザイクを掛ける」の行と、クラス別の対象クラスの 4 つの選択肢を書く。
-//   - 04-edit #edit-player: 「モザイクを掛ける」をオフにした枠のラベルの注記と、ホイールの向きの設定を書く。
+//   - 04-edit #edit-mosaic: 各タブの「モザイクをオン」の行と、クラス別の対象クラスの 4 つの選択肢を書く。
+//   - 04-edit #edit-player: 「モザイクをオン」のスイッチをオフにした枠のラベルの注記と、ホイールの向きの設定を書く。
 //   - 04-edit #edit-sidebar: 「設定」の行は画面の項目の名前で書き、「配置」は「表示」の中の項目として書かない。
 //   - 03-detect #detect-options: 「検出せずに取り込む」のスイッチの位置は「モザイク初期設定」の見出しのすぐ上。
 //   - web #diff: 複数のウィンドウは Desktop 版だけで、英中のリンクは同じ言語の docs へ向く。
@@ -60,7 +60,13 @@ const SYNC_CONFLICT = {
 	en: 'Your last change was undone because it overlapped with a change in another window.',
 	'zh-tw': '因與其他視窗的變更重疊，已復原上一個操作。',
 }
-const APPLY_MOSAIC = { ja: 'モザイクを掛ける', en: 'Apply mosaic', 'zh-tw': '套用馬賽克' }
+const APPLY_MOSAIC = { ja: 'モザイクをオン', en: 'Mosaic on', 'zh-tw': '開啟馬賽克' }
+/** 古い名前のラベルを引用した形 (別のボタン「Apply mosaic to all again」「全部恢復套用馬賽克」・動詞の「套用馬賽克」は含まない)。 */
+const APPLY_MOSAIC_OLD = {
+	ja: ['「モザイクを掛ける」', '>モザイクを掛ける<'],
+	en: ['"Apply mosaic"', '>Apply mosaic<'],
+	'zh-tw': ['「套用馬賽克」', '>套用馬賽克<'],
+}
 const RESTORE_OFF = { ja: 'すべてオンに戻す', en: 'Turn all back on', 'zh-tw': '全部重新開啟' }
 const TARGET_CLASSES = {
 	ja: ['局部', '男性顔', '女性顔', '手動で追加したマスク'],
@@ -113,6 +119,25 @@ test('docs のどこにも「モデルファイル」の語が無い (3 言語)'
 	assert.deepEqual(hits, [])
 })
 
+test('docs のどこにも古い名前のスイッチのラベルが無い (3 言語)', () => {
+	// Arrange
+	const files = LANGS.flatMap((lang) =>
+		readdirSync(join(ROOT, DOCS[lang]))
+			.filter((name) => name.endsWith('.html'))
+			.map((name) => ({ lang, file: docFile(lang, name) })),
+	)
+	assert.ok(files.length >= 24, `docs のファイルが少ない: ${files.length}`)
+
+	// Act
+	const hits = files.flatMap(({ lang, file }) => {
+		const html = read(file)
+		return APPLY_MOSAIC_OLD[lang].filter((word) => html.includes(word)).map((word) => `${file}: ${word}`)
+	})
+
+	// Assert
+	assert.deepEqual(hits, [])
+})
+
 for (const lang of LANGS) {
 	test(`04-edit #edit-overview: マルチウィンドウ・連動のツールチップ・衝突の知らせと小見出しがある (${lang})`, () => {
 		// Arrange
@@ -128,7 +153,7 @@ for (const lang of LANGS) {
 		assert.match(sec, /<h3[ >]/, '小見出しが無い')
 	})
 
-	test(`04-edit #edit-mosaic: 「モザイクを掛ける」の行と対象クラスの 4 つがある (${lang})`, () => {
+	test(`04-edit #edit-mosaic: 「モザイクをオン」の行と対象クラスの 4 つがある (${lang})`, () => {
 		// Arrange
 		const sec = section(docFile(lang, '04-edit.html'), 'edit-mosaic')
 

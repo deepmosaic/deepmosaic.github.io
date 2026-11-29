@@ -8,7 +8,7 @@ hash:
   edit-track: 8cd9c41211f4b8ba
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
-  edit-mosaic: 69d0ea18e9c0a67d
+  edit-mosaic: 1fbbd40ed24ed9c6
   edit-persons: 5738e40c9482638b
   shortcuts: e7a963fc3b31f3dc
   edit-sidebar: a79fa6a7d8ebf971
@@ -86,7 +86,7 @@ hash:
   {% include docs-h2.html kicker="Editing" title="Player and timeline" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
     <p>The player overlays detection boxes (BBoxes) in a different color for each class. Drag a box to edit its position and size directly. The player supports stepping frame by frame and seeking. The timeline at the bottom shows the distribution of detections and the scene (cut) strip, and you can click it to jump to any frame.</p>
-    <p>Detection classes are color-coded: body areas (red) / male face (blue) / female face (pink) / user-created (yellow) / exclusion mask (teal) / mosaic (purple: mosaic already in your footage, only in projects detected with "Mosaic" turned on in the detection options). The label (chip) above each box shows "class name #ID (3-character code) confidence%". Boxes you added manually are labeled "User", exclusion masks are labeled "Exclude", tracks excluded from mosaic get "[mosaic excluded]", and boxes with "Apply mosaic" turned off in <a href="#edit-mosaic">Mosaic settings</a> get "[mosaic off]". The chips aren't shown by default. To show them, turn on "Show BBox labels (name, ID, probability)" in "Settings" in the sidebar (the boxes stay visible when it's off. <a href="#edit-sidebar">Sidebar and drawers</a>).</p>
+    <p>Detection classes are color-coded: body areas (red) / male face (blue) / female face (pink) / user-created (yellow) / exclusion mask (teal) / mosaic (purple: mosaic already in your footage, only in projects detected with "Mosaic" turned on in the detection options). The label (chip) above each box shows "class name #ID (3-character code) confidence%". Boxes you added manually are labeled "User", exclusion masks are labeled "Exclude", tracks excluded from mosaic get "[mosaic excluded]", and boxes with the "Mosaic on" switch turned off in <a href="#edit-mosaic">Mosaic settings</a> get "[mosaic off]". The chips aren't shown by default. To show them, turn on "Show BBox labels (name, ID, probability)" in "Settings" in the sidebar (the boxes stay visible when it's off. <a href="#edit-sidebar">Sidebar and drawers</a>).</p>
     <p>Mosaic (purple) boxes are polygons (up to 255 points), and as with other polygon boxes, you can move their points to fix the shape ("Range-selecting and bending points" below, <a href="#detect-mosaic">Finding existing mosaic and reapplying it</a>).</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/edit-player.webp" alt="The player with detection box overlays and the timeline. The area inside each box is where mosaic is applied" width="1188" height="987" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
@@ -659,7 +659,7 @@ hash:
         <div class="kv-val">Takes each block's color from a single sample point instead of the area average (equivalent to Sharp Colors in Premiere Pro; off by default)</div>
       </div>
       <div class="kv-row">
-        <div class="kv-key">Apply mosaic</div>
+        <div class="kv-key">Mosaic on</div>
         <div class="kv-val">A switch at the top of each tab (on by default). When it's off, no mosaic is applied to the target chosen on that tab (all, a class, an ID, a scene, or a time range) in the preview or the export. The boxes stay, and you can turn it back on at any time. On the "By ID", "By scene", and "By time" tabs, you can press it after choosing a target. The labels (chips) of boxes with it off show "[mosaic off]". While any setting is off, "N settings turn mosaic off. If you export now, mosaic won't be applied to those parts." and a "Turn all back on" button appear at the top of the edit page, and the <a href="#edit-encode">Export</a> settings also show "N settings turn mosaic off. Mosaic won't be applied to those parts." As with the other items, the setting changed last takes priority ("Setting priority" below)</div>
       </div>
       <div class="kv-row kv-alt">
