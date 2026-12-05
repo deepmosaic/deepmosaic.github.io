@@ -78,7 +78,7 @@
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">シーク</div>
-        <div class="kv-val">スライダーのドラッグ、タイムラインのクリック / ドラッグ、時刻とフレーム番号（frame N / M）の表示</div>
+        <div class="kv-val">スライダーのドラッグ、タイムラインのクリック / ドラッグ。時刻はタイムコード（<span class="font-mono text-[12.5px]">HH:MM:SS:FF</span>。例 <span class="font-mono text-[12.5px]">00:00:04:22 / 00:18:04:17</span>）で表示され、左が今のフレーム、右が最後のフレームです（タイムラインを編集しているときは書き出す映像のフレーム）。29.97 / 59.94 fps の動画はドロップフレームで数え、<span class="font-mono text-[12.5px]">HH:MM:SS;FF</span> の形で表示されます</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">ミュート（<kbd>V</kbd>）</div>
@@ -760,7 +760,7 @@
           <tr data-shortcut="speed_down"><td><kbd>,</kbd></td><td>再生速度を下げる</td></tr>
           <tr data-shortcut="speed_up"><td><kbd>.</kbd></td><td>再生速度を上げる</td></tr>
           <tr data-shortcut="blank_only_toggle"><td><kbd>B</kbd></td><td>空白のみ再生（bbox のあるフレームをスキップ）</td></tr>
-          <tr data-shortcut="step_fwd"><td rowspan="9">フレーム移動</td><td><kbd>→</kbd></td><td>1 コマ進む（BBox を選択中に <kbd>Shift</kbd> を押しながらだと、その枠の形を引き継いで 1 コマ進む。引き継ぎを固定しているときは <kbd>Shift</kbd> なしでも引き継ぐ）</td></tr>
+          <tr data-shortcut="step_fwd"><td rowspan="11">フレーム移動</td><td><kbd>→</kbd></td><td>1 コマ進む（BBox を選択中に <kbd>Shift</kbd> を押しながらだと、その枠の形を引き継いで 1 コマ進む。引き継ぎを固定しているときは <kbd>Shift</kbd> なしでも引き継ぐ）</td></tr>
           <tr data-shortcut="step_back"><td><kbd>←</kbd></td><td>1 コマ戻る</td></tr>
           <tr data-shortcut="carry_lock"><td><kbd>Shift</kbd> ×2</td><td>形の引き継ぎを固定 / 解除（<kbd>Shift</kbd> を素早く 2 回。固定中は <kbd>Shift</kbd> なしの <kbd>→</kbd> とホイールでも引き継ぎます。<kbd>Esc</kbd> でも解除）</td></tr>
           <tr data-shortcut="step_fwd_10"><td><kbd>PageDown</kbd></td><td>10 コマ進む</td></tr>
@@ -769,6 +769,8 @@
           <tr data-shortcut="go_end"><td><kbd>End</kbd></td><td>末尾へ</td></tr>
           <tr data-shortcut="jump_prev_empty"><td><kbd>[</kbd></td><td>前の欠落フレームへ</td></tr>
           <tr data-shortcut="jump_next_empty"><td><kbd>]</kbd></td><td>次の欠落フレームへ</td></tr>
+          <tr data-shortcut="jump_prev_detected"><td><kbd>6</kbd></td><td>前の検出のあるフレームへ</td></tr>
+          <tr data-shortcut="jump_next_detected"><td><kbd>7</kbd></td><td>次の検出のあるフレームへ</td></tr>
           <tr data-shortcut="frame_zoom_in"><td rowspan="6">ズーム・表示</td><td><kbd>+</kbd> / <kbd>=</kbd></td><td>フレーム拡大</td></tr>
           <tr data-shortcut="frame_zoom_out"><td><kbd>-</kbd></td><td>フレーム縮小</td></tr>
           <tr data-shortcut="frame_zoom_reset"><td><kbd>0</kbd></td><td>ズームをリセット</td></tr>

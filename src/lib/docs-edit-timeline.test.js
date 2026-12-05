@@ -99,6 +99,8 @@ const EDIT_SHORTCUTS_FIXTURE = [
 	['go_end', 'フレーム移動', ['End']],
 	['jump_prev_empty', 'フレーム移動', ['[']],
 	['jump_next_empty', 'フレーム移動', [']']],
+	['jump_prev_detected', 'フレーム移動', ['6']],
+	['jump_next_detected', 'フレーム移動', ['7']],
 	['frame_zoom_in', 'ズーム・表示', ['+', '=']],
 	['frame_zoom_out', 'ズーム・表示', ['-']],
 	['frame_zoom_reset', 'ズーム・表示', ['0']],
@@ -165,8 +167,9 @@ const EDIT_SHORTCUTS_FIXTURE = [
  * 表の行数 (= 写しの数)。凡例専用の「マウス」の 18 個と carry_lock も数に含む (owner が無いだけで凡例にも表にも載る)。
  * BBox のコピー / 貼り付け (bbox_copy / bbox_paste、delete_bbox の直後) と BBox A→B をつなぐ
  * (bbox_bridge = Y、中間地点の bbox_bridge_mid = Shift+Y、凡例専用の bbox_bridge_cancel = Esc、bbox_paste の直後) も含む。
+ * 前 / 次の検出のあるフレームへ (jump_prev_detected = 6 / jump_next_detected = 7、jump_next_empty の直後) も含む。
  */
-const SHORTCUT_ROW_COUNT = 75
+const SHORTCUT_ROW_COUNT = 77
 
 /** タイムライン編集の節。/docs/#… の深いリンクになるので、変えるときは参照元も直す。 */
 const NEW_SECTIONS = [

@@ -2,7 +2,7 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 36af245feabf9212
-  edit-player: 69de7b7ca32fdce8
+  edit-player: 4306487010ffd02f
   edit-zoom: feda739f7e19206f
   edit-bbox: 3c929e61f83cce2e
   edit-track: 09a6030e65fa0b85
@@ -10,7 +10,7 @@ hash:
   edit-toolbar: 404de0fc6f2757b2
   edit-mosaic: 69d0ea18e9c0a67d
   edit-persons: 5738e40c9482638b
-  shortcuts: 8e8dcce9349c402b
+  shortcuts: e3cd51fd8ad2af9c
   edit-sidebar: a79fa6a7d8ebf971
   timeline-edit: 9b9790138c3544d6
   edit-media: be1280c18a091c35
@@ -100,7 +100,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Seek</div>
-        <div class="kv-val">Drag the slider, or click / drag the timeline. The time and frame number (frame N / M) are shown</div>
+        <div class="kv-val">Drag the slider, or click / drag the timeline. The time is shown as timecode (<span class="font-mono text-[12.5px]">HH:MM:SS:FF</span>, for example <span class="font-mono text-[12.5px]">00:00:04:22 / 00:18:04:17</span>): the left is the current frame and the right is the last frame (the frames of the exported video when you've edited the timeline). Videos at 29.97 / 59.94 fps are counted in drop-frame and shown in the format <span class="font-mono text-[12.5px]">HH:MM:SS;FF</span></div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Mute (<kbd>V</kbd>)</div>
@@ -782,7 +782,7 @@ hash:
           <tr data-shortcut="speed_down"><td><kbd>,</kbd></td><td>Decrease playback speed</td></tr>
           <tr data-shortcut="speed_up"><td><kbd>.</kbd></td><td>Increase playback speed</td></tr>
           <tr data-shortcut="blank_only_toggle"><td><kbd>B</kbd></td><td>Play blank frames only (skips frames that have a BBox)</td></tr>
-          <tr data-shortcut="step_fwd"><td rowspan="9">Frame navigation</td><td><kbd>→</kbd></td><td>Forward 1 frame (if you hold <kbd>Shift</kbd> while a BBox is selected, it moves forward 1 frame and carries over the shape of that box. While carry-over is locked, the shape carries over even without <kbd>Shift</kbd>)</td></tr>
+          <tr data-shortcut="step_fwd"><td rowspan="11">Frame navigation</td><td><kbd>→</kbd></td><td>Forward 1 frame (if you hold <kbd>Shift</kbd> while a BBox is selected, it moves forward 1 frame and carries over the shape of that box. While carry-over is locked, the shape carries over even without <kbd>Shift</kbd>)</td></tr>
           <tr data-shortcut="step_back"><td><kbd>←</kbd></td><td>Back 1 frame</td></tr>
           <tr data-shortcut="carry_lock"><td><kbd>Shift</kbd> twice</td><td>Lock / unlock shape carry-over (press <kbd>Shift</kbd> twice quickly. While locked, <kbd>→</kbd> and the wheel also carry over the shape without <kbd>Shift</kbd>. <kbd>Esc</kbd> also unlocks)</td></tr>
           <tr data-shortcut="step_fwd_10"><td><kbd>PageDown</kbd></td><td>Forward 10 frames</td></tr>
@@ -791,6 +791,8 @@ hash:
           <tr data-shortcut="go_end"><td><kbd>End</kbd></td><td>Go to end</td></tr>
           <tr data-shortcut="jump_prev_empty"><td><kbd>[</kbd></td><td>Previous missing frame</td></tr>
           <tr data-shortcut="jump_next_empty"><td><kbd>]</kbd></td><td>Next missing frame</td></tr>
+          <tr data-shortcut="jump_prev_detected"><td><kbd>6</kbd></td><td>Previous frame with detections</td></tr>
+          <tr data-shortcut="jump_next_detected"><td><kbd>7</kbd></td><td>Next frame with detections</td></tr>
           <tr data-shortcut="frame_zoom_in"><td rowspan="6">Zoom and view</td><td><kbd>+</kbd> / <kbd>=</kbd></td><td>Zoom in on frame</td></tr>
           <tr data-shortcut="frame_zoom_out"><td><kbd>-</kbd></td><td>Zoom out on frame</td></tr>
           <tr data-shortcut="frame_zoom_reset"><td><kbd>0</kbd></td><td>Reset zoom</td></tr>

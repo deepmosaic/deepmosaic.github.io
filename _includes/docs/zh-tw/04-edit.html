@@ -2,7 +2,7 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 36af245feabf9212
-  edit-player: 69de7b7ca32fdce8
+  edit-player: 4306487010ffd02f
   edit-zoom: feda739f7e19206f
   edit-bbox: 3c929e61f83cce2e
   edit-track: 09a6030e65fa0b85
@@ -10,7 +10,7 @@ hash:
   edit-toolbar: 404de0fc6f2757b2
   edit-mosaic: 69d0ea18e9c0a67d
   edit-persons: 5738e40c9482638b
-  shortcuts: 8e8dcce9349c402b
+  shortcuts: e3cd51fd8ad2af9c
   edit-sidebar: a79fa6a7d8ebf971
   timeline-edit: 9b9790138c3544d6
   edit-media: be1280c18a091c35
@@ -100,7 +100,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">跳轉</div>
-        <div class="kv-val">拖曳滑桿、在時間軸上按一下 / 拖曳，以及時間與影格編號（frame N / M）的顯示</div>
+        <div class="kv-val">拖曳滑桿、在時間軸上按一下 / 拖曳。時間以時間碼（<span class="font-mono text-[12.5px]">HH:MM:SS:FF</span>，例 <span class="font-mono text-[12.5px]">00:00:04:22 / 00:18:04:17</span>）顯示，左側為目前的影格，右側為最後一個影格（編輯過時間軸時，為匯出影像的影格）。29.97 / 59.94 fps 的影片以丟格計算，並以 <span class="font-mono text-[12.5px]">HH:MM:SS;FF</span> 的格式顯示</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">靜音（<kbd>V</kbd>）</div>
@@ -782,7 +782,7 @@ hash:
           <tr data-shortcut="speed_down"><td><kbd>,</kbd></td><td>降低播放速度</td></tr>
           <tr data-shortcut="speed_up"><td><kbd>.</kbd></td><td>提高播放速度</td></tr>
           <tr data-shortcut="blank_only_toggle"><td><kbd>B</kbd></td><td>僅播放空白影格（略過有 BBox 的影格）</td></tr>
-          <tr data-shortcut="step_fwd"><td rowspan="9">影格移動</td><td><kbd>→</kbd></td><td>前進 1 個影格（選取 BBox 時按住 <kbd>Shift</kbd>，會沿用該框的形狀前進 1 個影格。固定沿用時，不按 <kbd>Shift</kbd> 也會沿用）</td></tr>
+          <tr data-shortcut="step_fwd"><td rowspan="11">影格移動</td><td><kbd>→</kbd></td><td>前進 1 個影格（選取 BBox 時按住 <kbd>Shift</kbd>，會沿用該框的形狀前進 1 個影格。固定沿用時，不按 <kbd>Shift</kbd> 也會沿用）</td></tr>
           <tr data-shortcut="step_back"><td><kbd>←</kbd></td><td>後退 1 個影格</td></tr>
           <tr data-shortcut="carry_lock"><td><kbd>Shift</kbd> ×2</td><td>固定 / 解除形狀的沿用（快速按 2 次 <kbd>Shift</kbd>。固定期間，不按 <kbd>Shift</kbd> 的 <kbd>→</kbd> 與滾輪也會沿用。按 <kbd>Esc</kbd> 也能解除）</td></tr>
           <tr data-shortcut="step_fwd_10"><td><kbd>PageDown</kbd></td><td>前進 10 個影格</td></tr>
@@ -791,6 +791,8 @@ hash:
           <tr data-shortcut="go_end"><td><kbd>End</kbd></td><td>移至結尾</td></tr>
           <tr data-shortcut="jump_prev_empty"><td><kbd>[</kbd></td><td>移至上一個缺漏影格</td></tr>
           <tr data-shortcut="jump_next_empty"><td><kbd>]</kbd></td><td>移至下一個缺漏影格</td></tr>
+          <tr data-shortcut="jump_prev_detected"><td><kbd>6</kbd></td><td>上一個有偵測結果的影格</td></tr>
+          <tr data-shortcut="jump_next_detected"><td><kbd>7</kbd></td><td>下一個有偵測結果的影格</td></tr>
           <tr data-shortcut="frame_zoom_in"><td rowspan="6">縮放與顯示</td><td><kbd>+</kbd> / <kbd>=</kbd></td><td>放大影格</td></tr>
           <tr data-shortcut="frame_zoom_out"><td><kbd>-</kbd></td><td>縮小影格</td></tr>
           <tr data-shortcut="frame_zoom_reset"><td><kbd>0</kbd></td><td>重設縮放</td></tr>
