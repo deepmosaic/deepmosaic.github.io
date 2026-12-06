@@ -2,10 +2,10 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 3c8a5f5a2470d89c
-  edit-zoom: 412e5d058f639959
+  edit-player: 80bbbe55c45271e1
+  edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: 3c929e61f83cce2e
-  edit-track: 09a6030e65fa0b85
+  edit-track: 8cd9c41211f4b8ba
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
   edit-mosaic: 69d0ea18e9c0a67d
@@ -116,7 +116,7 @@ hash:
       </div>
     </div>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/edit-hud-off.webp" alt="隱藏偵測疊加層的播放器" width="1188" height="411" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/zh-tw/edit-hud-off.webp" alt="隱藏偵測疊加層的播放器" width="1188" height="409" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">隱藏疊加層（<kbd>H</kbd>）。適合只想確認影像時使用</figcaption>
     </figure>
     <h3 class="mt-6 text-[16px] font-bold text-ink">偵測框的操作</h3>
@@ -207,7 +207,7 @@ hash:
     <p>時間軸由上而下依序為工具列、刻度、<a href="#edit-scenes">場景（鏡頭）列</a>、文字、片段與音訊的通道（<a href="#timeline-edit">編輯片段</a>），以及各偵測類別的列。類別的列會以色條畫出有偵測的區段，手動新增的框排列在「使用者」列，排除遮罩排列在「排除」列。可用列首的 {% include icon.html name="ChevronDown" class="inline h-3.5 w-3.5 align-[-2px]" %} 展開為各追蹤 ID 的列。在 ID 的列上按右鍵，會開啟可合併到該 ID 的 ID 清單（上方的「ID 合併」。已合併的 ID 會在清單最後顯示「取消合併」）。按右鍵不會移動到該位置。排除於馬賽克對象之外的追蹤軌跡會以淡色顯示。時間軸依匯出影像的時間排列，因此修剪或移動片段時，偵測的色條也會一起移動。</p>
     <p>時間軸可用 <kbd>Ctrl</kbd>+滾輪，或工具列左端的放大、縮小按鈕放大到最多 16 倍。高度的變更與摺疊請參閱<a href="#timeline-edit">編輯片段</a>。</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/edit-timeline.webp" alt="時間軸。場景列，以及展開類別列後的各追蹤 ID 列" width="1188" height="304" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/zh-tw/edit-timeline.webp" alt="時間軸。場景列，以及展開類別列後的各追蹤 ID 列" width="1188" height="306" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">時間軸（場景列與類別列 → 展開 ID 列）</figcaption>
     </figure>
   </div>
@@ -236,7 +236,7 @@ hash:
       </div>
     </div>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/edit-zoom.webp" alt="放大顯示的播放器。右上有倍率與縮放按鈕" width="1188" height="411" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/zh-tw/edit-zoom.webp" alt="放大顯示的播放器。右上有倍率與縮放按鈕" width="1188" height="409" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">放大顯示。適合細部對齊框</figcaption>
     </figure>
   </div>
@@ -386,7 +386,7 @@ hash:
       <li><b>依序進行追蹤。</b>連接的區段會加入「追蹤佇列」，各點之間的框會依對象的移動重新修正（下方的「追蹤佇列」）。不必等待完成，即可繼續進行下一次連接或其他編輯</li>
     </ol>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/edit-bridge-guide.webp" alt="選取框並按下 Y 後，播放器左下角顯示下一步操作說明的狀態" width="1188" height="644" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/zh-tw/edit-bridge-guide.webp" alt="選取框並按下 Y 後，播放器左下角顯示下一步操作說明的狀態" width="1188" height="643" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">連接途中的說明。中間點按 Shift+Y，在最後的影格按 Y</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
@@ -430,7 +430,7 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">追蹤佇列</h3>
     <p>連接的區段的追蹤會加入「追蹤佇列」，並依序一次處理 1 件。在有 GPU 的電腦上，追蹤之後還會接著進行輪廓精修（與<a href="#detect-options">馬賽克精修</a>相同，讓框貼合物體形狀的處理）。完成後，各點之間的內插框會替換為追蹤（與精修）的結果。手動放置的點所在影格的框不會改變。</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/edit-tracking-queue-panel.webp" alt="追蹤佇列的面板。列出執行中的 1 件（追蹤中、A 點與 B 點的影格、進度）、等待中的 1 件與已完成的 1 件，佇列中的區段以帶狀標示顯示在搜尋列上方" width="1188" height="644" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/zh-tw/edit-tracking-queue-panel.webp" alt="追蹤佇列的面板。列出執行中的 1 件（追蹤中、A 點與 B 點的影格、進度）、等待中的 1 件與已完成的 1 件，佇列中的區段以帶狀標示顯示在搜尋列上方" width="1188" height="643" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">追蹤佇列的面板（執行中、等待中、已完成）</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">

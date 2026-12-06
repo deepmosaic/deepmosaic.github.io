@@ -2,10 +2,10 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 3c8a5f5a2470d89c
-  edit-zoom: 412e5d058f639959
+  edit-player: 80bbbe55c45271e1
+  edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: 3c929e61f83cce2e
-  edit-track: 09a6030e65fa0b85
+  edit-track: 8cd9c41211f4b8ba
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
   edit-mosaic: 69d0ea18e9c0a67d
@@ -116,7 +116,7 @@ hash:
       </div>
     </div>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/edit-hud-off.webp" alt="The player with the detection overlay hidden" width="1188" height="411" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/en/edit-hud-off.webp" alt="The player with the detection overlay hidden" width="1188" height="409" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Overlay hidden (<kbd>H</kbd>). Useful when you want to check only the video</figcaption>
     </figure>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Working with detection boxes</h3>
@@ -207,7 +207,7 @@ hash:
     <p>From top to bottom, the timeline shows the toolbar, the ruler, the <a href="#edit-scenes">scene (cut) strip</a>, the text, clip, and audio lanes (<a href="#timeline-edit">Editing clips</a>), and a row for each detection class. Each class row shows bands for the segments that have detections. Manually added boxes appear in the "User" row, and exclusion masks in the "Exclude" row. Use {% include icon.html name="ChevronDown" class="inline h-3.5 w-3.5 align-[-2px]" %} at the start of a row to expand it into a row for each tracking ID. Right-click an ID row to open the list of IDs that can be merged into that ID ("Merging IDs" above. For merged IDs, "Unmerge" appears at the end of the list). Right-clicking doesn't move the playhead to that position. Tracks excluded from mosaic are shown faded. The timeline is laid out in the time of the exported video, so when you trim or move a clip, the detection bands move with it.</p>
     <p>Zoom the timeline up to 16x with <kbd>Ctrl</kbd>+wheel or the zoom buttons at the left end of the toolbar. For changing the height and collapsing the timeline, see <a href="#timeline-edit">Editing clips</a>.</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/edit-timeline.webp" alt="The timeline, with the scene strip and a class row expanded into a row for each tracking ID" width="1188" height="304" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/en/edit-timeline.webp" alt="The timeline, with the scene strip and a class row expanded into a row for each tracking ID" width="1188" height="306" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Timeline (scene strip, and a class row expanded into ID rows)</figcaption>
     </figure>
   </div>
@@ -236,7 +236,7 @@ hash:
       </div>
     </div>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/edit-zoom.webp" alt="The player zoomed in, with the zoom level and zoom buttons at the top right" width="1188" height="411" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/en/edit-zoom.webp" alt="The player zoomed in, with the zoom level and zoom buttons at the top right" width="1188" height="409" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Zoomed in. Useful for fine box adjustments</figcaption>
     </figure>
   </div>
@@ -386,7 +386,7 @@ hash:
       <li><b>Tracking runs in order.</b> The connected section goes into the "Tracking queue", and the boxes between the points are corrected to follow the subject's movement ("Tracking queue" below). You don't have to wait for it to finish; you can go on to the next connection or other edits</li>
     </ol>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/edit-bridge-guide.webp" alt="After selecting a box and pressing Y, a guide for the next step appears at the lower left of the player" width="1188" height="644" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/en/edit-bridge-guide.webp" alt="After selecting a box and pressing Y, a guide for the next step appears at the lower left of the player" width="1188" height="643" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">The guide while connecting. Press Shift+Y for a waypoint, and Y on the last frame</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
@@ -430,7 +430,7 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">Tracking queue</h3>
     <p>Tracking for connected sections goes into the "Tracking queue" and runs one job at a time, in order. On PCs with a GPU, contour refinement (like <a href="#detect-options">mosaic refinement</a>, it fits the box to the shape of the object) also runs after tracking. When a job finishes, the interpolated boxes between the points are replaced with the result of tracking (and refinement). Boxes on the frames of the points you placed by hand don't change.</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/edit-tracking-queue-panel.webp" alt="The Tracking queue panel, listing one running job (Tracking, the frames of points A and B, and its progress), one queued job, and one finished job, with the queued sections shown as bands above the seek bar" width="1188" height="644" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/en/edit-tracking-queue-panel.webp" alt="The Tracking queue panel, listing one running job (Tracking, the frames of points A and B, and its progress), one queued job, and one finished job, with the queued sections shown as bands above the seek bar" width="1188" height="643" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">The Tracking queue panel (running, queued, and finished)</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
