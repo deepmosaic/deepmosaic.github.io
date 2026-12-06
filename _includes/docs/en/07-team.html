@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 0d1800558237c808
+  team: da1b2506b110731b
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -57,7 +57,7 @@ hash:
     <p>Instead of an invitation email, you can also join with an "Organization code" shared across the organization. Use this when many people need to join, or when you want to distribute the code within your company and have each person register on their own. We send the organization code in the welcome email when your contract becomes active (see "How to sign up (quote and payment)" below).</p>
     <ol>
       <li>The admin checks the organization code in "<strong>Billing</strong>" (it's shown in groups of 4 characters, like <code>ABCD-1234-EFGH</code>, and can be copied with the button next to it). <strong>Only admins can see the organization code</strong></li>
-      <li>The person joining selects "Have an organization code? (business)" on the sign-in screen, enters the code in the "Organization code" field, and then selects "Sign in". After authentication in the browser finishes, they return to the app joined to the organization</li>
+      <li>The person joining selects "Have an organization code? (business)" on the sign-in screen, enters the code in the "Organization code" field and their own email address in the "Email address" field, and then selects "Sign in". When they enter the 6-digit confirmation code from the email and sign in, they're joined to the organization</li>
     </ol>
     <p><strong>The only way to join is the "Organization code" field on the sign-in screen.</strong> You can't join from the menu after signing in. If you're already signed in, sign out first, then enter the code in the "Organization code" field on the sign-in screen and sign in again.</p>
     <p>Even if the organization code is wrong or there aren't enough accounts, the sign-in itself succeeds; you just aren't added to the organization. If "Organization" doesn't appear in the profile menu, check the code and the number of available accounts with your admin, then sign in again using the steps above. <strong>Anyone who knows the organization code can join. Don't share it with anyone who isn't involved.</strong> An account can belong to only one organization. If you already belong to another organization, "You already belong to another organization." appears and you can't join.</p>

@@ -198,7 +198,7 @@ test('組織コードで参加する: 入口は「組織コードをお持ちの
 	const join = textOf(afterHeading(teamSection, '組織コードで参加する') ?? '')
 	assert.ok(join, '「組織コードで参加する」の節が無い')
 	assert.ok(
-		join.includes(`サインイン画面の「${ENTERPRISE_LABEL}」を押し、「組織コード」欄にそのコードを入力してから「サインイン」を押します`),
+		join.includes(`サインイン画面の「${ENTERPRISE_LABEL}」を押し、「組織コード」欄にそのコードを、「メールアドレス」欄にご自分のメールアドレスを入力してから「サインイン」を押します`),
 		`入口の名前が違う: ${join}`,
 	)
 	assert.ok(join.includes(ORG_CODE_NOTICE), '組織コードの注意書きがアプリの文と違う')

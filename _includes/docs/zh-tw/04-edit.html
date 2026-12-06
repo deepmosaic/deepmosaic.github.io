@@ -1,18 +1,18 @@
 {%- comment -%}
 source: _includes/docs/04-edit.html
 hash:
-  edit-overview: 36af245feabf9212
-  edit-player: 4fa6d7fe982d9b69
-  edit-zoom: feda739f7e19206f
+  edit-overview: 0eed4167d36c259d
+  edit-player: 3c8a5f5a2470d89c
+  edit-zoom: 412e5d058f639959
   edit-bbox: 3c929e61f83cce2e
   edit-track: 09a6030e65fa0b85
-  edit-scenes: 5c6de5784d7983d1
+  edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
   edit-mosaic: 69d0ea18e9c0a67d
   edit-persons: 5738e40c9482638b
-  shortcuts: e3cd51fd8ad2af9c
+  shortcuts: e7a963fc3b31f3dc
   edit-sidebar: a79fa6a7d8ebf971
-  timeline-edit: 9b9790138c3544d6
+  timeline-edit: 8cafe8250709f21c
   edit-media: be1280c18a091c35
   edit-text: 93ef1e830ba73747
   edit-watermark: 204c0d82dad75bf0
@@ -72,7 +72,7 @@ hash:
       <li>在任一視窗中變更框、馬賽克設定或時間軸時，會在操作確定的時間點（例如放開滑鼠時，約 0.1 秒後）同步到其他視窗。拖曳途中不會同步</li>
       <li><kbd>Ctrl+Z</kbd>（時間軸編輯為 <kbd>Ctrl+Shift+Z</kbd>）的記錄在所有視窗中共用。在任一視窗按下都會復原該記錄中的最後一個操作（包含在其他視窗進行的操作），並同步到所有視窗。在之後才開啟的視窗中，無法復原開啟前的操作</li>
       <li>播放位置、縮放、選取中的框、切換預覽（框的顯示 / 馬賽克套用預覽）與播放速度，每個視窗各自獨立</li>
-      <li>在新增的視窗中，「多視窗」右側會出現連動開關（滑鼠移到上方會顯示「與主視窗連動」）。只有在主視窗開啟同一專案時才會出現開關，主視窗本身沒有開關。開啟開關後，該視窗會對齊到主視窗的播放位置。之後在任一視窗逐格移動、跳轉或使用滾輪，都會對齊到同一影格，按 <kbd>Space</kbd> 播放時會一起播放（不需要在主視窗操作。聲音只會從開始播放的視窗發出。播放中可能會相差 1～2 個影格，停止時會對齊）。若有多個視窗開啟了開關，會透過主視窗讓所有視窗對齊到同一影格。開關預設為關閉，關閉的視窗不會移動。主視窗回到首頁畫面或開啟其他專案期間會暫停連動（開關會隱藏，並保持開啟），在主視窗重新開啟同一專案後會恢復。修剪的預覽中與追蹤模式期間也會暫停連動</li>
+      <li>在新增的視窗中，「多視窗」右側會出現連動開關（滑鼠移到上方會顯示「與主視窗連動」）。只有在主視窗開啟同一專案時才會出現開關，主視窗本身沒有開關。開啟開關後，該視窗會對齊到主視窗的播放位置。之後在任一視窗逐格移動、跳轉或使用滾輪，都會對齊到同一影格，按 <kbd>Space</kbd> 播放時會一起播放（不需要在主視窗操作。聲音只會從開始播放的視窗發出。播放中可能會相差 1～2 個影格，停止時會對齊）。若有多個視窗開啟了開關，會透過主視窗讓所有視窗對齊到同一影格。新增的視窗在開啟時開關即為開啟（若主視窗開啟了同一專案，開啟後會立即對齊到主視窗的播放位置）。將開關切換為關閉的視窗不會移動，且在關掉該視窗之前都會保持關閉（重新開啟視窗時，開關會再次為開啟）。主視窗回到首頁畫面或開啟其他專案期間會暫停連動（開關會隱藏，並保持開啟），在主視窗重新開啟同一專案後會恢復。修剪的預覽中與追蹤模式期間也會暫停連動</li>
       <li>2 個視窗的操作幾乎同時（約 0.1 秒以內）碰到同一處時，會整個取消較晚送達的操作，並顯示「因與其他視窗的變更重疊，已復原上一個操作。」</li>
       <li><a href="#edit-encode">匯出</a>會連同其他視窗最近的編輯一起匯出。在<a href="#edit-persons">人物圖庫</a>按下「重新歸類人物」時，其他視窗在處理完成前無法操作，完成後會自動重新載入並回到原本的播放位置（所有視窗的 <kbd>Ctrl+Z</kbd> 記錄都會清除）</li>
       <li><a href="#edit-track">追蹤</a>同一時間只會在 1 個視窗中執行。在其他視窗開始追蹤時，前一個視窗的追蹤會停止</li>
@@ -104,7 +104,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">靜音（<kbd>V</kbd>）</div>
-        <div class="kv-val">關閉預覽的聲音。不影響匯出</div>
+        <div class="kv-val">關閉預覽的聲音。不影響匯出。<kbd>V</kbd> 在最後操作的是播放器時有效（最後操作的是時間軸時，則會將時間軸切換為選取模式）</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">切換疊加層顯示（<kbd>H</kbd>）</div>
@@ -229,6 +229,10 @@ hash:
       <div class="kv-row">
         <div class="kv-key">重設</div>
         <div class="kv-val">按 <kbd>0</kbd> 鍵或「重設縮放」按鈕，即可回到原始大小並置中</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">僅顯示影片</div>
+        <div class="kv-val">按下播放器右上按鈕群最左側的按鈕，即可隱藏頁首、側邊欄（與抽屜面板）、時間軸與編輯工具列，將影片放大顯示。再按一次或按 <kbd>Esc</kbd> 即可回到原本的顯示。隱藏期間仍可播放、逐格移動、移至有偵測結果的影格（<kbd>6</kbd> / <kbd>7</kbd>）以及切換預覽（<kbd>M</kbd>）。顯示會在每個視窗各自切換，適合在新增的視窗中只確認影像時使用</div>
       </div>
     </div>
     <figure class="my-4">
@@ -506,7 +510,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">分割（<kbd>Ctrl+K</kbd>）</div>
-        <div class="kv-val">使用時間軸工具列（放大、縮小按鈕右側）的 {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} 按鈕或 <kbd>Ctrl+K</kbd>，以目前影格為界將場景分成 2 個。適用於自動判定遺漏的鏡頭切換，或想在同一鏡頭內變更設定的地方</div>
+        <div class="kv-val">使用時間軸工具列（放大、縮小按鈕右側）的 {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} 按鈕或 <kbd>Ctrl+K</kbd>，以目前影格為界將場景分成 2 個。適用於自動判定遺漏的鏡頭切換，或想在同一鏡頭內變更設定的地方。若要在範圍的兩端一次分割，請使用時間軸範圍模式中的「將此範圍分割為場景」（<a href="#timeline-edit">編輯片段</a>）</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">調整邊界</div>
@@ -515,6 +519,10 @@ hash:
       <div class="kv-row kv-alt">
         <div class="kv-key">刪除</div>
         <div class="kv-val">將滑鼠移到場景列上時出現的 ✕（刪除此場景），會與相鄰的場景合併</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">按一下右鍵</div>
+        <div class="kv-val">在場景列上按一下右鍵並選擇「開啟馬賽克設定」，即會以選取該場景的狀態，在「依場景」分頁開啟<a href="#edit-mosaic">馬賽克設定面板</a></div>
       </div>
     </div>
     <p>場景的變更會儲存為編輯資料，偵測結果本身不會改變。使用「重設所有編輯」即可回到自動判定的狀態。分割場景不會切開匯出的影像。要切開影像本身時，請使用片段的分割（<kbd>Ctrl+Shift+K</kbd>，<a href="#timeline-edit">編輯片段</a>）。</p>
@@ -765,7 +773,7 @@ hash:
     <p>以下是編輯頁面可使用的快捷鍵清單。將滑鼠移到工具列右端的 {% include icon.html name="HelpCircle" class="inline h-3.5 w-3.5 align-[-2px]" %} 上，也會顯示相同的清單。輸入文字時無法使用。</p>
     <ul>
       <li>「時間軸」各列的快捷鍵在顯示時間軸時有效（摺疊時無效）。時間軸編輯的復原與偵測框的 <kbd>Ctrl+Z</kbd> 是分開的，使用 <kbd>Ctrl+Shift+Z</kbd> / <kbd>Ctrl+Shift+Y</kbd></li>
-      <li><kbd>Delete</kbd> 的對象會依最後操作的位置而改變。最後操作的是播放器（影像）時，會刪除選取的偵測框；最後操作的是時間軸時，會刪除選取的片段、文字或音訊軌道。<kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd>（複製 / 貼上）也一樣，在播放器中是偵測框，在時間軸中是片段、文字與音訊軌道（在側邊欄選取文字時，也視為操作了時間軸）</li>
+      <li><kbd>Delete</kbd> 的對象會依最後操作的位置而改變。最後操作的是播放器（影像）時，會刪除選取的偵測框；最後操作的是時間軸時，會刪除選取的片段、文字或音訊軌道。<kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd>（複製 / 貼上）也一樣，在播放器中是偵測框，在時間軸中是片段、文字與音訊軌道（在側邊欄選取文字時，也視為操作了時間軸）。<kbd>V</kbd> 也一樣，最後操作的是播放器時為切換靜音，最後操作的是時間軸時為切換為選取模式（最後操作的是時間軸時，按 <kbd>R</kbd> 會切換為範圍模式）</li>
       <li>快速按 2 次 <kbd>Shift</kbd> 可固定形狀的沿用，再按 2 次或按 <kbd>Esc</kbd> 即可解除。在日文輸入法（IME）等會使用單按 <kbd>Shift</kbd> 的環境中，可能無效</li>
     </ul>
     <figure class="my-4">
@@ -778,7 +786,7 @@ hash:
         <tbody>
           <tr data-shortcut="play_pause"><td rowspan="6">播放</td><td><kbd>Space</kbd></td><td>播放 / 暫停</td></tr>
           <tr data-shortcut="jkl_transport"><td><kbd>J</kbd> / <kbd>K</kbd> / <kbd>L</kbd></td><td>停止 / 停止 / 播放（與 Premiere Pro 相容）</td></tr>
-          <tr data-shortcut="mute_toggle"><td><kbd>V</kbd></td><td>切換靜音</td></tr>
+          <tr data-shortcut="mute_toggle"><td><kbd>V</kbd></td><td>切換靜音（最後操作的是播放器時）</td></tr>
           <tr data-shortcut="speed_down"><td><kbd>,</kbd></td><td>降低播放速度</td></tr>
           <tr data-shortcut="speed_up"><td><kbd>.</kbd></td><td>提高播放速度</td></tr>
           <tr data-shortcut="blank_only_toggle"><td><kbd>B</kbd></td><td>僅播放空白影格（略過有 BBox 的影格）</td></tr>
@@ -818,7 +826,7 @@ hash:
           <tr data-shortcut="tracking_mode_toggle"><td><kbd>X</kbd></td><td>追蹤模式的 ON / OFF（ON 期間，播放 / <kbd>→</kbd> / 滾輪向上時，∞ 連續 BBox 會追隨對象。<a href="#edit-track">追蹤</a>）</td></tr>
           <tr data-shortcut="mosaic_panel_open"><td rowspan="2">工具</td><td><kbd>G</kbd></td><td>開啟馬賽克設定面板</td></tr>
           <tr data-shortcut="scene_split"><td><kbd>Ctrl+K</kbd></td><td>在播放指標的位置分割（同時分割片段與場景。與工具列的剪刀相同，按 1 次 <kbd>Ctrl+Shift+Z</kbd> 即可同時復原兩者）</td></tr>
-          <tr data-shortcut="timeline_clip_split"><td rowspan="10">時間軸</td><td><kbd>Ctrl+Shift+K</kbd></td><td>在播放指標的位置分割（焦點在時間軸上時。與 <kbd>Ctrl+K</kbd> 相同）</td></tr>
+          <tr data-shortcut="timeline_clip_split"><td rowspan="12">時間軸</td><td><kbd>Ctrl+Shift+K</kbd></td><td>在播放指標的位置分割（焦點在時間軸上時。與 <kbd>Ctrl+K</kbd> 相同）</td></tr>
           <tr data-shortcut="timeline_clip_delete"><td><kbd>Backspace</kbd></td><td>刪除選取的片段 / 文字 / 音訊軌道</td></tr>
           <tr data-shortcut="timeline_undo"><td><kbd>Ctrl+Shift+Z</kbd></td><td>復原時間軸編輯</td></tr>
           <tr data-shortcut="timeline_redo"><td><kbd>Ctrl+Shift+Y</kbd></td><td>重做時間軸編輯</td></tr>
@@ -828,6 +836,8 @@ hash:
           <tr data-shortcut="timeline_copy"><td><kbd>Ctrl+C</kbd></td><td>複製選取的元素（最後操作的是時間軸時）</td></tr>
           <tr data-shortcut="timeline_paste"><td><kbd>Ctrl+V</kbd></td><td>貼上複製的元素（文字與音訊貼在播放指標的位置，片段貼在選取片段的後面。最後操作的是時間軸時）</td></tr>
           <tr data-shortcut="timeline_delete"><td><kbd>Delete</kbd></td><td>刪除選取的元素（最後操作的是時間軸時）</td></tr>
+          <tr data-shortcut="timeline_tool_select"><td><kbd>V</kbd></td><td>切換為選取模式（最後操作的是時間軸時）</td></tr>
+          <tr data-shortcut="timeline_tool_range"><td><kbd>R</kbd></td><td>切換為範圍模式（最後操作的是時間軸時）</td></tr>
           <tr data-shortcut="person_gallery_toggle"><td rowspan="7">頁面</td><td><kbd>P</kbd></td><td>開啟 / 關閉人物圖庫</td></tr>
           <tr data-shortcut="media_panel_toggle"><td><kbd>A</kbd></td><td>開啟 / 關閉媒體（側邊欄）</td></tr>
           <tr data-shortcut="timeline_panel_toggle"><td><kbd>T</kbd></td><td>開啟 / 關閉文字 / 浮水印 / 音訊 / 淡化 / 轉場的抽屜面板（上次開啟的項目）</td></tr>
@@ -851,7 +861,7 @@ hash:
           <tr data-shortcut="mouse_edge_click_add"><td>按一下</td><td>按一下所選多邊形的邊以新增頂點</td></tr>
           <tr data-shortcut="mouse_vertex_marquee"><td><kbd>Shift</kbd>+左鍵拖曳</td><td>框住所選多邊形的頂點以一併選取（會合併為相連的區段。只框到 1 個點時就選取該點，短按即可解除）</td></tr>
           <tr data-shortcut="mouse_vertex_bend"><td>拖曳</td><td>拖曳一併選取的頂點內側，固定區段兩端並彎曲（越靠近中央移動越大）</td></tr>
-          <tr data-shortcut="mouse_context_menu"><td>按一下右鍵</td><td>偵測框的追蹤軌跡操作選單（切換性別 / 不套用馬賽克 / 反轉 / 排除遮罩（「設為排除遮罩」/「改回馬賽克」） / 合併 ID / 連接（「從這裡連接」/「設為中間點」/「連接到這裡」） / 變更形狀 / 刪除）。在時間軸的 ID 列上為合併 ID 的清單。在時間軸的長條上則為建立副本、複製、貼上、刪除的選單</td></tr>
+          <tr data-shortcut="mouse_context_menu"><td>按一下右鍵</td><td>偵測框的追蹤軌跡操作選單（切換性別 / 不套用馬賽克 / 反轉 / 排除遮罩（「設為排除遮罩」/「改回馬賽克」） / 合併 ID / 連接（「從這裡連接」/「設為中間點」/「連接到這裡」） / 變更形狀 / 刪除）。在時間軸的 ID 列上為合併 ID 的清單。在時間軸的長條上則為建立副本、複製、貼上、刪除的選單。在場景列上則為「開啟馬賽克設定」</td></tr>
           <tr data-shortcut="mouse_eraser"><td><kbd>E</kbd>+右鍵拖曳</td><td>連續刪除（橡皮擦）。可在工具列的橡皮擦按鈕中選擇「刪除觸碰到的 BBox / 僅刪除觸碰到的部分」「圓形 / 圓角矩形」「大小」。按住的同時播放 / 逐格移動也會持續</td></tr>
         </tbody>
       </table>
@@ -930,6 +940,14 @@ hash:
       <div class="kv-row">
         <div class="kv-key">分割（<kbd>Ctrl+K</kbd> / <kbd>Ctrl+Shift+K</kbd>）</div>
         <div class="kv-val">按時間軸縮放按鈕右側的 {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} 按鈕，或按 <kbd>Ctrl+K</kbd>（焦點在時間軸上時為 <kbd>Ctrl+Shift+K</kbd>），即可在播放指標的位置將片段分成 2 個，同時也分割場景。分割的瞬間，片段的長條會變成 2 個，接點上會出現剪輯標記（斜線與剪刀），場景列則會加上新的編號。由於會選取後半段，可接著進行修剪或刪除。按 1 次「復原」即可同時復原片段與場景</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">範圍模式（<kbd>R</kbd>）</div>
+        <div class="kv-val">在時間軸工具列（放大、縮小按鈕右側）的「選取 / 範圍」中選擇「範圍」，即可在時間軸上拖曳選取範圍（最後操作的是時間軸時也可按 <kbd>R</kbd>，按 <kbd>V</kbd> 可回到「選取」）。範圍會以 2 條縱線與淡色填滿顯示，拖曳兩端的控點可加寬或縮窄範圍。放開拖曳後，會出現「將此範圍分割為場景」「刪除此範圍內的所有馬賽克」「指定類別刪除」「取消」等選項。按「取消」或 <kbd>Esc</kbd> 即可清除範圍</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">範圍的分割與刪除</div>
+        <div class="kv-val">「將此範圍分割為場景」會在範圍的兩端分割片段與場景（與剪刀的分割方式相同，按 1 次 <kbd>Ctrl+Shift+Z</kbd> 即可復原）。「刪除此範圍內的所有馬賽克」會刪除範圍內各影格中目前在時間軸上以長條顯示的框（時間軸上未以長條顯示的框與排除遮罩不會刪除），並會顯示要刪除的 BBox 數量以供確認。「指定類別刪除」可從範圍內的類別中選擇並刪除。兩種刪除都可按 1 次 <kbd>Ctrl+Z</kbd> 復原</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">刪除</div>

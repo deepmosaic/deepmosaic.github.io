@@ -50,7 +50,7 @@
       <li>どれかのウィンドウで枠・モザイク設定・タイムラインを変えると、操作が確定した時点（マウスを離したときなど、約 0.1 秒後）にほかのウィンドウにも反映されます。ドラッグの途中は反映されません</li>
       <li><kbd>Ctrl+Z</kbd>（タイムライン編集は <kbd>Ctrl+Shift+Z</kbd>）の履歴はすべてのウィンドウで共通です。どのウィンドウで押しても、その履歴の最後の操作（ほかのウィンドウでした操作を含みます）が戻り、すべてのウィンドウに反映されます。後から開いたウィンドウでは、開く前の操作は戻せません</li>
       <li>再生位置・ズーム・選択中の枠・プレビュー切替（枠の表示 / モザイク適用プレビュー）・再生速度は、ウィンドウごとに別々です</li>
-      <li>追加したウィンドウには、「マルチウィンドウ」の右に連動のスイッチ（マウスを乗せると「メインウィンドウと連動」と表示されます）が出ます。スイッチが出るのはメインウィンドウが同じプロジェクトを開いている間だけで、メインウィンドウにはスイッチはありません。スイッチをオンにすると、そのウィンドウはメインウィンドウの再生位置にそろいます。その後はどちらのウィンドウでコマ送り・シーク・ホイールをしても同じフレームにそろい、<kbd>Space</kbd> で再生すると一緒に再生します（メインウィンドウ側での操作は要りません。音は再生を始めたウィンドウからだけ出ます。再生中は 1〜2 フレームずれることがあり、止めるとそろいます）。スイッチをオンにしたウィンドウが複数あれば、メインウィンドウを介してすべてが同じフレームにそろいます。スイッチは既定でオフで、オフのウィンドウは動きません。メインウィンドウでホーム画面に戻ったり別のプロジェクトを開いたりしている間は連動を休み（スイッチは隠れ、オンのまま残ります）、メインウィンドウで同じプロジェクトを開き直すと再開します。トリムのプレビュー中と追跡モードの間も連動を休みます</li>
+      <li>追加したウィンドウには、「マルチウィンドウ」の右に連動のスイッチ（マウスを乗せると「メインウィンドウと連動」と表示されます）が出ます。スイッチが出るのはメインウィンドウが同じプロジェクトを開いている間だけで、メインウィンドウにはスイッチはありません。スイッチをオンにすると、そのウィンドウはメインウィンドウの再生位置にそろいます。その後はどちらのウィンドウでコマ送り・シーク・ホイールをしても同じフレームにそろい、<kbd>Space</kbd> で再生すると一緒に再生します（メインウィンドウ側での操作は要りません。音は再生を始めたウィンドウからだけ出ます。再生中は 1〜2 フレームずれることがあり、止めるとそろいます）。スイッチをオンにしたウィンドウが複数あれば、メインウィンドウを介してすべてが同じフレームにそろいます。追加したウィンドウは、開いたときからスイッチがオンです（メインウィンドウが同じプロジェクトを開いていれば、開いた直後にメインウィンドウの再生位置にそろいます）。スイッチをオフにしたウィンドウは動かず、そのウィンドウを閉じるまでオフのままです（開き直すと、またオンで開きます）。メインウィンドウでホーム画面に戻ったり別のプロジェクトを開いたりしている間は連動を休み（スイッチは隠れ、オンのまま残ります）、メインウィンドウで同じプロジェクトを開き直すと再開します。トリムのプレビュー中と追跡モードの間も連動を休みます</li>
       <li>2 つのウィンドウの操作がほぼ同時（約 0.1 秒以内）に同じ所にぶつかったときは、後から届いた操作を丸ごと取り消して「別のウィンドウの変更と重なったため、直前の操作を取り消しました」と表示します</li>
       <li><a href="#edit-encode">エンコード</a>は、ほかのウィンドウの直前の編集も含めて書き出します。<a href="#edit-persons">人物ギャラリー</a>の「人物を再集計」を押すと、ほかのウィンドウは処理が終わるまで操作できなくなり、終わると自動で読み直して元の再生位置に戻ります（どのウィンドウでも <kbd>Ctrl+Z</kbd> の履歴は消えます）</li>
       <li><a href="#edit-track">追跡</a>は同時に 1 つのウィンドウでだけ動きます。別のウィンドウで追跡を始めると、前のウィンドウの追跡は止まります</li>
@@ -82,7 +82,7 @@
       </div>
       <div class="kv-row">
         <div class="kv-key">ミュート（<kbd>V</kbd>）</div>
-        <div class="kv-val">プレビューの音声を消します。書き出しには影響しません</div>
+        <div class="kv-val">プレビューの音声を消します。書き出しには影響しません。<kbd>V</kbd> は最後にプレイヤーを操作したときに効きます（タイムラインを最後に操作したときは、タイムラインの選択モードへの切り替えになります）</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">オーバーレイの表示切替（<kbd>H</kbd>）</div>
@@ -207,6 +207,10 @@
       <div class="kv-row">
         <div class="kv-key">リセット</div>
         <div class="kv-val"><kbd>0</kbd> キー、または「ズームをリセット」ボタンで等倍・中央に戻ります</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">動画だけ表示</div>
+        <div class="kv-val">プレイヤー右上のボタン群のいちばん左のボタンを押すと、ヘッダー・サイドバー（とドロワー）・タイムライン・編集ツールバーを隠し、動画を大きく表示します。もう一度押すか <kbd>Esc</kbd> で元の表示に戻ります。隠している間も、再生・コマ送り・検出のあるフレームへの移動（<kbd>6</kbd> / <kbd>7</kbd>）・プレビュー切替（<kbd>M</kbd>）は使えます。表示はウィンドウごとに切り替わるので、追加したウィンドウで映像だけを確かめるときなどに使います</div>
       </div>
     </div>
     <figure class="my-4">
@@ -484,7 +488,7 @@
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">分割（<kbd>Ctrl+K</kbd>）</div>
-        <div class="kv-val">タイムラインのツールバー（拡大・縮小ボタンの右）の {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} ボタン、または <kbd>Ctrl+K</kbd> で、現在のフレームを境にシーンを 2 つに分けます。自動判定が見逃したカットや、同じカット内で設定を変えたい箇所に使います</div>
+        <div class="kv-val">タイムラインのツールバー（拡大・縮小ボタンの右）の {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} ボタン、または <kbd>Ctrl+K</kbd> で、現在のフレームを境にシーンを 2 つに分けます。自動判定が見逃したカットや、同じカット内で設定を変えたい箇所に使います。範囲の両端でまとめて分けるときは、タイムラインの範囲モードの「この範囲をシーンとして分割」を使います（<a href="#timeline-edit">クリップの編集</a>）</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">境界の調整</div>
@@ -493,6 +497,10 @@
       <div class="kv-row kv-alt">
         <div class="kv-key">削除</div>
         <div class="kv-val">帯にマウスを乗せると出る ✕（このシーンを削除）で、隣のシーンと結合します</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">右クリック</div>
+        <div class="kv-val">帯を右クリックして「モザイク設定を開く」を選ぶと、<a href="#edit-mosaic">モザイク設定パネル</a>が「シーン別」タブでそのシーンを選んだ状態で開きます</div>
       </div>
     </div>
     <p>シーンの変更は編集データとして保存され、検出結果そのものは変わりません。「全編集リセット」で自動判定の状態に戻ります。シーンの分割は書き出す映像を切りません。映像そのものを切り分けるときは、クリップの分割（<kbd>Ctrl+Shift+K</kbd>、<a href="#timeline-edit">クリップの編集</a>）を使います。</p>
@@ -743,7 +751,7 @@
     <p>編集ページで使えるショートカットの一覧です。ツールバー右端の {% include icon.html name="HelpCircle" class="inline h-3.5 w-3.5 align-[-2px]" %} にマウスを乗せても同じ一覧が表示されます。文字入力中は無効です。</p>
     <ul>
       <li>「タイムライン」の行は、タイムラインを表示しているときに効きます（折りたたみ中は効きません）。取り消しは検出枠の <kbd>Ctrl+Z</kbd> と別で、タイムライン編集は <kbd>Ctrl+Shift+Z</kbd> / <kbd>Ctrl+Shift+Y</kbd> です</li>
-      <li><kbd>Delete</kbd> は、最後に操作した場所で対象が変わります。プレイヤー（映像）を最後に触ったときは選択中の検出枠を、タイムラインを最後に触ったときは選択中のクリップ・テキスト・音声トラックを削除します。<kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd>（コピー / 貼り付け）も同じで、プレイヤーなら検出枠、タイムラインならクリップ・テキスト・音声トラックが対象です（サイドバーでテキストを選んだときもタイムラインを触ったことになります）</li>
+      <li><kbd>Delete</kbd> は、最後に操作した場所で対象が変わります。プレイヤー（映像）を最後に触ったときは選択中の検出枠を、タイムラインを最後に触ったときは選択中のクリップ・テキスト・音声トラックを削除します。<kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd>（コピー / 貼り付け）も同じで、プレイヤーなら検出枠、タイムラインならクリップ・テキスト・音声トラックが対象です（サイドバーでテキストを選んだときもタイムラインを触ったことになります）。<kbd>V</kbd> も同じで、プレイヤーを最後に触ったときはミュート切替、タイムラインを最後に触ったときは選択モードへの切り替えです（タイムラインを最後に触ったときは、<kbd>R</kbd> で範囲モードに切り替わります）</li>
       <li><kbd>Shift</kbd> を素早く 2 回押すと形の引き継ぎを固定し、もう一度 2 回か <kbd>Esc</kbd> で解除します。日本語入力（IME）などが <kbd>Shift</kbd> の単押しを使う環境では効かないことがあります</li>
     </ul>
     <figure class="my-4">
@@ -756,7 +764,7 @@
         <tbody>
           <tr data-shortcut="play_pause"><td rowspan="6">再生</td><td><kbd>Space</kbd></td><td>再生 / 一時停止</td></tr>
           <tr data-shortcut="jkl_transport"><td><kbd>J</kbd> / <kbd>K</kbd> / <kbd>L</kbd></td><td>停止 / 停止 / 再生（Premiere Pro 互換）</td></tr>
-          <tr data-shortcut="mute_toggle"><td><kbd>V</kbd></td><td>ミュート切替</td></tr>
+          <tr data-shortcut="mute_toggle"><td><kbd>V</kbd></td><td>ミュート切替（最後にプレイヤーを操作したとき）</td></tr>
           <tr data-shortcut="speed_down"><td><kbd>,</kbd></td><td>再生速度を下げる</td></tr>
           <tr data-shortcut="speed_up"><td><kbd>.</kbd></td><td>再生速度を上げる</td></tr>
           <tr data-shortcut="blank_only_toggle"><td><kbd>B</kbd></td><td>空白のみ再生（bbox のあるフレームをスキップ）</td></tr>
@@ -796,7 +804,7 @@
           <tr data-shortcut="tracking_mode_toggle"><td><kbd>X</kbd></td><td>追跡モードの ON / OFF（ON の間、再生 / <kbd>→</kbd> / ホイール上で ∞ 連続 bbox が対象を追う。<a href="#edit-track">追跡</a>）</td></tr>
           <tr data-shortcut="mosaic_panel_open"><td rowspan="2">ツール</td><td><kbd>G</kbd></td><td>モザイク設定パネルを開く</td></tr>
           <tr data-shortcut="scene_split"><td><kbd>Ctrl+K</kbd></td><td>再生ヘッドの位置で分割（クリップとシーンを同時に割ります。ツールバーのハサミと同じで、<kbd>Ctrl+Shift+Z</kbd> 1 回で両方戻ります）</td></tr>
-          <tr data-shortcut="timeline_clip_split"><td rowspan="10">タイムライン</td><td><kbd>Ctrl+Shift+K</kbd></td><td>再生ヘッドの位置で分割（タイムラインにフォーカスがあるとき。<kbd>Ctrl+K</kbd> と同じ）</td></tr>
+          <tr data-shortcut="timeline_clip_split"><td rowspan="12">タイムライン</td><td><kbd>Ctrl+Shift+K</kbd></td><td>再生ヘッドの位置で分割（タイムラインにフォーカスがあるとき。<kbd>Ctrl+K</kbd> と同じ）</td></tr>
           <tr data-shortcut="timeline_clip_delete"><td><kbd>Backspace</kbd></td><td>選択中のクリップ / テキスト / 音声トラックを削除</td></tr>
           <tr data-shortcut="timeline_undo"><td><kbd>Ctrl+Shift+Z</kbd></td><td>タイムライン編集を元に戻す</td></tr>
           <tr data-shortcut="timeline_redo"><td><kbd>Ctrl+Shift+Y</kbd></td><td>タイムライン編集をやり直す</td></tr>
@@ -806,6 +814,8 @@
           <tr data-shortcut="timeline_copy"><td><kbd>Ctrl+C</kbd></td><td>選択中の要素をコピー（最後にタイムラインを操作したとき）</td></tr>
           <tr data-shortcut="timeline_paste"><td><kbd>Ctrl+V</kbd></td><td>コピーした要素を貼り付け（テキスト・音声は再生ヘッドの位置、クリップは選択中のクリップの後ろ。最後にタイムラインを操作したとき）</td></tr>
           <tr data-shortcut="timeline_delete"><td><kbd>Delete</kbd></td><td>選択中の要素を削除（最後にタイムラインを操作したとき）</td></tr>
+          <tr data-shortcut="timeline_tool_select"><td><kbd>V</kbd></td><td>選択モードにする（最後にタイムラインを操作したとき）</td></tr>
+          <tr data-shortcut="timeline_tool_range"><td><kbd>R</kbd></td><td>範囲モードにする（最後にタイムラインを操作したとき）</td></tr>
           <tr data-shortcut="person_gallery_toggle"><td rowspan="7">ページ</td><td><kbd>P</kbd></td><td>人物ギャラリーを開閉</td></tr>
           <tr data-shortcut="media_panel_toggle"><td><kbd>A</kbd></td><td>メディア（サイドバー）を開閉</td></tr>
           <tr data-shortcut="timeline_panel_toggle"><td><kbd>T</kbd></td><td>テキスト / 透かし / 音声 / フェード / トランジションのドロワーを開閉（直前に開いていた項目）</td></tr>
@@ -829,7 +839,7 @@
           <tr data-shortcut="mouse_edge_click_add"><td>クリック</td><td>選択中の多角形の辺をクリックして頂点を追加</td></tr>
           <tr data-shortcut="mouse_vertex_marquee"><td><kbd>Shift</kbd>+左ドラッグ</td><td>選択中の多角形の頂点を囲んでまとめて選ぶ（つながった区間にまとまる。1 点なら 1 点の選択、タップで解除）</td></tr>
           <tr data-shortcut="mouse_vertex_bend"><td>ドラッグ</td><td>まとめて選んだ頂点の内側をドラッグして、区間の両端を固定したまま曲げる（中央ほど大きく動く）</td></tr>
-          <tr data-shortcut="mouse_context_menu"><td>右クリック</td><td>検出枠のトラック操作メニュー（性別切替 / モザイク除外 / 反転 / 回避マスク（「回避マスクにする」/「モザイクに戻す」） / ID の統合 / つなぐ（「ここからつなぐ」/「中間地点にする」/「ここへつなぐ」） / 形の変更 / 削除）。タイムラインの ID の行では ID の統合の一覧。タイムラインの帯では複製・コピー・ペースト・削除のメニュー</td></tr>
+          <tr data-shortcut="mouse_context_menu"><td>右クリック</td><td>検出枠のトラック操作メニュー（性別切替 / モザイク除外 / 反転 / 回避マスク（「回避マスクにする」/「モザイクに戻す」） / ID の統合 / つなぐ（「ここからつなぐ」/「中間地点にする」/「ここへつなぐ」） / 形の変更 / 削除）。タイムラインの ID の行では ID の統合の一覧。タイムラインの帯では複製・コピー・ペースト・削除のメニュー。シーンの帯では「モザイク設定を開く」</td></tr>
           <tr data-shortcut="mouse_eraser"><td><kbd>E</kbd>+右ドラッグ</td><td>連続削除（消しゴム）。ツールバーの消しゴムボタンで「触れた BBox を削除 / 触れた部分だけ削除」「円 / 角丸四角」「大きさ」を選べます。押したまま再生 / コマ送りしても続きます</td></tr>
         </tbody>
       </table>
@@ -908,6 +918,14 @@
       <div class="kv-row">
         <div class="kv-key">分割（<kbd>Ctrl+K</kbd> / <kbd>Ctrl+Shift+K</kbd>）</div>
         <div class="kv-val">タイムラインのズームボタンの右にある {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} ボタン、または <kbd>Ctrl+K</kbd>（タイムラインにフォーカスがあるときは <kbd>Ctrl+Shift+K</kbd>）で、再生ヘッドの位置でクリップを 2 つに分け、同時にシーンも分けます。分けた瞬間にクリップの帯が 2 つになり、継ぎ目にカットの印（斜線とはさみ）、シーンの帯に新しい番号が付きます。後半が選択されるので、続けてトリムや削除ができます。「元に戻す」1 回でクリップとシーンの両方が戻ります</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">範囲モード（<kbd>R</kbd>）</div>
+        <div class="kv-val">タイムラインのツールバー（拡大・縮小ボタンの右）の「選択 / 範囲」で「範囲」を選ぶと（タイムラインを最後に操作したときは <kbd>R</kbd> でも選べます。<kbd>V</kbd> で「選択」に戻ります）、タイムラインをドラッグして範囲を選べます。範囲は縦線 2 本と薄い塗りで表示され、両端のつまみをドラッグして広げたり狭めたりできます。ドラッグを離すと「この範囲をシーンとして分割」「この範囲のモザイクをすべて削除」「クラスを指定して削除」「キャンセル」の選択肢が出ます。「キャンセル」か <kbd>Esc</kbd> で範囲が消えます</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">範囲の分割・削除</div>
+        <div class="kv-val">「この範囲をシーンとして分割」は、範囲の両端でクリップとシーンを分けます（はさみと同じ切り方で、<kbd>Ctrl+Shift+Z</kbd> 1 回で元に戻ります）。「この範囲のモザイクをすべて削除」は、範囲の中のフレームで、いまタイムラインの帯に表示されている枠を削除します（タイムラインに帯が出ていない枠と回避マスクは削除しません）。削除する BBox の数を示した確認が出ます。「クラスを指定して削除」では、範囲の中にあるクラスの一覧から選んで削除します。どちらの削除も <kbd>Ctrl+Z</kbd> 1 回で元に戻ります</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">削除</div>

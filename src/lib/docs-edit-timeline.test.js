@@ -136,6 +136,8 @@ const EDIT_SHORTCUTS_FIXTURE = [
 	['timeline_copy', 'タイムライン', ['Ctrl', 'C']],
 	['timeline_paste', 'タイムライン', ['Ctrl', 'V']],
 	['timeline_delete', 'タイムライン', ['Delete']],
+	['timeline_tool_select', 'タイムライン', ['V']],
+	['timeline_tool_range', 'タイムライン', ['R']],
 	['person_gallery_toggle', 'ページ', ['P']],
 	['media_panel_toggle', 'ページ', ['A']],
 	['timeline_panel_toggle', 'ページ', ['T']],
@@ -168,8 +170,9 @@ const EDIT_SHORTCUTS_FIXTURE = [
  * BBox のコピー / 貼り付け (bbox_copy / bbox_paste、delete_bbox の直後) と BBox A→B をつなぐ
  * (bbox_bridge = Y、中間地点の bbox_bridge_mid = Shift+Y、凡例専用の bbox_bridge_cancel = Esc、bbox_paste の直後) も含む。
  * 前 / 次の検出のあるフレームへ (jump_prev_detected = 6 / jump_next_detected = 7、jump_next_empty の直後) も含む。
+ * 範囲モードの切り替え (timeline_tool_select = V / timeline_tool_range = R、timeline_delete の直後) も含む。
  */
-const SHORTCUT_ROW_COUNT = 77
+const SHORTCUT_ROW_COUNT = 79
 
 /** タイムライン編集の節。/docs/#… の深いリンクになるので、変えるときは参照元も直す。 */
 const NEW_SECTIONS = [

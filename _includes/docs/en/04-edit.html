@@ -1,18 +1,18 @@
 {%- comment -%}
 source: _includes/docs/04-edit.html
 hash:
-  edit-overview: 36af245feabf9212
-  edit-player: 4fa6d7fe982d9b69
-  edit-zoom: feda739f7e19206f
+  edit-overview: 0eed4167d36c259d
+  edit-player: 3c8a5f5a2470d89c
+  edit-zoom: 412e5d058f639959
   edit-bbox: 3c929e61f83cce2e
   edit-track: 09a6030e65fa0b85
-  edit-scenes: 5c6de5784d7983d1
+  edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
   edit-mosaic: 69d0ea18e9c0a67d
   edit-persons: 5738e40c9482638b
-  shortcuts: e3cd51fd8ad2af9c
+  shortcuts: e7a963fc3b31f3dc
   edit-sidebar: a79fa6a7d8ebf971
-  timeline-edit: 9b9790138c3544d6
+  timeline-edit: 8cafe8250709f21c
   edit-media: be1280c18a091c35
   edit-text: 93ef1e830ba73747
   edit-watermark: 204c0d82dad75bf0
@@ -72,7 +72,7 @@ hash:
       <li>When you change boxes, mosaic settings, or the timeline in any window, the change is reflected in the other windows as soon as the operation is finished (for example, when you release the mouse button; about 0.1 seconds). Changes in the middle of a drag aren't reflected</li>
       <li>The <kbd>Ctrl+Z</kbd> history (<kbd>Ctrl+Shift+Z</kbd> for timeline editing) is shared by all windows. Pressing it in any window undoes the last operation in that history (including operations made in other windows), and the result is reflected in all windows. In a window opened later, you can't undo operations made before it opened</li>
       <li>The playback position, zoom, selected box, preview toggle (boxes / mosaic preview), and playback speed are separate for each window</li>
-      <li>In an added window, a link switch appears to the right of "Multi-window" (hovering over it shows "Link with the main window"). The switch appears only while the main window has the same project open, and the main window itself has no switch. When you turn the switch on, that window moves to the main window's playback position. After that, stepping frames, seeking, or using the wheel in either window keeps both on the same frame, and pressing <kbd>Space</kbd> plays them together (you don't need to do anything in the main window; sound comes only from the window where playback started; during playback they can be off by 1 to 2 frames, and they line up again when you stop). If the switch is on in more than one window, all of them stay on the same frame through the main window. The switch is off by default, and windows with it off don't move. While the main window is back on the home screen or has another project open, linking pauses (the switch is hidden and stays on), and it resumes when you open the same project again in the main window. Linking also pauses during the trim preview and in tracking mode</li>
+      <li>In an added window, a link switch appears to the right of "Multi-window" (hovering over it shows "Link with the main window"). The switch appears only while the main window has the same project open, and the main window itself has no switch. When you turn the switch on, that window moves to the main window's playback position. After that, stepping frames, seeking, or using the wheel in either window keeps both on the same frame, and pressing <kbd>Space</kbd> plays them together (you don't need to do anything in the main window; sound comes only from the window where playback started; during playback they can be off by 1 to 2 frames, and they line up again when you stop). If the switch is on in more than one window, all of them stay on the same frame through the main window. An added window opens with the switch on (if the main window has the same project open, it moves to the main window's playback position right after opening). A window with the switch turned off doesn't move, and the switch stays off until you close that window (it opens with the switch on again next time). While the main window is back on the home screen or has another project open, linking pauses (the switch is hidden and stays on), and it resumes when you open the same project again in the main window. Linking also pauses during the trim preview and in tracking mode</li>
       <li>If operations in two windows hit the same part at almost the same time (within about 0.1 seconds), the operation that arrived later is undone as a whole, and "Your last change was undone because it overlapped with a change in another window." is shown</li>
       <li><a href="#edit-encode">Export</a> includes the latest edits made in the other windows. When you press "Regroup people" in the <a href="#edit-persons">Person gallery</a>, the other windows can't be used until the processing finishes, and then they reload automatically and return to their playback positions (the <kbd>Ctrl+Z</kbd> history is cleared in every window)</li>
       <li><a href="#edit-track">Tracking</a> runs in only one window at a time. If you start tracking in another window, tracking in the previous window stops</li>
@@ -104,7 +104,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Mute (<kbd>V</kbd>)</div>
-        <div class="kv-val">Mutes the preview audio. Doesn't affect export</div>
+        <div class="kv-val">Mutes the preview audio. Doesn't affect export. <kbd>V</kbd> works when you last worked in the player (if you last worked on the timeline, it switches the timeline to select mode)</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Toggle overlay (<kbd>H</kbd>)</div>
@@ -229,6 +229,10 @@ hash:
       <div class="kv-row">
         <div class="kv-key">Reset</div>
         <div class="kv-val">Press the <kbd>0</kbd> key or the "Reset zoom" button to return to 100% and center the view</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Video only</div>
+        <div class="kv-val">Press the leftmost button in the button group at the top right of the player to hide the header, the sidebar (and drawer), the timeline, and the edit toolbar and show the video larger. Press it again or press <kbd>Esc</kbd> to go back to the normal view. While they're hidden, you can still play, step through frames, move to frames with detections (<kbd>6</kbd> / <kbd>7</kbd>), and toggle the preview (<kbd>M</kbd>). The view switches separately in each window, which is useful for checking only the video in an added window</div>
       </div>
     </div>
     <figure class="my-4">
@@ -506,7 +510,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Split (<kbd>Ctrl+K</kbd>)</div>
-        <div class="kv-val">Use the {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} button in the timeline toolbar (to the right of the zoom buttons), or <kbd>Ctrl+K</kbd>, to split the scene in two at the current frame. Use this for cuts the automatic detection missed, or where you want to change settings within the same cut</div>
+        <div class="kv-val">Use the {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} button in the timeline toolbar (to the right of the zoom buttons), or <kbd>Ctrl+K</kbd>, to split the scene in two at the current frame. Use this for cuts the automatic detection missed, or where you want to change settings within the same cut. To split at both ends of a range at once, use "Split this range into a scene" in the timeline's range mode (<a href="#timeline-edit">Editing clips</a>)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Adjusting boundaries</div>
@@ -515,6 +519,10 @@ hash:
       <div class="kv-row kv-alt">
         <div class="kv-key">Delete</div>
         <div class="kv-val">Use the X (Delete this scene) that appears when you hover over a strip to merge the scene with the adjacent one</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Right-click</div>
+        <div class="kv-val">Right-click a strip and choose "Open mosaic settings" to open the <a href="#edit-mosaic">Mosaic settings panel</a> on the "By scene" tab with that scene selected</div>
       </div>
     </div>
     <p>Scene changes are saved as edit data, and the detection results themselves don't change. "Reset all edits" returns the scenes to their automatically detected state. Splitting a scene doesn't cut the exported video. To cut the video itself into pieces, split a clip (<kbd>Ctrl+Shift+K</kbd>, <a href="#timeline-edit">Editing clips</a>).</p>
@@ -765,7 +773,7 @@ hash:
     <p>This is a list of the shortcuts you can use on the edit page. You can also hover over {% include icon.html name="HelpCircle" class="inline h-3.5 w-3.5 align-[-2px]" %} at the right end of the toolbar to show the same list. Shortcuts don't work while you're typing text.</p>
     <ul>
       <li>Rows in the "Timeline" category work while the timeline is shown (not while it's collapsed). Undo is separate from <kbd>Ctrl+Z</kbd> for detection boxes: timeline edits use <kbd>Ctrl+Shift+Z</kbd> / <kbd>Ctrl+Shift+Y</kbd></li>
-      <li><kbd>Delete</kbd> acts on a different target depending on where you last worked. If you last touched the player (video), it deletes the selected detection box; if you last touched the timeline, it deletes the selected clip, text, or audio track. <kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> (copy / paste) work the same way: in the player they act on detection boxes, and on the timeline they act on clips, text, and audio tracks (selecting text in the sidebar also counts as touching the timeline)</li>
+      <li><kbd>Delete</kbd> acts on a different target depending on where you last worked. If you last touched the player (video), it deletes the selected detection box; if you last touched the timeline, it deletes the selected clip, text, or audio track. <kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> (copy / paste) work the same way: in the player they act on detection boxes, and on the timeline they act on clips, text, and audio tracks (selecting text in the sidebar also counts as touching the timeline). <kbd>V</kbd> works the same way: if you last touched the player, it mutes / unmutes; if you last touched the timeline, it switches to select mode (when you last touched the timeline, <kbd>R</kbd> switches to range mode)</li>
       <li>Press <kbd>Shift</kbd> twice quickly to lock shape carry-over; press it twice again or press <kbd>Esc</kbd> to unlock. This may not work in environments where an input method (IME), such as Japanese input, uses a single press of <kbd>Shift</kbd></li>
     </ul>
     <figure class="my-4">
@@ -778,7 +786,7 @@ hash:
         <tbody>
           <tr data-shortcut="play_pause"><td rowspan="6">Playback</td><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
           <tr data-shortcut="jkl_transport"><td><kbd>J</kbd> / <kbd>K</kbd> / <kbd>L</kbd></td><td>Stop / Stop / Play (compatible with Premiere Pro)</td></tr>
-          <tr data-shortcut="mute_toggle"><td><kbd>V</kbd></td><td>Mute / unmute</td></tr>
+          <tr data-shortcut="mute_toggle"><td><kbd>V</kbd></td><td>Mute / unmute (when you last worked in the player)</td></tr>
           <tr data-shortcut="speed_down"><td><kbd>,</kbd></td><td>Decrease playback speed</td></tr>
           <tr data-shortcut="speed_up"><td><kbd>.</kbd></td><td>Increase playback speed</td></tr>
           <tr data-shortcut="blank_only_toggle"><td><kbd>B</kbd></td><td>Play blank frames only (skips frames that have a BBox)</td></tr>
@@ -818,7 +826,7 @@ hash:
           <tr data-shortcut="tracking_mode_toggle"><td><kbd>X</kbd></td><td>Turn tracking mode on / off (while it's on, the ∞ continuous BBox follows the target during playback, with <kbd>→</kbd>, and when you scroll the wheel up. See <a href="#edit-track">Tracking</a>)</td></tr>
           <tr data-shortcut="mosaic_panel_open"><td rowspan="2">Tools</td><td><kbd>G</kbd></td><td>Open mosaic settings panel</td></tr>
           <tr data-shortcut="scene_split"><td><kbd>Ctrl+K</kbd></td><td>Split at the playhead (splits the clip and the scene at the same time. Same as the scissors in the toolbar; a single <kbd>Ctrl+Shift+Z</kbd> undoes both)</td></tr>
-          <tr data-shortcut="timeline_clip_split"><td rowspan="10">Timeline</td><td><kbd>Ctrl+Shift+K</kbd></td><td>Split at the playhead (when the timeline has focus. Same as <kbd>Ctrl+K</kbd>)</td></tr>
+          <tr data-shortcut="timeline_clip_split"><td rowspan="12">Timeline</td><td><kbd>Ctrl+Shift+K</kbd></td><td>Split at the playhead (when the timeline has focus. Same as <kbd>Ctrl+K</kbd>)</td></tr>
           <tr data-shortcut="timeline_clip_delete"><td><kbd>Backspace</kbd></td><td>Delete the selected clip / text / audio track</td></tr>
           <tr data-shortcut="timeline_undo"><td><kbd>Ctrl+Shift+Z</kbd></td><td>Undo timeline edit</td></tr>
           <tr data-shortcut="timeline_redo"><td><kbd>Ctrl+Shift+Y</kbd></td><td>Redo timeline edit</td></tr>
@@ -828,6 +836,8 @@ hash:
           <tr data-shortcut="timeline_copy"><td><kbd>Ctrl+C</kbd></td><td>Copy the selected element (when you last worked on the timeline)</td></tr>
           <tr data-shortcut="timeline_paste"><td><kbd>Ctrl+V</kbd></td><td>Paste the copied element (text and audio at the playhead, clips after the selected clip. When you last worked on the timeline)</td></tr>
           <tr data-shortcut="timeline_delete"><td><kbd>Delete</kbd></td><td>Delete the selected element (when you last worked on the timeline)</td></tr>
+          <tr data-shortcut="timeline_tool_select"><td><kbd>V</kbd></td><td>Switch to select mode (when the timeline was used last)</td></tr>
+          <tr data-shortcut="timeline_tool_range"><td><kbd>R</kbd></td><td>Switch to range mode (when the timeline was used last)</td></tr>
           <tr data-shortcut="person_gallery_toggle"><td rowspan="7">Page</td><td><kbd>P</kbd></td><td>Open / close person gallery</td></tr>
           <tr data-shortcut="media_panel_toggle"><td><kbd>A</kbd></td><td>Open / close media (sidebar)</td></tr>
           <tr data-shortcut="timeline_panel_toggle"><td><kbd>T</kbd></td><td>Open / close the text / watermark / audio / fade / transition drawer (the item you opened last)</td></tr>
@@ -851,7 +861,7 @@ hash:
           <tr data-shortcut="mouse_edge_click_add"><td>Click</td><td>Click an edge of the selected polygon to add a point</td></tr>
           <tr data-shortcut="mouse_vertex_marquee"><td><kbd>Shift</kbd>+left-drag</td><td>Drag around points of the selected polygon to select them together (they're grouped into one connected segment. If it's 1 point, that single point is selected; tap to clear)</td></tr>
           <tr data-shortcut="mouse_vertex_bend"><td>Drag</td><td>Drag inside the points you selected together to bend the segment while both of its ends stay fixed (points nearer the middle move more)</td></tr>
-          <tr data-shortcut="mouse_context_menu"><td>Right-click</td><td>Track menu for the detection box (switch gender / exclude from mosaic / invert / exclusion mask ("Make exclusion mask" / "Change back to mosaic") / merge IDs / connect ("Connect from here" / "Add as waypoint" / "Connect to here") / change shape / delete). On an ID row of the timeline, the list for merging IDs. On a bar of the timeline, a menu to duplicate, copy, paste, and delete</td></tr>
+          <tr data-shortcut="mouse_context_menu"><td>Right-click</td><td>Track menu for the detection box (switch gender / exclude from mosaic / invert / exclusion mask ("Make exclusion mask" / "Change back to mosaic") / merge IDs / connect ("Connect from here" / "Add as waypoint" / "Connect to here") / change shape / delete). On an ID row of the timeline, the list for merging IDs. On a bar of the timeline, a menu to duplicate, copy, paste, and delete. On a scene strip, "Open mosaic settings"</td></tr>
           <tr data-shortcut="mouse_eraser"><td><kbd>E</kbd>+right-drag</td><td>Delete continuously (eraser). With the eraser button in the toolbar, you can choose "Delete touched BBoxes / Delete only touched parts", "Circle / Rounded rectangle", and "Size". It keeps working if you play or step frames while holding it down</td></tr>
         </tbody>
       </table>
@@ -930,6 +940,14 @@ hash:
       <div class="kv-row">
         <div class="kv-key">Split (<kbd>Ctrl+K</kbd> / <kbd>Ctrl+Shift+K</kbd>)</div>
         <div class="kv-val">Use the {% include icon.html name="Scissors" class="inline h-3.5 w-3.5 align-[-2px]" %} button to the right of the timeline zoom buttons, or <kbd>Ctrl+K</kbd> (<kbd>Ctrl+Shift+K</kbd> when the timeline has focus), to split the clip in two at the playhead and split the scene at the same time. The clip bar immediately becomes two, a cut mark (diagonal lines and scissors) appears at the join, and the scene strip gets a new number. The second half is selected, so you can go on to trim or delete it. A single "Undo" restores both the clip and the scene</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Range mode (<kbd>R</kbd>)</div>
+        <div class="kv-val">Choose "Range" in "Select / Range" in the timeline toolbar (to the right of the zoom buttons) to select a range by dragging on the timeline (you can also press <kbd>R</kbd> when you last worked on the timeline; press <kbd>V</kbd> to go back to "Select"). The range is shown with two vertical lines and a light fill, and you can drag the handles at both ends to widen or narrow it. When you release the drag, the options "Split this range into a scene", "Delete all mosaic areas in this range", "Delete by class", and "Cancel" appear. "Cancel" or <kbd>Esc</kbd> clears the range</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Splitting and deleting a range</div>
+        <div class="kv-val">"Split this range into a scene" splits the clip and the scene at both ends of the range (the same way as the scissors; a single <kbd>Ctrl+Shift+Z</kbd> undoes it). "Delete all mosaic areas in this range" deletes the boxes in the frames of the range that are currently shown as bars on the timeline (boxes that aren't shown as bars on the timeline and exclusion masks aren't deleted). A confirmation showing the number of BBoxes to delete appears. "Delete by class" lets you choose from the classes in the range and delete them. Either deletion is undone with a single <kbd>Ctrl+Z</kbd></div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Delete</div>
