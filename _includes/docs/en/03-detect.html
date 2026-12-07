@@ -2,7 +2,7 @@
 source: _includes/docs/03-detect.html
 hash:
   import: 2a8122318c96e079
-  detect-options: 4b1c7888fe674638
+  detect-options: 954c31c67fc65c03
   detect-mosaic: 3fd831c82bdc9d38
   batch: aacda8c5fc093c4a
   detect: 6d5b9f8d5343d1cc
@@ -155,7 +155,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Detection targets</div>
-        <div class="kv-val">Choose from "Body areas", "Male faces", "Female faces", and "Mosaic" (by default, the 3 other than "Mosaic" are ON and "Mosaic" is OFF). Your selection is saved and carried over the next time you load videos. In the Desktop app, turning on "Mosaic" disables the body area and face check boxes and the default mosaic settings, and "Only the boxes around mosaic areas are detected. Body area detection, face detection, and the default mosaic settings are not used." appears (in the Web app, you can use it together with body areas and faces. See <a href="/en/docs/web/#diff">Differences from the Desktop app</a>)</div>
+        <div class="kv-val">Choose from "Body areas", "Male faces", "Female faces", and "Mosaic" (by default, the 3 other than "Mosaic" are ON and "Mosaic" is OFF). Your selection is saved and carried over the next time you load videos. In the Desktop app, turning on "Mosaic" disables the body area and face check boxes and the default mosaic settings, and "Only the boxes around mosaic areas are detected. Body area detection, face detection, and the default mosaic settings are not used." appears (in the Web app, you can use it together with body areas and faces. See <a href="/en/docs/web/#diff">Differences from the Desktop app</a>). In the Desktop app, "Male faces" and "Female faces" can be selected when you're signed in (when you aren't signed in, they can't be selected, and a message inviting you to sign in appears on this screen with a "Sign in" button)</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Pixel size</div>
@@ -175,7 +175,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Mosaic refinement</div>
-        <div class="kv-val">Inside each detected box, AI creates an outline that follows the shape of the object, and mosaic is applied in that shape instead of the rectangular box. <b>It is on by default in environments with a CUDA-capable NVIDIA GPU</b>, and no setting or notice for it appears on this screen. Separate parts get separate outlines, and you can work with them in that shape on the edit page (to go back to a rectangle, right-click on the edit page and select "Change shape"). Detection takes longer (as a guide, about +107 seconds per minute of video on a PC with a GPU). <b>It isn't available in environments without a CUDA-capable NVIDIA GPU,</b> and mosaic is applied with rectangular boxes instead</div>
+        <div class="kv-val">Based on each detected box, AI creates an outline that follows the shape of the object, and mosaic is applied in that shape instead of the rectangular box. The outline may extend slightly beyond the detected box. <b>It is on by default in environments with a CUDA-capable NVIDIA GPU when you're signed in</b>, and no setting or notice for it appears on this screen. Separate parts get separate outlines, and you can work with them in that shape on the edit page (to go back to a rectangle, right-click on the edit page and select "Change shape"). Detection takes longer (as a guide, about +107 seconds per minute of video on a PC with a GPU). <b>It isn't available in environments without a CUDA-capable NVIDIA GPU or when you aren't signed in,</b> and mosaic is applied with rectangular boxes instead</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Mosaic</div>

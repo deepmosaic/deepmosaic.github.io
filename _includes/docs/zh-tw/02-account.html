@@ -2,7 +2,7 @@
 source: _includes/docs/02-account.html
 hash:
   _head: af4397bcf97f87a7
-  license: 4193661c77673c25
+  license: 758bcf9d82b6abc7
   plan: bade68096eecdac5
   account: 7c9f478c8192e0dc
   support: 4f9c6c95dcbef49c
@@ -12,7 +12,7 @@ hash:
   {% include docs-h2.html kicker="帳號" title="登入與授權" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
     <p>可免費使用的期間為<strong>自首次啟動當日起 {{ free_plan.free_window_days }} 天</strong>。下載後不需登入即可立即試用，累計最多 30 分鐘。免費註冊帳號後，可增加到累計 {{ free_plan.included_hours }} 小時。在同 1 台電腦上，即使以其他帳號重新註冊，免費額度合計最多仍為 2 小時。免費期間會在 {{ free_plan.free_window_days }} 天屆滿或達到累計上限時結束，以先到者為準。不需要登記信用卡。個人方案（HOBBY）以信用卡付款（Enterprise 以請款單銀行轉帳付款。<a href="#team">組織管理</a>）。</p>
-    <p>登入後，即使是免費方案，可偵測時間也會增加；在搭載 NVIDIA GPU 的電腦上，還能以高精度模型進行偵測（未登入時會以輕量模型偵測）。</p>
+    <p>登入後，即使是免費方案，可偵測時間也會增加，並可使用臉部偵測（「男性臉部」「女性臉部」）；在搭載 NVIDIA GPU 的電腦上，還能以高精度模型與馬賽克精修（貼合物體形狀的馬賽克）進行偵測（未登入時會以輕量模型偵測，並以方形框套用馬賽克）。</p>
     <ul>
       <li>免費：自首次啟動當日起 {{ free_plan.free_window_days }} 天內，可匯入累計最多 {{ free_plan.included_hours }} 小時的影片（未註冊為 30 分鐘／不需登記信用卡）</li>
       <li>付費方案：各方案的內含時數請參閱<a href="/zh-tw/price/">價格頁面</a></li>
