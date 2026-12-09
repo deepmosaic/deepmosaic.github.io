@@ -5,7 +5,7 @@ hash:
   timecode: f748d055179c7e6f
   encode-progress: 191c6d9ebd950d22
   project-io: bdb4091349742833
-  premiere: 534b4c27621fd5be
+  premiere: dd10c33a9397282c
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -179,7 +179,7 @@ hash:
     <p>When you send, the "Premiere Pro integration" widget appears at the bottom right of the screen and moves from "Processing in Premiere Pro…" to "Import into Premiere Pro complete". Premiere Pro then does the following to the sequence in the open project.</p>
     <ul>
       <li>The original clip is duplicated onto the video track above, and Premiere Pro's standard "Mosaic" effect is applied along with a "Crop" effect keyframed to match the detection boxes (1 clip per detected object)</li>
-      <li>The boxes from the detection results, the block size set by the pixel size, and the overall edge feather value are carried over. Changes made on the edit page (adding, moving, deleting, or reshaping boxes, mosaic exclusions, and exclusion masks, including existing boxes changed into exclusion masks) and "Blur strength" and "By time" in the mosaic settings are not carried over, but they are applied when you export</li>
+      <li>The boxes from the detection results, the block size set by the pixel size, and the overall edge feather value are carried over. Changes made on the edit page (adding, moving, deleting, or reshaping boxes, mosaic exclusions, and exclusion masks, including existing boxes changed into exclusion masks) "Blur strength" and "By time" in the mosaic settings, and settings with "Mosaic on" turned off are not carried over, but they are applied when you export (places where "Mosaic on" is turned off also stay mosaicked in Premiere Pro)</li>
       <li>When many objects overlap at the same time, more tracks are added (up to 15 tracks)</li>
     </ul>
     <p>If any box in a project has "Invert (apply outside)" turned on in the mosaic settings, the project isn't sent (Premiere Pro can't reproduce inversion, so the outside would be output without being hidden). In that case, "Sending was stopped because N settings use Invert (apply outside). Premiere Pro can't reproduce inversion, so the outside would be exported without being covered. Turn off Invert, or export from this app." appears. Turn off inversion, or export with this app.</p>

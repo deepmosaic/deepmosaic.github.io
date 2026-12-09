@@ -4,7 +4,7 @@ lang: en
 permalink: /en/
 ja_url: /
 source: index.html
-source_hash: "5d4bfa7cd681653556eb17897939317c12784bae008c217a51d840d8c92ca9ea"
+source_hash: "d584bf1b66e9d3c369c6f9e94c956c7c7bb6c963b8222a036f62888738dd202b"
 title: Mosaic work, down to a final check
 seo_title: AI that adds mosaic to faces and body areas in videos | Deepmosaic
 description: "Deepmosaic for Windows: AI automatically detects male and female body areas, male faces, and female faces in videos and adds mosaic, all on your PC. It also finds existing mosaic and applies mosaic over it again. It cannot take mosaic off."
@@ -76,7 +76,7 @@ schemas:
 {% comment %} DETECT TARGETS {% endcomment %}
 <section id="detect-targets" class="scroll-mt-20 border-b border-hair py-24">
   <div class="mx-auto w-[92%] max-w-[900px]">
-    {% include section-title.html kicker="DETECTION TARGETS" title="Objects it can help detect: male body areas, female body areas, male faces, and female faces" sub="Turn each target on or off in the detection options. It can also find mosaic already in your footage and apply mosaic over it again." %}
+    {% include section-title.html kicker="DETECTION TARGETS" title="Objects it can help detect: male body areas, female body areas, male faces, and female faces" sub="Turn each target on or off in the detection options (in the Desktop app, face detection is available when you're signed in). It can also find mosaic already in your footage and apply mosaic over it again." %}
     <ul class="mx-auto grid max-w-[720px] gap-3 sm:grid-cols-2">
       <li class="card flex gap-2 p-4 text-[14px] leading-[1.9] text-ink-2">{% include icon.html name="Check" class="mt-1 h-4 w-4 shrink-0 text-success" %}<span>Male body areas</span></li>
       <li class="card flex gap-2 p-4 text-[14px] leading-[1.9] text-ink-2">{% include icon.html name="Check" class="mt-1 h-4 w-4 shrink-0 text-success" %}<span>Female body areas</span></li>
@@ -90,7 +90,7 @@ schemas:
 {%- comment -%}
   STATS: 値とラベルはページに英語を直接書く (l10n を作らない、spec)。並びと accent は ja のデータ (site.yml の stats) と同じ添字で引く。
 {%- endcomment -%}
-{%- assign stats_values = "0 bytes|100,000+|12 formats|4 stages" | split: "|" -%}
+{%- assign stats_values = "0 bytes|100,000+|12 formats|Up to 5 stages" | split: "|" -%}
 {%- assign stats_labels = "Video data sent outside|Training images|Supported input formats|Detection pipeline" | split: "|" -%}
 {% comment %} STATS {% endcomment %}
 <section class="border-b border-hair bg-surface-alt">
@@ -270,7 +270,7 @@ schemas:
     {% include section-title.html kicker="MOSAIC" title="Flexible editing" sub="Mosaic that follows the shape of objects, consistent blocks regardless of video resolution (default), blocks set by the number across the screen width, blocks for each range of object size, and blocks proportional to a number of divisions. Adjust them to match the required values of each submission destination." %}
     <div class="mb-12">
       <h3 class="text-[18px] font-bold text-ink">Apply mosaic along the shape of objects, not in a square box</h3>
-      <p class="mt-2 max-w-[760px] text-[14px] leading-[1.9] text-ink-2">Within each detected box, AI creates the outline of the target and applies mosaic in that shape (enabled by default on PCs with a CUDA-compatible GPU; there is no setting for it). Hair and background are not blocked out in a square, so you can hide only what needs hiding. You can work with the outlines directly on the editing page.</p>
+      <p class="mt-2 max-w-[760px] text-[14px] leading-[1.9] text-ink-2">Within each detected box, AI creates the outline of the target and applies mosaic in that shape (enabled by default on PCs with a CUDA-compatible GPU when you're signed in; there is no setting for it. When you aren't signed in, mosaic is applied with rectangular boxes). Hair and background are not blocked out in a square, so you can hide only what needs hiding. You can work with the outlines directly on the editing page.</p>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <figure class="overflow-hidden rounded-xl border border-edge">
           <img src="/assets/img/samples/shape-compare-2-rect.webp" alt="A frame with mosaic applied to the faces of 6 people in square boxes. Hair and background are also covered in squares" width="1280" height="720" loading="lazy" decoding="async" class="block w-full">
@@ -418,7 +418,7 @@ schemas:
 
     <div class="mt-16 grid gap-5 md:grid-cols-3">
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">1</div><h3 class="mb-2 text-[16px] font-bold text-ink">Select videos</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">Select files or folders, or drag and drop them. You can process several videos at once.</p></div>
-      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">AI detects</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">4 stages: Prepare → Preprocess → Detect → Analyze. You can wait while checking the processing fps and the time remaining.</p></div>
+      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">AI detects</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">Proceeds in stages: Prepare → Preprocess → Detect → Analyze → Refine mosaic (4 stages when refinement isn't used). You can wait while checking the processing fps and the time remaining.</p></div>
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">3</div><h3 class="mb-2 text-[16px] font-bold text-ink">Review and export</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">Review and correct the detection results, then send them to Premiere Pro or export with mosaic burned in.</p></div>
     </div>
   </div>

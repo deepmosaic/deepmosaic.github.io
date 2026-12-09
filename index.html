@@ -68,7 +68,7 @@ schemas:
 {% comment %} DETECT TARGETS {% endcomment %}
 <section id="detect-targets" class="scroll-mt-20 border-b border-hair py-24">
   <div class="mx-auto w-[92%] max-w-[900px]">
-    {% include section-title.html kicker="DETECTION TARGETS" title="検出支援できる物体: 男性器・女性器・男性の顔・女性の顔" sub="検出オプションで対象ごとに ON / OFF できます。素材にすでにかかっているモザイクも、位置を見つけてその上からかけ直せます。" %}
+    {% include section-title.html kicker="DETECTION TARGETS" title="検出支援できる物体: 男性器・女性器・男性の顔・女性の顔" sub="検出オプションで対象ごとに ON / OFF できます（Desktop 版の顔の検出はサインインすると使えます）。素材にすでにかかっているモザイクも、位置を見つけてその上からかけ直せます。" %}
     <ul class="mx-auto grid max-w-[720px] gap-3 sm:grid-cols-2">
       <li class="card flex gap-2 p-4 text-[14px] leading-[1.9] text-ink-2">{% include icon.html name="Check" class="mt-1 h-4 w-4 shrink-0 text-success" %}<span>男性器</span></li>
       <li class="card flex gap-2 p-4 text-[14px] leading-[1.9] text-ink-2">{% include icon.html name="Check" class="mt-1 h-4 w-4 shrink-0 text-success" %}<span>女性器</span></li>
@@ -257,7 +257,7 @@ schemas:
   <div class="mx-auto w-[92%] max-w-[1120px]">
     {% include section-title.html kicker="MOSAIC" title="柔軟な編集機能" sub="物体の形に沿ったモザイク、動画の解像度に依らない一定の粒 (既定)、画面の幅に並ぶ粒の数での指定、対象物の大きさの範囲ごとの粒、分割数で比例する粒。提出先ごとの規定値に合わせて調整できます。" %}<div class="mb-12">
       <h3 class="text-[18px] font-bold text-ink">四角い枠ではなく、物体の形に沿ってかける</h3>
-      <p class="mt-2 max-w-[760px] text-[14px] leading-[1.9] text-ink-2">検出した枠の中で AI が対象の輪郭を作り、その形にモザイクをかけます（CUDA 対応 GPU 機では標準で有効。設定はありません）。髪や背景まで四角く潰れないので、隠すべき部分だけを隠せます。輪郭は編集ページでそのまま扱えます。</p>
+      <p class="mt-2 max-w-[760px] text-[14px] leading-[1.9] text-ink-2">検出した枠の中で AI が対象の輪郭を作り、その形にモザイクをかけます（CUDA 対応 GPU 機で、サインインしていれば標準で有効。設定はありません。サインインしていないときは四角い枠でかけます）。髪や背景まで四角く潰れないので、隠すべき部分だけを隠せます。輪郭は編集ページでそのまま扱えます。</p>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <figure class="overflow-hidden rounded-xl border border-edge">
           <img src="/assets/img/samples/shape-compare-2-rect.webp" alt="四角い枠のまま 6 人の顔にモザイクをかけたフレーム。髪や背景まで四角く覆われている" width="1280" height="720" loading="lazy" decoding="async" class="block w-full">
@@ -401,7 +401,7 @@ schemas:
 
     <div class="mt-16 grid gap-5 md:grid-cols-3">
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">1</div><h3 class="mb-2 text-[16px] font-bold text-ink">動画を選択</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">ファイル・フォルダの選択、またはドラッグ&amp;ドロップ。複数本をまとめて処理できます。</p></div>
-      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">AI が検出</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">準備 → 前処理 → 検出 → 解析 の 4 段階。処理 fps と残り時間を確認しながら待てます。</p></div>
+      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">AI が検出</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">準備 → 前処理 → 検出 → 解析 → モザイクの精緻化 の段階で進みます（精緻化を使わないときは 4 段階）。処理 fps と残り時間を確認しながら待てます。</p></div>
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">3</div><h3 class="mb-2 text-[16px] font-bold text-ink">確認して書き出し</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">検出結果を確認・修正し、Premiere Pro へ送信するか焼き込み書き出しを行います。</p></div>
     </div>
   </div>

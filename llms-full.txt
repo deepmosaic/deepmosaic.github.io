@@ -30,7 +30,7 @@ sitemap: false
 
 ### 検出対象 / Detection targets
 
-男性器・女性器・男性の顔・女性の顔、すでにかかっているモザイクの位置 (見つけて上からかけ直す。取り除くことはできない) (検出オプションで個別に ON / OFF) / male genitalia, female genitalia, male faces, female faces and mosaics already present in the footage (found and re-applied over, never removed) (each can be turned on or off in the detection options)
+男性器・女性器・男性の顔・女性の顔、すでにかかっているモザイクの位置 (見つけて上からかけ直す。取り除くことはできない) (検出オプションで個別に ON / OFF。Desktop 版の顔はサインインが必要) / male genitalia, female genitalia, male faces, female faces and mosaics already present in the footage (found and re-applied over, never removed) (each can be turned on or off in the detection options; faces require sign-in in the Desktop edition)
 
 ### できないこと / What it does NOT do
 {% for c in E.cannot %}

@@ -2,15 +2,15 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 80bbbe55c45271e1
+  edit-player: 61709c23d9576557
   edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: 3c929e61f83cce2e
-  edit-track: 8cd9c41211f4b8ba
+  edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
-  edit-mosaic: 1fbbd40ed24ed9c6
-  edit-persons: 5738e40c9482638b
-  shortcuts: e7a963fc3b31f3dc
+  edit-mosaic: 195aa099d7fb1cf0
+  edit-persons: cea51fcdbb82d167
+  shortcuts: 9553e13b7f63f2fd
   edit-sidebar: a79fa6a7d8ebf971
   timeline-edit: 8cafe8250709f21c
   edit-media: be1280c18a091c35
@@ -143,7 +143,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Right-click menu</div>
-        <div class="kv-val">For face boxes, "Change to male face" and "Change to female face" (to correct the detected gender). For all boxes, "Exclude from mosaic" and "Include in mosaic again" (excludes the whole track from mosaic, or includes it again), followed by "Invert (mosaic outside)" and "Invert (blur outside)" ("Invert" below), "Make exclusion mask" ("Change back to mosaic" for an exclusion mask. <a href="#edit-bbox">Changing existing boxes into exclusion masks</a>), "Delete this BBox", and "Delete all of this ID" (for detected boxes, the same as the X on the chip. For manually added continuous BBoxes, single-frame boxes, and exclusion masks, it deletes that box from all frames at once. Any continuous BBoxes merged into a detected ID are deleted along with it, and the confirmation shows how many. Either way, one <kbd>Ctrl+Z</kbd> undoes it). When a continuous BBox has a motion path, "Clear motion path". When there are IDs that can be merged, "Merge IDs…", and for merged IDs, "Unmerge" ("Merging IDs" below). With "Change shape", choose a scope (this BBox / all of this ID / all) and change the shape to rectangle / ellipse / polygon. "Reset shape to default" restores the original shape. "Connect from here", and when a connection source is chosen, "Add as waypoint" and "Connect to here". For keyframes and connecting boxes, see <a href="#edit-track">Tracking and keyframes</a></div>
+        <div class="kv-val">For face boxes, "Change to male face" and "Change to female face" (to correct the detected gender). For all boxes, "Exclude from mosaic" and "Include in mosaic again" (excludes the whole track from mosaic, or includes it again), followed by "Invert (mosaic outside)" and "Invert (blur outside)" ("Invert" below), "Make exclusion mask" ("Change back to mosaic" for an exclusion mask. <a href="#edit-bbox">Changing existing boxes into exclusion masks</a>), "Turn off mosaic for this ID" (no mosaic is applied to that ID in any frame. This is the same as turning off "Mosaic on" on the "By ID" tab of the mosaic settings, and the boxes remain. For an ID that is turned off, "Turn on mosaic for this ID". It doesn't appear for tracks excluded from mosaic or for exclusion mask boxes), "Delete this BBox", and "Delete all of this ID" (for detected boxes, the same as the X on the chip. For manually added continuous BBoxes, single-frame boxes, and exclusion masks, it deletes that box from all frames at once. Any continuous BBoxes merged into a detected ID are deleted along with it, and the confirmation shows how many. Either way, one <kbd>Ctrl+Z</kbd> undoes it). When a continuous BBox has a motion path, "Clear motion path". When there are IDs that can be merged, "Merge IDs…", and for merged IDs, "Unmerge" ("Merging IDs" below). With "Change shape", choose a scope (this BBox / all of this ID / all) and change the shape to rectangle / ellipse / polygon. "Reset shape to default" restores the original shape. "Connect from here", and when a connection source is chosen, "Add as waypoint" and "Connect to here". For keyframes and connecting boxes, see <a href="#edit-track">Tracking and keyframes</a></div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Invert (apply outside)</div>
@@ -355,7 +355,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Tracking type</div>
-        <div class="kv-val">"High-accuracy tracking" is selected automatically on PCs with a GPU, and "Standard tracking" on other PCs. Standard tracking is used while detection is running. After tracking starts, hover over the tracking button to see which tracking is in use, such as "In use: High-accuracy tracking (GPU)"</div>
+        <div class="kv-val">"High-accuracy tracking" is selected automatically on PCs with a GPU when you're signed in, and "Standard tracking" otherwise (including when you aren't signed in). Standard tracking is used while detection is running. After tracking starts, hover over the tracking button to see which tracking is in use, such as "In use: High-accuracy tracking (GPU)"</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Newer detection engine required</div>
@@ -428,7 +428,7 @@ hash:
       </div>
     </div>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Tracking queue</h3>
-    <p>Tracking for connected sections goes into the "Tracking queue" and runs one job at a time, in order. On PCs with a GPU, contour refinement (like <a href="#detect-options">mosaic refinement</a>, it fits the box to the shape of the object) also runs after tracking. When a job finishes, the interpolated boxes between the points are replaced with the result of tracking (and refinement). Boxes on the frames of the points you placed by hand don't change.</p>
+    <p>Tracking for connected sections goes into the "Tracking queue" and runs one job at a time, in order. On PCs with a GPU, when you're signed in, contour refinement (like <a href="#detect-options">mosaic refinement</a>, it fits the box to the shape of the object) also runs after tracking. When a job finishes, the interpolated boxes between the points are replaced with the result of tracking (and refinement). Boxes on the frames of the points you placed by hand don't change.</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/edit-tracking-queue-panel.webp" alt="The Tracking queue panel, listing one running job (Tracking, the frames of points A and B, and its progress), one queued job, and one finished job, with the queued sections shown as bands above the seek bar" width="1188" height="643" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">The Tracking queue panel (running, queued, and finished)</figcaption>
@@ -460,7 +460,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">PCs without refinement</div>
-        <div class="kv-val">On PCs without a GPU, PCs whose GPU has less than 4 GB of memory, or when the AI model for mosaic refinement hasn't been downloaded, contour refinement isn't done and the job finishes with tracking only</div>
+        <div class="kv-val">On PCs without a GPU, PCs whose GPU has less than 4 GB of memory, or when the AI model for mosaic refinement hasn't been downloaded, contour refinement isn't done and the job finishes with tracking only. Contour refinement also isn't done when you aren't signed in, and "Sign in to use outline refinement. Only the tracking result was applied this time." appears (even when you're signed in, if your sign-in can't be checked online, a similar message starting with "Go online" appears)</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Leaving the edit page</div>
@@ -620,7 +620,7 @@ hash:
         <div class="kv-val">Enlarges or shrinks the detection box from its center to adjust the mosaic area (0.50x to 2.00x). Default: 1.05x. Make it larger if you want to leave some margin</div>
       </div>
       <div class="kv-row">
-        <div class="kv-key">Opacity</div><div class="kv-val">How strongly the mosaic/blur is blended in (0-100%). At the default of 100%, the subject is fully covered. The lower the value, the less it hides, so normally leave it at 100%</div>
+        <div class="kv-key">Opacity</div><div class="kv-val">How strongly the mosaic/blur is blended in (0-100%). The default for newly detected videos is 95% (or the saved default, if you saved one with "Make these settings the default"), and the value that "Reset opacity to default" returns to is also 95%. At 100%, the subject is fully covered; the lower the value, the less it hides</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Edge feather</div>
@@ -756,7 +756,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Regroup people</div>
-        <div class="kv-val">If the same person isn't grouped together, for example in a long video, use "Regroup people" in the panel to group the faces in the video again. This can take a few minutes, and the progress message "Regrouping people…" is shown while it runs (you can't close the panel until it finishes). From the second run on, the video isn't read again, so it finishes sooner. If many faces aren't grouped into people, the message "In long videos, some faces may not be grouped into people." appears. The button appears only for projects that a supported detection engine (2.7.2 or later) can handle (it isn't available in the Web app)</div>
+        <div class="kv-val">If the same person isn't grouped together, for example in a long video, use "Regroup people" in the panel to group the faces in the video again. This can take a few minutes, and the progress message "Regrouping people…" is shown while it runs (you can't close the panel until it finishes). From the second run on, the video isn't read again, so it finishes sooner. If many faces aren't grouped into people, the message "In long videos, some faces may not be grouped into people." appears. Regrouping people requires signing in (when you aren't signed in, "Sign in to regroup people." appears and it doesn't run). The button appears only for projects that a supported detection engine (2.7.2 or later) can handle (it isn't available in the Web app)</div>
       </div>
     </div>
     <p>For projects detected with an older version, "This video was detected with an older version. To use the people list, run detection again." appears. In that case, load the video again and run detection.</p>
@@ -861,7 +861,7 @@ hash:
           <tr data-shortcut="mouse_edge_click_add"><td>Click</td><td>Click an edge of the selected polygon to add a point</td></tr>
           <tr data-shortcut="mouse_vertex_marquee"><td><kbd>Shift</kbd>+left-drag</td><td>Drag around points of the selected polygon to select them together (they're grouped into one connected segment. If it's 1 point, that single point is selected; tap to clear)</td></tr>
           <tr data-shortcut="mouse_vertex_bend"><td>Drag</td><td>Drag inside the points you selected together to bend the segment while both of its ends stay fixed (points nearer the middle move more)</td></tr>
-          <tr data-shortcut="mouse_context_menu"><td>Right-click</td><td>Track menu for the detection box (switch gender / exclude from mosaic / invert / exclusion mask ("Make exclusion mask" / "Change back to mosaic") / merge IDs / connect ("Connect from here" / "Add as waypoint" / "Connect to here") / change shape / delete). On an ID row of the timeline, the list for merging IDs. On a bar of the timeline, a menu to duplicate, copy, paste, and delete. On a scene strip, "Open mosaic settings"</td></tr>
+          <tr data-shortcut="mouse_context_menu"><td>Right-click</td><td>Track menu for the detection box (switch gender / exclude from mosaic / invert / exclusion mask ("Make exclusion mask" / "Change back to mosaic") / turn mosaic for this ID off or on / merge IDs / connect ("Connect from here" / "Add as waypoint" / "Connect to here") / change shape / delete). On an ID row of the timeline, the list for merging IDs. On a bar of the timeline, a menu to duplicate, copy, paste, and delete. On a scene strip, "Open mosaic settings"</td></tr>
           <tr data-shortcut="mouse_eraser"><td><kbd>E</kbd>+right-drag</td><td>Delete continuously (eraser). With the eraser button in the toolbar, you can choose "Delete touched BBoxes / Delete only touched parts", "Circle / Rounded rectangle", and "Size". It keeps working if you play or step frames while holding it down</td></tr>
         </tbody>
       </table>

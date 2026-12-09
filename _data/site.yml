@@ -53,5 +53,5 @@ stats:
     label: "学習画像データ"
   - value: "12 形式"
     label: "読み込み対応フォーマット"
-  - value: "4 段階"
+  - value: "最大 5 段階"
     label: "検出パイプライン"

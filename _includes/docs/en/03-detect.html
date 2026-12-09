@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/03-detect.html
 hash:
-  import: 2a8122318c96e079
-  detect-options: 954c31c67fc65c03
+  import: bef9766fe001e7e3
+  detect-options: a8825399bb1f67ae
   detect-mosaic: 3fd831c82bdc9d38
   batch: aacda8c5fc093c4a
-  detect: 6d5b9f8d5343d1cc
+  detect: a28162751b446567
   queue: ffd9410f19c11593
 {%- endcomment -%}
 <section id="import" class="scroll-mt-24">
@@ -44,7 +44,7 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">Sample project</h3>
     <p>On the Free plan (including when you're not signed in), if there are no videos on the home screen, a sample video is added automatically and appears as a card with a "Sample" badge ("Sample video added" appears). The sample contains face detection results only, so you can try editing and exporting it right away. The edit page shows "This sample uses face detection. Try body area detection with your own videos." Detecting the sample again doesn't use up your available detection time. Once you delete it, it isn't added again. It isn't added on paid plans.</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">The "Getting started" card</h3>
-    <p>On the Free plan, a "Getting started (3 min)" card appears at the top of "All videos" (in the "Large icons" view, it takes the first cell of the list, and the sample and other videos follow to its right). Click it to play the video in the app (press <kbd>Esc</kbd> to close it). Select "Don't show" on the card to hide it. After that, you can play the video from "Help" ▸ "Tutorials" on the menu bar. The card doesn't appear on paid plans.</p>
+    <p>On the Free plan, a "Getting started (4 videos)" card appears at the top of "All videos" (in the "Large icons" view, it takes the first cell of the list, and the sample and other videos follow to its right). Click it to play the video in the app (press <kbd>Esc</kbd> to close it). Select "Don't show" on the card to hide it. After that, you can play the video from "Help" ▸ "Tutorials" on the menu bar. The card doesn't appear on paid plans.</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Display format</h3>
     <p>Choose from 3 display formats at the top right of the list. The format you choose is kept for next time.</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
@@ -155,7 +155,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Detection targets</div>
-        <div class="kv-val">Choose from "Body areas", "Male faces", "Female faces", and "Mosaic" (by default, the 3 other than "Mosaic" are ON and "Mosaic" is OFF). Your selection is saved and carried over the next time you load videos. In the Desktop app, turning on "Mosaic" disables the body area and face check boxes and the default mosaic settings, and "Only the boxes around mosaic areas are detected. Body area detection, face detection, and the default mosaic settings are not used." appears (in the Web app, you can use it together with body areas and faces. See <a href="/en/docs/web/#diff">Differences from the Desktop app</a>). In the Desktop app, "Male faces" and "Female faces" can be selected when you're signed in (when you aren't signed in, they can't be selected, and a message inviting you to sign in appears on this screen with a "Sign in" button)</div>
+        <div class="kv-val">Choose from "Body areas", "Male faces", "Female faces", and "Mosaic" (by default, the 3 other than "Mosaic" are ON and "Mosaic" is OFF). Your selection is saved and carried over the next time you load videos. In the Desktop app, turning on "Mosaic" disables the body area and face check boxes and the default mosaic settings, and "Only the boxes around mosaic areas are detected. Body area detection, face detection, and the default mosaic settings are not used." appears (in the Web app, you can use it together with body areas and faces. See <a href="/en/docs/web/#diff">Differences from the Desktop app</a>). In the Desktop app, "Male faces" and "Female faces" can be selected when you're signed in (when you aren't signed in, they can't be selected, and a message inviting you to sign in appears on this screen with a "Sign in" button). Even when you're signed in, if your sign-in can't be checked online, "Go online to use face detection and shape stabilization." appears, and that detection may run without some of the features</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Pixel size</div>
@@ -175,7 +175,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Mosaic refinement</div>
-        <div class="kv-val">Based on each detected box, AI creates an outline that follows the shape of the object, and mosaic is applied in that shape instead of the rectangular box. The outline may extend slightly beyond the detected box. <b>It is on by default in environments with a CUDA-capable NVIDIA GPU when you're signed in</b>, and no setting or notice for it appears on this screen. Separate parts get separate outlines, and you can work with them in that shape on the edit page (to go back to a rectangle, right-click on the edit page and select "Change shape"). Detection takes longer (as a guide, about +107 seconds per minute of video on a PC with a GPU). <b>It isn't available in environments without a CUDA-capable NVIDIA GPU or when you aren't signed in,</b> and mosaic is applied with rectangular boxes instead</div>
+        <div class="kv-val">Based on each detected box, AI creates an outline that follows the shape of the object, and mosaic is applied in that shape instead of the rectangular box. The outline may extend slightly beyond the detected box. <b>It is on by default in environments with a CUDA-capable NVIDIA GPU when you're signed in</b>, and no setting or notice for it appears on this screen. Separate parts get separate outlines, and you can work with them in that shape on the edit page (to go back to a rectangle, right-click on the edit page and select "Change shape"). Detection takes longer. <b>It isn't available in environments without a CUDA-capable NVIDIA GPU or when you aren't signed in,</b> and mosaic is applied with rectangular boxes instead</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Mosaic</div>
@@ -272,11 +272,11 @@ hash:
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Reading the progress</div>
-        <div class="kv-val">In the step display at the top, completed stages are fully colored, and the running stage is colored up to how far it has progressed. The progress bar shows the proportion of the whole detection. Below it are the current step name, the number of frames being processed, the speed (fps), "Elapsed" (time since detection started), "Remaining in X" (estimated time remaining for that step), and "Overall remaining". Some steps don't show a time remaining. The "Refine mosaic" stage counts only frames that have target boxes and shows "n / N target frames". Overall progress also assigns a large share to this stage, so it advances at a pace close to the actual time it takes</div>
+        <div class="kv-val">In the step display at the top, completed stages are fully colored, and the running stage is colored up to how far it has progressed. The progress bar shows the proportion of the whole detection. Below it are the current step name, the number of frames being processed, the speed (fps), "Elapsed" (time spent processing since detection started, not counting time while paused), "Remaining in X" (estimated time remaining for that step), and "Overall remaining". Some steps don't show a time remaining. The "Refine mosaic" stage counts only frames that have target boxes and shows "n / N target frames". Overall progress also assigns a large share to this stage, so it advances at a pace close to the actual time it takes</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Pause / Resume</div>
-        <div class="kv-val">Pauses processing. When you resume, processing continues from where it left off</div>
+        <div class="kv-val">Pauses processing. When you resume, processing continues from where it left off. While paused, the elapsed and remaining times also stop</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Cancel</div>

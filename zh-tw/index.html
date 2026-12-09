@@ -4,7 +4,7 @@ lang: zh-tw
 permalink: /zh-tw/
 ja_url: /
 source: index.html
-source_hash: "5d4bfa7cd681653556eb17897939317c12784bae008c217a51d840d8c92ca9ea"
+source_hash: "d584bf1b66e9d3c369c6f9e94c956c7c7bb6c963b8222a036f62888738dd202b"
 title: 讓馬賽克作業只剩最終確認
 seo_title: AI 偵測臉部與身體部位，自動為影片加上馬賽克｜Deepmosaic
 description: Deepmosaic 是由 AI 偵測影片中的男性與女性身體部位、男性臉部、女性臉部，並加上馬賽克的 Windows 應用程式。也能找出既有馬賽克，並在其上重新套用馬賽克。無法去掉馬賽克。所有處理都在您的電腦上完成。
@@ -77,7 +77,7 @@ schemas:
 {% comment %} DETECT TARGETS {% endcomment %}
 <section id="detect-targets" class="scroll-mt-20 border-b border-hair py-24">
   <div class="mx-auto w-[92%] max-w-[900px]">
-    {% include section-title.html kicker="DETECTION TARGETS" title="可協助偵測的物體：男性身體部位、女性身體部位、男性臉部、女性臉部" sub="可在偵測選項中個別開啟或關閉。也能找出素材中既有馬賽克的位置，並在其上重新套用馬賽克。" %}
+    {% include section-title.html kicker="DETECTION TARGETS" title="可協助偵測的物體：男性身體部位、女性身體部位、男性臉部、女性臉部" sub="可在偵測選項中個別開啟或關閉（桌面版的臉部偵測需登入後才能使用）。也能找出素材中既有馬賽克的位置，並在其上重新套用馬賽克。" %}
     <ul class="mx-auto grid max-w-[720px] gap-3 sm:grid-cols-2">
       <li class="card flex gap-2 p-4 text-[14px] leading-[1.9] text-ink-2">{% include icon.html name="Check" class="mt-1 h-4 w-4 shrink-0 text-success" %}<span>男性身體部位</span></li>
       <li class="card flex gap-2 p-4 text-[14px] leading-[1.9] text-ink-2">{% include icon.html name="Check" class="mt-1 h-4 w-4 shrink-0 text-success" %}<span>女性身體部位</span></li>
@@ -88,7 +88,7 @@ schemas:
   </div>
 </section>
 
-{%- assign stats_values = "0 位元組|100,000+|12 種格式|4 個階段" | split: "|" -%}
+{%- assign stats_values = "0 位元組|100,000+|12 種格式|最多 5 個階段" | split: "|" -%}
 {%- assign stats_labels = "影像資料的對外傳送量|訓練用圖片資料|支援讀取的格式|偵測流程" | split: "|" -%}
 {% comment %} STATS {% endcomment %}
 <section class="border-b border-hair bg-surface-alt">
@@ -265,7 +265,7 @@ schemas:
     {% include section-title.html kicker="MOSAIC" title="靈活的編輯功能" sub="沿著物體形狀的馬賽克、不受影片解析度影響的固定馬賽克格（預設）、以畫面寬度上排列的格數指定、依對象大小範圍設定的馬賽克格，以及依分割數等比的馬賽克格。可配合各提交對象的規定值進行調整。" %}
     <div class="mb-12">
       <h3 class="text-[18px] font-bold text-ink">不用方形框，而是沿著物體的形狀加上馬賽克</h3>
-      <p class="mt-2 max-w-[760px] text-[14px] leading-[1.9] text-ink-2">AI 會在偵測到的框內建立對象的輪廓，並依該形狀加上馬賽克（在搭載支援 CUDA 的 GPU 的電腦上預設啟用，沒有相關設定）。頭髮與背景不會被方形一起蓋住，因此只會遮住需要遮住的部分。輪廓可直接在編輯頁面中操作。</p>
+      <p class="mt-2 max-w-[760px] text-[14px] leading-[1.9] text-ink-2">AI 會在偵測到的框內建立對象的輪廓，並依該形狀加上馬賽克（在搭載支援 CUDA 的 GPU 的電腦上，登入後預設啟用，沒有相關設定。未登入時會以方形框套用）。頭髮與背景不會被方形一起蓋住，因此只會遮住需要遮住的部分。輪廓可直接在編輯頁面中操作。</p>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <figure class="overflow-hidden rounded-xl border border-edge">
           <img src="/assets/img/samples/shape-compare-2-rect.webp" alt="以方形框直接為 6 位人物的臉部加上馬賽克的影格。頭髮與背景也被方形蓋住" width="1280" height="720" loading="lazy" decoding="async" class="block w-full">
@@ -413,7 +413,7 @@ schemas:
 
     <div class="mt-16 grid gap-5 md:grid-cols-3">
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">1</div><h3 class="mb-2 text-[16px] font-bold text-ink">選取影片</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">選取檔案或資料夾，或直接拖放。可一次處理多部影片。</p></div>
-      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">由 AI 偵測</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">準備 → 前置處理 → 偵測 → 分析，共 4 個階段。可一邊查看處理 fps 與剩餘時間一邊等待。</p></div>
+      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">由 AI 偵測</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">依「準備 → 前置處理 → 偵測 → 分析 → 精修馬賽克」的階段進行（不使用馬賽克精修時為 4 個階段）。可一邊查看處理 fps 與剩餘時間一邊等待。</p></div>
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">3</div><h3 class="mb-2 text-[16px] font-bold text-ink">確認後匯出</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">確認並修正偵測結果後，傳送到 Premiere Pro，或匯出燒錄馬賽克的影片。</p></div>
     </div>
   </div>
