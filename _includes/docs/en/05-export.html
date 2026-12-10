@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 04cb5ed0f6fe7851
+  edit-encode: 9d9ac1ddfbe3a997
   timecode: f748d055179c7e6f
   encode-progress: 191c6d9ebd950d22
   project-io: bdb4091349742833
-  premiere: dd10c33a9397282c
+  premiere: 7c280efc0086ed24
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -23,11 +23,11 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Frame rate</div>
-        <div class="kv-val">Same as source video / 23.976 (film) / 24 / 25 (PAL) / 29.97 (NTSC) / 30 / 50 / 59.94 / 60 fps</div>
+        <div class="kv-val">Same as source video / 23.976 (film) / 24 / 25 (PAL) / 29.97 (NTSC) / 30 / 50 / 59.94 / 60 fps. Even with variable frame rate videos (common in smartphone recordings and screen recordings), the mosaic positions don't shift, and "Same as source video" keeps the number of frames and the time of each frame as in the original (when there are no timeline edits and the format is MP4 / MOV / MKV / WebM). When you specify a frame rate as a number, or when there are timeline edits, the frames are evenly spaced. Variable frame rate projects imported in earlier versions also get correctly aligned mosaic positions when you export them</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Bitrate</div>
-        <div class="kv-val">Auto (quality-based, CRF 18) / 50 / 20 / 10 / 5 / 2 Mbps. For DV / DNxHR / CineForm, the bitrate is determined by the format and can't be selected</div>
+        <div class="kv-val">Same as source video (default) / Auto (quality-based) / 50 / 20 / 10 / 5 / 2 Mbps. "Same as source video" targets the video bitrate of the source video (the value stays the same even if you change the resolution or frame rate). The audio is also matched to the bitrate of the source audio (except PCM formats). For videos whose source bitrate can't be read, and for formats where the bitrate is determined by the format, such as ProRes, it works the same as "Auto". If the setting was left at "Auto" in an earlier version, it switches to "Same as source video" once, the first time you start the app (any value you choose after that is remembered). For DV / DNxHR / CineForm, the bitrate is determined by the format and can't be selected</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Timecode</div>
@@ -162,28 +162,35 @@ hash:
 <section id="premiere" class="scroll-mt-24">
   {% include docs-h2.html kicker="Export and integration" title="Premiere Pro integration" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>From the video card menu or the button in the edit page header (<kbd>Ctrl+Shift+P</kbd>), you can automatically import the detected mosaic information into an Adobe Premiere Pro project. Before sending, the app automatically checks Premiere Pro itself, the plug-in, and whether Premiere Pro is running, and if anything isn't ready, it guides you through the setup steps. This feature is available only in the Windows app.</p>
+    <p>From the video card menu or the button in the edit page header (<kbd>Ctrl+Shift+P</kbd>), you can automatically import the mosaic information, including the changes you made on the edit page, into an Adobe Premiere Pro project. Before sending, the app automatically checks Premiere Pro itself, the plug-in, and whether Premiere Pro is running, and if anything isn't ready, it guides you through the setup steps. This feature is available only in the Windows app.</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Requirements</h3>
     <ul>
       <li>Adobe Premiere Pro 25.3 or later is installed</li>
       <li>You're signed in to the Creative Cloud desktop app (required to install the plug-in automatically)</li>
+      <li>Deepmosaic plug-in 0.1.22 or later. If an older version is installed, "The plug-in needs an update" appears when you send, and you can update it from the button in the guidance (you need to restart Premiere Pro after the update). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">First-time setup</h3>
     <ol>
       <li>Press "Import into Premiere Pro". If the plug-in isn't installed yet, "Download and install" appears. Press it to download and install the Premiere Pro plug-in (UXP) for Deepmosaic</li>
       <li>"The plug-in has been installed." appears. If Premiere Pro was already running, restart it and then run the import again</li>
-      <li>If Premiere Pro isn't running, "Premiere Pro must be started to send the detection results." appears. Press "Start and send"</li>
+      <li>If Premiere Pro isn't running, "Premiere Pro must be started to send your edits." appears. Press "Start and send"</li>
     </ol>
     <p>If the Creative Cloud component can't be found, "The Creative Cloud component needed for automatic installation was not found" appears. Install or update the Creative Cloud desktop app, or install the plug-in manually from "Open plug-in folder".</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Sending and results</h3>
     <p>When you send, the "Premiere Pro integration" widget appears at the bottom right of the screen and moves from "Processing in Premiere Pro…" to "Import into Premiere Pro complete". Premiere Pro then does the following to the sequence in the open project.</p>
     <ul>
       <li>The original clip is duplicated onto the video track above, and Premiere Pro's standard "Mosaic" effect is applied along with a "Crop" effect keyframed to match the detection boxes (1 clip per detected object)</li>
-      <li>The boxes from the detection results, the block size set by the pixel size, and the overall edge feather value are carried over. Changes made on the edit page (adding, moving, deleting, or reshaping boxes, mosaic exclusions, and exclusion masks, including existing boxes changed into exclusion masks) "Blur strength" and "By time" in the mosaic settings, and settings with "Mosaic on" turned off are not carried over, but they are applied when you export (places where "Mosaic on" is turned off also stay mosaicked in Premiere Pro)</li>
-      <li>When many objects overlap at the same time, more tracks are added (up to 15 tracks)</li>
+      <li>The changes you made on the edit page are carried over: added boxes, moved and resized boxes, deletions, boxes turned off (By ID and By time), mosaic exclusions, merged IDs, connected sections (interpolation), tracking results, deleted ranges, label changes, and pixel size settings (By class, By ID, and By time). The overall edge feather value is also applied</li>
+      <li>Things that Premiere Pro's "Mosaic" can't represent are carried over in a close form: blur becomes mosaic, ellipses and polygons become their bounding rectangles, opacity becomes 100%, and Sharp colors isn't applied. Exclusion masks don't cut holes. The pixel size is applied as a single value per ID (with By time settings, the coarser one is used). Timeline edits (trimming, splitting, text, and so on) aren't carried over (all of these are applied when you export)</li>
+      <li>Up to 15 mosaics can overlap at the same time (each uses one Premiere Pro video track, and Premiere Pro adds the tracks it needs automatically). If there are more, sending fails</li>
     </ul>
     <p>If any box in a project has "Invert (apply outside)" turned on in the mosaic settings, the project isn't sent (Premiere Pro can't reproduce inversion, so the outside would be output without being hidden). In that case, "Sending was stopped because N settings use Invert (apply outside). Premiere Pro can't reproduce inversion, so the outside would be exported without being covered. Turn off Invert, or export from this app." appears. Turn off inversion, or export with this app.</p>
-    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that the plug-in panel is open in Premiere Pro, then try again.</p>
+    <p>The following videos can't be sent. When you press the send button, a message appears and nothing is sent (you can still export with this app).</p>
+    <ul>
+      <li>Videos with a variable frame rate (in Premiere Pro, the video frames and the mosaic positions don't line up. "This video has a variable frame rate, so it can't be sent to Premiere Pro." appears)</li>
+      <li>Videos whose video starts at a different position from the audio, unless they're H.264 MP4 / MOV (H.264 MP4 / MOV videos are adjusted automatically before sending)</li>
+    </ul>
+    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.22 or later) is installed, restart Premiere Pro, and then try again.</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/premiere-setup.webp" alt="Guidance dialog shown when you press Import into Premiere Pro" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro integration guidance. The next step shown depends on what is ready</figcaption>

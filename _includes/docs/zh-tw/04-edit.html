@@ -4,11 +4,11 @@ hash:
   edit-overview: 0eed4167d36c259d
   edit-player: 61709c23d9576557
   edit-zoom: 94ec5fdf4daebfa6
-  edit-bbox: 3c929e61f83cce2e
+  edit-bbox: 812e5b4a941204ff
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
-  edit-mosaic: 195aa099d7fb1cf0
+  edit-mosaic: 7a2cd96c7800ceec
   edit-persons: cea51fcdbb82d167
   shortcuts: 9553e13b7f63f2fd
   edit-sidebar: a79fa6a7d8ebf971
@@ -316,7 +316,7 @@ hash:
       <img src="/assets/img/screenshots/zh-tw/edit-mosaic-class-avoid.webp" alt="在馬賽克設定面板的依類別分頁按下「將此類別全部設為排除遮罩」後，顯示目標 ID 數量的確認" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">依類別分頁的「將此類別全部設為排除遮罩」與數量的確認</figcaption>
     </figure>
-    <p>框的新增、移動與刪除都會自動儲存，並反映在<a href="#edit-encode">匯出</a>中。傳遞到 <a href="#premiere">Premiere Pro 整合</a>的只有偵測結果與邊緣羽化的值，在此畫面中對框的編輯（移動、變更形狀、刪除、排除遮罩等）不會傳遞。</p>
+    <p>框的新增、移動與刪除都會自動儲存，並反映在<a href="#edit-encode">匯出</a>中。在此畫面中修正的框（新增、移動、刪除、關閉、合併等）也會傳遞到 <a href="#premiere">Premiere Pro 整合</a>（形狀會改為外接矩形等，Premiere Pro 無法呈現的部分會以相近的形式傳遞）。</p>
   </div>
 </section><section id="edit-track" class="scroll-mt-24">
   {% include docs-h2.html kicker="編輯" title="追蹤與關鍵影格" %}
@@ -708,7 +708,7 @@ hash:
       <li>開啟「反轉（套用於外側）」的 ID，無論順序都會使用該 ID 的設定。<a href="#detect-mosaic">既有馬賽克</a>框的依 ID 設定（包含偵測時加入的馬賽克格設定），也無論順序都會使用。排除馬賽克、排除遮罩與信賴度閾值，也無論順序都會有作用</li>
       <li>在 2.18 之前建立的專案，開啟時的外觀與之前相同（沒有記錄順序的設定，會照以往以依 ID、依類別、依場景、全部的順序優先）</li>
       <li>以早於 2.18 的 Deepmosaic 開啟專案時，依時間的設定與順序會被忽略，並以以往的順序優先（在該版本中儲存後，依時間的設定與順序會遺失）</li>
-      <li>依時間的設定不會傳遞到 <a href="#premiere">Premiere Pro 整合</a></li>
+      <li>在 <a href="#premiere">Premiere Pro 整合</a>中，依時間的關閉會傳遞，依時間的像素大小則會依每個 ID 整合為 1 個值（較粗的一方）後傳遞。模糊強度等其他依時間的設定不會傳遞</li>
     </ul>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/edit-mosaic-priority.webp" alt="馬賽克設定面板的依 ID 分頁。顯示「由於之後變更了「全部」，此設定目前沒有作用」與「優先使用此設定」" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">

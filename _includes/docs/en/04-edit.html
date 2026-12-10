@@ -4,11 +4,11 @@ hash:
   edit-overview: 0eed4167d36c259d
   edit-player: 61709c23d9576557
   edit-zoom: 94ec5fdf4daebfa6
-  edit-bbox: 3c929e61f83cce2e
+  edit-bbox: 812e5b4a941204ff
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
-  edit-mosaic: 195aa099d7fb1cf0
+  edit-mosaic: 7a2cd96c7800ceec
   edit-persons: cea51fcdbb82d167
   shortcuts: 9553e13b7f63f2fd
   edit-sidebar: a79fa6a7d8ebf971
@@ -316,7 +316,7 @@ hash:
       <img src="/assets/img/screenshots/en/edit-mosaic-class-avoid.webp" alt="After pressing &quot;Make all of this class exclusion masks&quot; on the By class tab of the mosaic settings panel, a confirmation showing the number of target IDs appears" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">"Make all of this class exclusion masks" on the By class tab and the confirmation with the number of IDs</figcaption>
     </figure>
-    <p>Adding, moving, and deleting boxes are all saved automatically and reflected in the <a href="#edit-encode">export</a>. Only the detection results and the edge feather value are passed to <a href="#premiere">Premiere Pro integration</a>. Box edits on this screen (moving, changing shapes, deleting, exclusion masks, and so on) aren't passed.</p>
+    <p>Adding, moving, and deleting boxes are all saved automatically and reflected in the <a href="#edit-encode">export</a>. The boxes you correct on this screen (adding, moving, deleting, turning off, merging, and so on) are also passed to <a href="#premiere">Premiere Pro integration</a> (things Premiere Pro can't represent are passed in a close form, for example a shape becomes its bounding rectangle).</p>
   </div>
 </section><section id="edit-track" class="scroll-mt-24">
   {% include docs-h2.html kicker="Editing" title="Tracking and keyframes" %}
@@ -708,7 +708,7 @@ hash:
       <li>For IDs with "Invert (apply outside)" turned on, the settings of that ID are used regardless of the order. The per-ID settings of boxes for <a href="#detect-mosaic">existing mosaic</a> (including the block settings added by detection) are also used regardless of the order. Mosaic exclusion, exclusion masks, and the confidence threshold also apply regardless of the order</li>
       <li>Projects created before 2.18 look the same as before when you open them (settings without a recorded order take priority in the previous order: By ID, By class, By scene, All)</li>
       <li>If you open a project in a version of Deepmosaic earlier than 2.18, the By time settings and the order are ignored, and the previous order is used (if you save it in that version, the By time settings and the order are lost)</li>
-      <li>By time settings aren't passed to <a href="#premiere">Premiere Pro integration</a></li>
+      <li>In <a href="#premiere">Premiere Pro integration</a>, turning mosaic off by time is passed, and By time pixel sizes are combined into a single value per ID (the coarser one). Other By time settings, such as blur strength, aren't passed</li>
     </ul>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/edit-mosaic-priority.webp" alt="The By ID tab of the mosaic settings panel, showing &quot;This setting has no effect because &quot;All&quot; was changed later&quot; and &quot;Prioritize this setting&quot;" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">

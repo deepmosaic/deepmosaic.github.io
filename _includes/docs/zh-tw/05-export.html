@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 04cb5ed0f6fe7851
+  edit-encode: 9d9ac1ddfbe3a997
   timecode: f748d055179c7e6f
   encode-progress: 191c6d9ebd950d22
   project-io: bdb4091349742833
-  premiere: dd10c33a9397282c
+  premiere: 7c280efc0086ed24
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -23,11 +23,11 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">影格速率</div>
-        <div class="kv-val">與原始影片相同 / 23.976（電影）/ 24 / 25（PAL）/ 29.97（NTSC）/ 30 / 50 / 59.94 / 60 fps</div>
+        <div class="kv-val">與原始影片相同 / 23.976（電影）/ 24 / 25（PAL）/ 29.97（NTSC）/ 30 / 50 / 59.94 / 60 fps。即使是可變影格速率的影片（常見於智慧型手機拍攝或螢幕錄影），馬賽克的位置也不會偏移；選擇「與原始影片相同」時，會維持原本的影格數與各影格的時間（沒有時間軸編輯，且為 MP4 / MOV / MKV / WebM 時）。以數值指定影格速率或有時間軸編輯時，會改為等間隔。以舊版匯入的可變影格速率專案，匯出後馬賽克的位置也會對齊</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">位元速率</div>
-        <div class="kv-val">自動（依品質決定，CRF 18）/ 50 / 20 / 10 / 5 / 2 Mbps。DV / DNxHR / CineForm 的位元速率由格式決定，因此無法選擇</div>
+        <div class="kv-val">與原始影片相同（預設）/ 自動（依品質決定）/ 50 / 20 / 10 / 5 / 2 Mbps。「與原始影片相同」會以原始影片的視訊位元速率為目標進行匯出（即使變更解析度或影格速率，值也相同）。音訊也會配合原始音訊的位元速率（PCM 格式除外）。無法讀取原始位元速率的影片，或 ProRes 等由格式決定位元速率的影片，會與「自動」的行為相同。在舊版中維持「自動」的情況下，首次啟動時只會切換一次為「與原始影片相同」（之後重新選擇的值會被記住）。DV / DNxHR / CineForm 的位元速率由格式決定，因此無法選擇</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">時間碼</div>
@@ -162,28 +162,35 @@ hash:
 <section id="premiere" class="scroll-mt-24">
   {% include docs-h2.html kicker="匯出與整合" title="Premiere Pro 整合" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>從影片卡片的選單，或編輯頁面頁首的按鈕（<kbd>Ctrl+Shift+P</kbd>），可將偵測到的馬賽克資訊自動匯入 Adobe Premiere Pro 的專案。傳送前會自動檢查 Premiere 主程式、增效模組與啟動狀態，尚未準備就緒時會引導完成設定步驟。此功能僅限 Windows 版。</p>
+    <p>從影片卡片的選單，或編輯頁面頁首的按鈕（<kbd>Ctrl+Shift+P</kbd>），可將包含在編輯畫面中修正內容的馬賽克資訊自動匯入 Adobe Premiere Pro 的專案。傳送前會自動檢查 Premiere 主程式、增效模組與啟動狀態，尚未準備就緒時會引導完成設定步驟。此功能僅限 Windows 版。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">前提條件</h3>
     <ul>
       <li>已安裝 Adobe Premiere Pro 25.3 以上版本</li>
       <li>已登入 Creative Cloud 桌面應用程式（自動安裝增效模組時需要）</li>
+      <li>Deepmosaic 增效模組 0.1.22 以上版本。若安裝的是舊版本，傳送時會顯示「增效模組需要更新」，可從引導的按鈕進行更新（更新後需要重新啟動 Premiere Pro）。不需要在 Premiere Pro 中開啟面板（增效模組會在 Premiere Pro 啟動時運作）</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">首次設定</h3>
     <ol>
       <li>按下「匯入至 Premiere Pro」後，若尚未安裝增效模組，會顯示「下載並安裝」。按下後，會取得並安裝 Deepmosaic 專用的 Premiere Pro 增效模組（UXP）</li>
       <li>畫面會顯示「已安裝增效模組。」若 Premiere Pro 原本正在執行，請重新啟動後再執行一次</li>
-      <li>Premiere Pro 未啟動時，會顯示「若要傳送偵測結果，需要啟動 Premiere Pro。」，請按下「啟動並傳送」</li>
+      <li>Premiere Pro 未啟動時，會顯示「若要傳送編輯內容，需要啟動 Premiere Pro。」，請按下「啟動並傳送」</li>
     </ol>
     <p>找不到 Creative Cloud 的元件時，會顯示「找不到自動安裝所需的 Creative Cloud 元件」。請安裝或更新 Creative Cloud 桌面應用程式，或從「開啟增效模組資料夾」手動安裝。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">傳送與結果</h3>
     <p>傳送後，畫面右下角會出現「Premiere Pro 整合」小工具，並依序顯示「正在 Premiere Pro 中處理…」→「已完成匯入至 Premiere Pro」。在 Premiere Pro 端，會對開啟中專案的序列進行下列處理。</p>
     <ul>
       <li>將原始片段複製到上方的視訊軌，並套用 Premiere Pro 內建的「馬賽克」效果，以及依偵測框設定關鍵影格的「裁切」效果（每個偵測對象各 1 個片段）</li>
-      <li>會反映偵測結果的框、像素大小（馬賽克格的大小），以及整體的邊緣羽化值。在編輯頁面中對框的新增、移動、刪除與形狀變更、排除馬賽克與排除遮罩（包含將既有的框改為排除遮罩者），以及馬賽克設定的「模糊強度」「依時間」、取消「開啟馬賽克」的設定，都不會傳送過去（但會反映在匯出中。取消「開啟馬賽克」的部分，在 Premiere Pro 中仍會套用馬賽克）</li>
-      <li>同時重疊的對象較多時，軌道會增加（最多 15 個軌道）</li>
+      <li>在編輯畫面中修正的內容會傳送過去：新增的框、框的移動與大小變更、刪除、關閉的框（依 ID、依時間）、排除馬賽克、ID 的合併、連接的區間（內插）、追蹤的結果、範圍的刪除、標籤的變更、像素大小（馬賽克格的大小）的設定（依類別、依 ID、依時間）。整體的邊緣羽化值也會反映</li>
+      <li>Premiere Pro 的「馬賽克」無法呈現的部分，會以相近的形式傳送：模糊會以馬賽克、橢圓與多邊形會以外接矩形、不透明度會以 100% 傳送，且不會套用銳利色彩。排除遮罩的孔不會開出。像素大小會依每個 ID 以 1 個值套用（有依時間的設定時，會採用較粗的一方）。時間軸編輯（修剪、分割、文字等）不會傳送（以上皆會反映在匯出中）</li>
+      <li>同時重疊的馬賽克最多 15 個（每個各使用 1 條 Premiere Pro 的視訊軌，需要的軌道會由 Premiere Pro 自動新增）。超過時傳送會失敗</li>
     </ul>
     <p>若專案中有框在馬賽克設定中開啟了「反轉（套用於外側）」，就不會傳送（因為 Premiere Pro 無法重現反轉，外側會在沒有遮蔽的情況下輸出）。此時會顯示「因為有 N 項設定使用了「反轉（套用於外側）」，已中止傳送。Premiere Pro 無法重現反轉，外側會在未遮蔽的狀態下輸出。請取消反轉，或改用本應用程式匯出。」，請依訊息處理。</p>
-    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請在 Premiere Pro 中確認增效模組的面板已開啟後再試一次。</p>
+    <p>下列影片無法傳送。按下傳送按鈕時會顯示說明，且不會傳送（仍可使用本應用程式的匯出功能）。</p>
+    <ul>
+      <li>可變影格速率的影片（因為在 Premiere Pro 中，影片的影格與馬賽克的位置會對不上。會顯示「此影片為可變影格速率，因此無法傳送到 Premiere Pro。」）</li>
+      <li>視訊的開始位置與音訊錯開的影片中，H.264 的 MP4 / MOV 以外的影片（H.264 的 MP4 / MOV 會自動對齊後傳送）</li>
+    </ul>
+    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請確認 Premiere Pro 已啟動，且已安裝 Deepmosaic 增效模組（0.1.22 或更新版本），然後重新啟動 Premiere Pro 再試一次。</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/premiere-setup.webp" alt="按下「匯入至 Premiere Pro」時顯示的說明對話方塊" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro 整合的說明。會依準備狀況顯示下一個步驟</figcaption>
