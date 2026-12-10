@@ -294,7 +294,7 @@
       <img src="/assets/img/screenshots/edit-mosaic-class-avoid.webp" alt="モザイク設定パネルのクラス別タブで「このクラスをすべて回避マスクにする」を押し、対象の ID の数を示した確認が出た状態" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">クラス別タブの「このクラスをすべて回避マスクにする」と件数の確認</figcaption>
     </figure>
-    <p>枠の追加・移動・削除はすべて自動保存され、<a href="#edit-encode">エンコード</a>に反映されます。<a href="#premiere">Premiere Pro 連携</a>に渡るのは検出結果とエッジのぼかしの値だけで、この画面での枠の編集（移動・形の変更・削除・回避マスクなど）は渡りません。</p>
+    <p>枠の追加・移動・削除はすべて自動保存され、<a href="#edit-encode">エンコード</a>に反映されます。<a href="#premiere">Premiere Pro 連携</a>にも、この画面で直した枠（追加・移動・削除・オフ・統合など）が届きます（形は外接する矩形になるなど、Premiere Pro で表せない物は近い形で届きます）。</p>
   </div>
 </section><section id="edit-track" class="scroll-mt-24">
   {% include docs-h2.html kicker="編集" title="追跡とキー" %}
@@ -686,7 +686,7 @@
       <li>「反転 (外側にかける)」を ON にした ID は、順番に関係なくその ID の設定が使われます。<a href="#detect-mosaic">すでにかかっているモザイク</a>の枠の ID 別の設定（検出で入った粒を含む）も、順番に関係なく使われます。モザイク除外・回避マスク・信頼度しきい値も、順番に関係なく効きます</li>
       <li>2.18 より前に作ったプロジェクトは、開いても今までと同じ見た目です（順番の記録が無い設定は、今までどおり ID 別・クラス別・シーン別・全ての順で優先されます）</li>
       <li>2.18 より前のバージョンの Deepmosaic でプロジェクトを開くと、時間別の設定と順番は無視され、今までの順で優先されます（そのバージョンで保存すると、時間別の設定と順番は失われます）</li>
-      <li>時間別の設定は <a href="#premiere">Premiere Pro 連携</a>には渡りません</li>
+      <li><a href="#premiere">Premiere Pro 連携</a>では、時間別のオフは届き、時間別のピクセルサイズは ID ごとに 1 つの値（粗い方）にまとまって届きます。ぼかしの強さなど、ほかの時間別の設定は届きません</li>
     </ul>
     <figure class="my-4">
       <img src="/assets/img/screenshots/edit-mosaic-priority.webp" alt="モザイク設定パネルの ID 別タブ。「「全て」を後から変更したため、この設定は効いていません」と「この設定を優先する」が表示されている" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">

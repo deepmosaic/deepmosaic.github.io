@@ -38,6 +38,7 @@ const LANGS = [
 		removedPanel: ['範囲内のすべての枠', '縦横比を固定', '位置 横 (%)', '最小モザイクの注記'],
 		timeTab: '時間別',
 		blur: 'ぼかしの強さ',
+		premiereBlur: 'ぼかしはモザイクで',
 	},
 	{
 		dir: 'en/',
@@ -53,6 +54,7 @@ const LANGS = [
 		removedPanel: ['All boxes in the range', 'Lock aspect ratio', 'Horizontal shift (%)', 'Minimum mosaic note'],
 		timeTab: 'By time',
 		blur: 'Blur strength',
+		premiereBlur: 'blur becomes mosaic',
 	},
 	{
 		dir: 'zh-tw/',
@@ -68,6 +70,7 @@ const LANGS = [
 		removedPanel: ['範圍內的所有框', '鎖定長寬比', '水平位移（%）', '最小馬賽克的註記'],
 		timeTab: '依時間',
 		blur: '模糊強度',
+		premiereBlur: '模糊會以馬賽克',
 	},
 ]
 
@@ -153,7 +156,7 @@ for (const { dir, connect, queue, range, menu, avoid } of LANGS) {
 	})
 }
 
-for (const { dir, menu, mid, avoid, queue, queueWords, timeTab, blur } of LANGS) {
+for (const { dir, menu, mid, avoid, queue, queueWords, timeTab, blur, premiereBlur } of LANGS) {
 	test(`${dir || 'ja/'}: 中間地点 (Shift+Y)・トラッキングキューの操作・時間別・ぼかしの強さが、追跡とキー・右クリック・ショートカット・モザイク設定・Premiere の説明にある`, () => {
 		const edit = read(`_includes/docs/${dir}04-edit.html`)
 		const track = sectionOf(edit, 'edit-track') ?? ''
@@ -171,8 +174,8 @@ for (const { dir, menu, mid, avoid, queue, queueWords, timeTab, blur } of LANGS)
 		assert.ok(h3Titles(sectionOf(edit, 'edit-mosaic') ?? '').includes(timeTab), `#edit-mosaic に「${timeTab}」の小見出しが無い`)
 		const premiere = textOf(sectionOf(read(`_includes/docs/${dir}05-export.html`), 'premiere') ?? '')
 		assert.ok(premiere.length > 0, '陽性対照: #premiere が無い')
-		assert.ok(premiere.toLowerCase().includes(blur.toLowerCase()), `#premiere に「${blur}」(渡らないこと) が無い`)
-		assert.ok(premiere.includes(timeTab), `#premiere に「${timeTab}」(渡らないこと) が無い`)
+		assert.ok(premiere.toLowerCase().includes(premiereBlur.toLowerCase()), `#premiere に「${premiereBlur}」(ぼかしがモザイクで届くこと) が無い`)
+		assert.ok(premiere.includes(timeTab), `#premiere に「${timeTab}」(時間別の設定の届き方) が無い`)
 	})
 }
 
