@@ -4,7 +4,7 @@ hash:
   edit-overview: 0eed4167d36c259d
   edit-player: 61709c23d9576557
   edit-zoom: 94ec5fdf4daebfa6
-  edit-bbox: 812e5b4a941204ff
+  edit-bbox: c1bb509a424caaa7
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
@@ -289,7 +289,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Premiere Pro</div>
-        <div class="kv-val">Exclusion masks aren't passed to <a href="#premiere">Premiere Pro integration</a></div>
+        <div class="kv-val">In <a href="#premiere">Premiere Pro integration</a>, no mosaic is applied to an exclusion mask box, but exclusion masks don't cut holes (an exclusion mask placed inside a larger box stays covered)</div>
       </div>
     </div>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Changing existing boxes into exclusion masks</h3>
@@ -309,7 +309,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Premiere Pro and earlier versions</div>
-        <div class="kv-val">Changes into exclusion masks aren't passed to <a href="#premiere">Premiere Pro integration</a>. If you open and save the project in a version of Deepmosaic earlier than 2.18, detected boxes changed into exclusion masks go back to mosaic (they go back to being hidden, so no area is left uncovered)</div>
+        <div class="kv-val">Boxes changed into exclusion masks also get no mosaic in <a href="#premiere">Premiere Pro integration</a>, but they don't cut holes. If you open and save the project in a version of Deepmosaic earlier than 2.18, detected boxes changed into exclusion masks go back to mosaic (they go back to being hidden, so no area is left uncovered)</div>
       </div>
     </div>
     <figure class="my-4">
