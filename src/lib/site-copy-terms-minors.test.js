@@ -5,7 +5,7 @@
 //   - 利用規約 第7条: 18 歳未満の者が写る性的な映像その他児童の権利を侵害する映像の処理・制作・頒布を禁止する号がある。
 //     公序良俗に反する映像の号の直後に置く。
 //   - 使用許諾契約書 第3条: 法令または公序良俗に反する目的の括弧に、18 歳未満の者が写る性的な映像を含める。
-//   - 版: legal.yml の version と eula / terms の最終更新日がそろって 2026-11-08。
+//   - 版: legal.yml の version と eula の最終更新日が 2026-11-08 (同意の版)。terms はサイトの掲載だけの改定で 2026-12-11。
 //
 // 読み取りはこのファイル内で完結させる (`site-copy-legal-wording.test.js` と同じ流儀)。
 
@@ -75,9 +75,10 @@ test('使用許諾契約書 第3条: 法令または公序良俗に反する目�
 	assert.match(hit, /違法な映像/)
 })
 
-test('版: legal.yml と eula / terms の最終更新日がそろって 2026-11-08', () => {
+test('版: legal.yml と eula の最終更新日が 2026-11-08、terms は 2026-12-11', () => {
 	assert.match(read('_data/legal.yml'), new RegExp(`^version: "${VERSION}"$`, 'm'))
-	for (const rel of [TERMS, EULA]) {
+	assert.match(stripComments(read(TERMS)), /最終更新日: 2026-12-11</, TERMS)
+	for (const rel of [EULA]) {
 		assert.match(stripComments(read(rel)), new RegExp(`最終更新日: ${VERSION}<`), rel)
 	}
 })

@@ -97,7 +97,7 @@ test('ヘルパー: 陽性対照と陰性対照 (検査のすり抜けを防ぐ)
 
 // --- 2. 版の一致 ---
 
-test('版: legal.yml の version = EULA の最終更新日 = 利用規約の最終更新日 = LEGAL_VERSION', () => {
+test('版: legal.yml の version = EULA の最終更新日 = LEGAL_VERSION、利用規約の最終更新日はそれ以降', () => {
 	// Arrange
 	const version = parseFlatYaml(read('_data/legal.yml')).version
 
@@ -109,7 +109,9 @@ test('版: legal.yml の version = EULA の最終更新日 = 利用規約の最�
 	assert.match(version, ISO_DATE)
 	assert.equal(version, LEGAL_VERSION)
 	assert.equal(eula, version)
-	assert.equal(terms, version)
+	// 利用規約はサイトの掲載だけの改定 (同意を取り直さない) で、同意の版より後の日付になりうる
+	assert.match(terms, ISO_DATE)
+	assert.ok(terms >= version, `利用規約の最終更新日が同意の版より前: ${terms}`)
 })
 
 // --- 3. 6 ページの日付 ---

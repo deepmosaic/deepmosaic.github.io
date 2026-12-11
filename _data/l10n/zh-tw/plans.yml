@@ -2,14 +2,14 @@
 # tiers は ja の tiers[].code をキーにし、ja の tier が持つ文の欄だけを持つ。
 # 円の記号はデータに書かない (currency_prefix / currency_suffix で付ける)。ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/plans.yml"
-_source_hash: "3ea803552b07bbaa41d7274e1adc06f6c8d48acfb22a93f9a5bd0df4118eb87e"
+_source_hash: "4b91067fb9b929eb2f473327160e381b0b3cec239b4376ab3af11f28673082a0"
 tax_note: "未稅"
 rollout_note: ""
 currency_prefix: ""
 currency_suffix: " 日圓"
 tiers:
   free:
-    summary: "可先免費試用"
+    summary: "可先免費試用（僅限個人使用）"
     bullets:
       - "自首次啟動當日起 7 天內，可免費匯入累計 2 小時的影片（未註冊為 30 分鐘）"
       - "免費期間於 7 天或累計 2 小時兩者中較早到達時結束"
@@ -17,7 +17,7 @@ tiers:
       - "不需登記信用卡"
       - "免費期間結束後，仍可繼續編輯與匯出既有專案"
   light:
-    summary: "適合同人與個人拍攝的創作者。額度依每月 1 至 3 部影片的步調設計。"
+    summary: "適合同人與個人拍攝的創作者。額度依每月 1 至 3 部影片的步調設計。僅限個人訂閱（也可用於商業製作；法人不得訂閱或報銷費用）。"
     price_unit: "/ 月"
     specs:
       - label: "內含時數"

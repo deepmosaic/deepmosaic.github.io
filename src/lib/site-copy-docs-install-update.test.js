@@ -205,7 +205,7 @@ test('FAQ: アップデートの答えは Store 版を先に、直後にイン�
 	const positions = []
 	for (const [rel, uq, ua, eq, ea] of cases) {
 		const items = faqItems(read(rel))
-		assert.equal(items.length, 16, `${rel}: 件数`)
+		assert.equal(items.length, 17, `${rel}: 件数`)
 		const i = items.findIndex((x) => x.q === uq)
 		assert.ok(i >= 0, `${rel}: アップデートの質問が無い`)
 		assert.equal(items[i].a, ua, `${rel}: アップデートの答え`)

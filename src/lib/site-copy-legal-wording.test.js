@@ -139,8 +139,8 @@ test('特商法の表: 見出し列 (th scope="row") はすべて min-w-[10rem] 
 	for (const m of ths) assert.match(m[1], /min-w-\[10rem\]/)
 })
 
-test('版: legal.yml の version と eula / terms の最終更新日が LEGAL_VERSION にそろう', () => {
+test('版: legal.yml の version と eula の最終更新日が LEGAL_VERSION にそろい、terms はそれ以降', () => {
 	assert.match(read('_data/legal.yml'), new RegExp(`^version: "${LEGAL_VERSION}"$`, 'm'))
 	assert.equal(lastUpdated(read('company/eula.html')), LEGAL_VERSION)
-	assert.equal(lastUpdated(read('company/terms.html')), LEGAL_VERSION)
+	assert.ok(lastUpdated(read('company/terms.html')) >= LEGAL_VERSION)
 })

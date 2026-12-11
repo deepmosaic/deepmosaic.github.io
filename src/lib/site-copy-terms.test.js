@@ -221,6 +221,6 @@ test('規約に使わない語 (deepmosaic.jp のドメイン / 提供元事業�
 	}
 })
 
-test('最終更新日は 2026-11-08', () => {
-	assert.equal(lastUpdated(read(TERMS)), '2026-11-08')
+test('最終更新日は 2026-12-11', () => {
+	assert.equal(lastUpdated(read(TERMS)), '2026-12-11')
 })

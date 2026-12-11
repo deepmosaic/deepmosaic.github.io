@@ -1,8 +1,8 @@
-# `_data/faq.yml` の英語の訳。ja と同じ順・同じ件数 (16)・同じプレースホルダ (%%LIGHT_MAX%% など)。
+# `_data/faq.yml` の英語の訳。ja と同じ順・同じ件数 (17)・同じプレースホルダ (%%LIGHT_MAX%% など)。
 # ja はトップレベルが配列だが、_source を持たせるため items: の下に置く (部品が site.data.l10n[page.lang].faq.items で引く)。
 # 除去の禁止の連語 (remove mosaic・decensor など) を使わない (FAQ の描画には data-i18n-allow を付けられない)。
 _source: "_data/faq.yml"
-_source_hash: "6c069482c9d20483ec036a91d82191700b612bbe4f2a80efe4befd7ddbab9d30"
+_source_hash: "8872f13a71a1723d0b369892789f6561a419bf0f93b63447c6d5f8d4b2cb7884"
 items:
   - q: "What kind of software is Deepmosaic?"
     a: "It is a Windows desktop app that uses AI to automatically detect and track targets in a video and apply mosaic to those areas. You can review and correct the detection results in the editing screen, and it supports exporting videos with the mosaic burned in and importing the mosaic information into Adobe Premiere Pro. It is intended to streamline pre-submission work in video production where mosaic must be applied."
@@ -24,6 +24,8 @@ items:
     a: "Yes. For 7 days from the day you first launch the app, you can import up to 2 hours of video in total for free. Right after downloading, you can use up to 30 minutes in total, and creating a free account raises that to 2 hours. The free period ends after 7 days or when you reach the total limit, whichever comes first. Even if you sign up again with a different account, the same PC is limited to 2 hours in total. No credit card is required. After the free period ends, you can keep editing and exporting existing projects."
   - q: "Will processing stop if I go over the hour limit?"
     a: "Processing in progress does not stop, and there are no overage charges. If you use up the included hours of a paid plan, your allowance is restored on the next renewal date. If you need more than that, please ask us about Enterprise, our plan for businesses (custom quote). The included hours for each plan are listed on the pricing page."
+  - q: "Can a company (corporation) subscribe to HOBBY?"
+    a: "No. The free trial and HOBBY are for individual subscriptions only. If you subscribe as an individual, you can also use it for your own commercial work, such as editing videos and applying mosaic. A company can't subscribe, pay the fee (including through expense reimbursement), or use it as a business license. For use by a company, we offer a corporate subscription (by quote)."
   - q: "Is a GPU required? Do you support Mac?"
     a: "AI detection also works with a CPU alone, but processing becomes much slower (the median is about 3 times the video length, and it varies greatly with CPU performance). For comfortable use, we recommend an NVIDIA GeForce RTX 3000 series GPU or higher. GPUs below that level have not been tested. Mac is not supported, and there are no plans to offer a macOS version. Deepmosaic is available only for Windows 10 / 11 (64-bit)."
   - q: "Which Adobe products does it work with?"

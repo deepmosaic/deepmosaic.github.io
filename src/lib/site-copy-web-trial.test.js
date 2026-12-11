@@ -231,5 +231,5 @@ test('privacy: 最終更新日は 2026-10-28 以降 (版 = legal.yml / EULA / �
 	assert.ok(date[1] >= '2026-10-28', `最終更新日が古い: ${date[1]}`)
 	assert.match(stripYamlComments(read('_data/legal.yml')), /version:\s*"?2026-11-08"?/)
 	assert.match(read('company/eula.html'), /最終更新日: 2026-11-08/)
-	assert.match(read('company/terms.html'), /最終更新日: 2026-11-08/)
+	assert.match(read('company/terms.html'), /最終更新日: 2026-12-11/)
 })
