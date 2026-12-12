@@ -2,15 +2,15 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 61709c23d9576557
+  edit-player: 99c3d91985d2fce7
   edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: c1bb509a424caaa7
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
-  edit-mosaic: 7a2cd96c7800ceec
+  edit-mosaic: f5e5ccee858a3874
   edit-persons: cea51fcdbb82d167
-  shortcuts: 9553e13b7f63f2fd
+  shortcuts: 1c80d6f6b9587ca7
   edit-sidebar: a79fa6a7d8ebf971
   timeline-edit: 8cafe8250709f21c
   edit-media: be1280c18a091c35
@@ -175,7 +175,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Detection boxes cut off at the edge</div>
-        <div class="kv-val">A detection box cut off at the edge of the frame is automatically extended beyond the edge of the frame, based on the box size in the frames before and after it touches the edge. Mosaic is drawn only inside the frame, but its shape (such as an ellipse) is based on the extended box, so even when a face is leaving the frame, the mosaic shape isn't squashed at the edge. This applies to both the preview and the export. This automatic extension is available for videos detected with version 2.8.1 or later</div>
+        <div class="kv-val">A detection box cut off at the edge of the frame is automatically extended beyond the edge of the frame, based on the box size in the frames before and after it touches the edge. Mosaic is drawn only inside the frame, but its shape (such as an ellipse) is based on the extended box, so even when a face is leaving the frame, the mosaic shape isn't squashed at the edge. This applies to both the preview and the export. This automatic extension is available for videos detected with version 2.8.1 or later. On the edit page, where a box's shape touches the edge of the frame, its outline is drawn extending a little beyond the edge (2% of the frame size) in a smooth curve, and no line is drawn along the edge itself. This affects only the display; the shape used for export, saving, and sending to Premiere Pro doesn't change. Shapes that don't reach the edge of the frame are displayed as before</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Draw a box (left-drag)</div>
@@ -667,6 +667,7 @@ hash:
         <div class="kv-val">Shown only when you select a detected subject or an added box on the "By ID" tab (not available for exclusion masks or on the "All", "By class", "By scene", and "By time" tabs; off by default). When it's on, the inside of the box stays as the original video, and mosaic / blur (using that box's type, block, and blur settings) is applied outside the box (the background). It affects both the mosaic preview (<kbd>M</kbd>) and the export. When several inverted boxes are in the same frame, areas inside any of them are kept. It isn't included in "Make these settings the default", and it isn't carried over when settings are copied automatically to a box you add (pieces split off with the eraser inherit all the settings of the original box). It is the same setting as "Invert (mosaic outside)" and "Invert (blur outside)" in the box's right-click menu (<a href="#edit-player">Working with detection boxes</a>). Projects with inverted boxes can't be sent to Premiere Pro (<a href="#premiere">Premiere Pro integration</a>)</div>
       </div>
     </div>
+    <p>In the "By ID" tab, you can type in "Target ID:" to narrow down the list. The text is matched against the displayed ID (the 3-character code), and IDs are listed in the order exact match, prefix match, then partial match. If nothing matches, "No matching IDs" appears. When nothing is selected, "— Select —" appears. If the selected ID disappears from the list because of merging IDs, deleting boxes, or undo, it's deselected (when IDs are merged, the selection moves to the ID they were merged into). An ID whose boxes have all been deleted doesn't appear in the list (it comes back if you undo).</p>
     <p>Reset each item to its default value with the {% include icon.html name="RotateCcw" class="inline h-3.5 w-3.5 align-[-2px]" %} button at its right end. Press "Make these settings the default" on the "All" tab to make those settings the initial settings for <b>the next video you detect</b> (the settings of this video don't change).</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">By time</h3>
     <p>On the "By time" tab, you can change how the mosaic looks for each time range of the video.</p>
@@ -775,6 +776,7 @@ hash:
       <li>Rows in the "Timeline" category work while the timeline is shown (not while it's collapsed). Undo is separate from <kbd>Ctrl+Z</kbd> for detection boxes: timeline edits use <kbd>Ctrl+Shift+Z</kbd> / <kbd>Ctrl+Shift+Y</kbd></li>
       <li><kbd>Delete</kbd> acts on a different target depending on where you last worked. If you last touched the player (video), it deletes the selected detection box; if you last touched the timeline, it deletes the selected clip, text, or audio track. <kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> (copy / paste) work the same way: in the player they act on detection boxes, and on the timeline they act on clips, text, and audio tracks (selecting text in the sidebar also counts as touching the timeline). <kbd>V</kbd> works the same way: if you last touched the player, it mutes / unmutes; if you last touched the timeline, it switches to select mode (when you last touched the timeline, <kbd>R</kbd> switches to range mode)</li>
       <li>Press <kbd>Shift</kbd> twice quickly to lock shape carry-over; press it twice again or press <kbd>Esc</kbd> to unlock. This may not work in environments where an input method (IME), such as Japanese input, uses a single press of <kbd>Shift</kbd></li>
+      <li>Dialogs and modals close with <kbd>Esc</kbd> (the same as "Close" or "Cancel"; they close without changing anything). When several are stacked, only the topmost one closes, and if a list or menu is open inside a dialog, that closes first. "Queue" in the menu bar also closes with <kbd>Esc</kbd>. While a dialog is open, the edit page's keyboard operations (deselecting, deleting, undoing, and so on) don't work. Agreement screens such as the license agreement and the terms of use, the "discontinued" screen, progress displays for processing that can't be canceled, and the screen shown when you need to change your plan don't close with <kbd>Esc</kbd>. Floating panels (Mosaic settings, Person gallery, and Motion graph) don't close with <kbd>Esc</kbd> either</li>
     </ul>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/edit-shortcuts.webp" alt="The edit page with the shortcut legend shown" width="1280" height="1100" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">

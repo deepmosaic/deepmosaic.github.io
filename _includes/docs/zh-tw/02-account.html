@@ -5,7 +5,7 @@ hash:
   license: 34c5e4670fd2aeb6
   plan: bade68096eecdac5
   account: 7c9f478c8192e0dc
-  support: 4f9c6c95dcbef49c
+  support: 950f4cdf32f1d583
 {%- endcomment -%}
 {%- assign free_plan = site.data.plans.tiers | where: "code", "free" | first -%}
 <section id="license" class="scroll-mt-24">
@@ -122,7 +122,7 @@ hash:
   {% include docs-h2.html kicker="帳號" title="聯絡我們" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
     <p>問題回報與疑問，可從個人資料選單中的「聯絡我們」送出（需要登入）。電子郵件地址會自動填入目前登入的地址，輸入內文後按「送出」，會顯示「已收到您的詢問。回覆可能需要一些時間，請耐心等候。」。回覆會寄到註冊的電子郵件地址。</p>
-    <p>回報問題時，若附上頁尾顯示的版本、發生問題時的操作，以及顯示的訊息，可加快調查。無法登入時，請使用<a href="/zh-tw/contact/">聯絡表單</a>。</p>
+    <p>回報問題時，若附上頁尾顯示的版本、發生問題時的操作，以及顯示的訊息，可加快調查。匯出（進度視窗與佇列）或偵測失敗時，畫面會顯示「詢問用 ID」與「複製」按鈕。按下「複製」即可複製 ID，並顯示「已複製」，請將 ID 貼到聯絡內容中。我們可依此 ID 追查該次失敗（ID 不包含任何個人資訊）。無法登入時，請使用<a href="/zh-tw/contact/">聯絡表單</a>。</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/feedback.webp" alt="聯絡我們對話方塊。目前登入的電子郵件地址與內文的輸入欄" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">聯絡我們對話方塊</figcaption>

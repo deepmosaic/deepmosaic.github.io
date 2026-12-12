@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 9d9ac1ddfbe3a997
+  edit-encode: 2c6ec67a60f2a383
   timecode: f748d055179c7e6f
-  encode-progress: 191c6d9ebd950d22
+  encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 7c280efc0086ed24
+  premiere: 3a5a4aed0fca5e78
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -62,6 +62,7 @@ hash:
     <p>放置<a href="#edit-bbox">排除遮罩</a>的範圍不會套用馬賽克，會以原始影像匯出，邊緣則以邊緣羽化自然融合。跨到畫面邊緣的偵測框，會依偵測時補全到畫面外的形狀，在畫面內的部分套用馬賽克（形狀不會在邊緣被壓扁）。</p>
     <p>「MOV (ProRes 422)」會以 ProRes 422 匯出。畫質（位元速率）比「MOV (ProRes 422 HQ)」低，因此檔案較小（大約為 2/3）。在先前的版本中，即使選擇「MOV (ProRes 422)」，也會以 422 HQ 匯出。需要與以往相同的畫質時，請選擇「MOV (ProRes 422 HQ)」。</p>
     <p>「MOV (DV)」只能匯出 720×480（29.97 fps）與 720×576（25 fps）。「MOV (DNxHR …)」與「MOV (CineForm)」只能匯出寬度與高度皆為偶數的影片，「MOV (CineForm)」還需要寬度為 16 的倍數、高度為 32 以上（不符合時，開始時會顯示原因）。這些格式的容器都是 MOV，檔案大小會是 H.264 的數十倍，請注意儲存位置的可用空間。</p>
+    <p>在馬賽克設定切換次數較多的影片中，若預估這台電腦的記憶體不足以匯出，會在開始匯出前顯示「此影片的格式無法分段處理馬賽克，因此匯出所需的記憶體（約 N GB）超過此電腦安裝的記憶體（M GB），記憶體不足，無法匯出。」，且不會進行匯出。請嘗試降低解析度、將影片分段匯出，或在記憶體較多的電腦上匯出。</p>
   </div>
 </section>
 
@@ -110,7 +111,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">進度</div>
-        <div class="kv-val">進度百分比與「影格 N / M」「速度（fps）」「剩餘時間」。完成時會顯示「完成 ✓」，停止時會顯示「已取消」，失敗時會顯示「失敗」與錯誤內容</div>
+        <div class="kv-val">進度百分比與「影格 N / M」「速度（fps）」「剩餘時間」。完成時會顯示「完成 ✓」，停止時會顯示「已取消」，失敗時會顯示「失敗」與錯誤內容，以及「詢問用 ID」與「複製」按鈕（<a href="#support">聯絡我們</a>）</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">輸出資訊</div>
@@ -167,7 +168,7 @@ hash:
     <ul>
       <li>已安裝 Adobe Premiere Pro 25.3 以上版本</li>
       <li>已登入 Creative Cloud 桌面應用程式（自動安裝增效模組時需要）</li>
-      <li>Deepmosaic 增效模組 0.1.22 以上版本。若安裝的是舊版本，傳送時會顯示「增效模組需要更新」，可從引導的按鈕進行更新（更新後需要重新啟動 Premiere Pro）。不需要在 Premiere Pro 中開啟面板（增效模組會在 Premiere Pro 啟動時運作）</li>
+      <li>Deepmosaic 增效模組 0.1.25 以上版本。若安裝的是舊版本，傳送時會顯示「增效模組需要更新（0.1.25）。」。增效模組不會自動替換，請按「下載並安裝」進行更新（更新後需要重新啟動 Premiere Pro）。不需要在 Premiere Pro 中開啟面板（增效模組會在 Premiere Pro 啟動時運作）</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">首次設定</h3>
     <ol>
@@ -177,7 +178,13 @@ hash:
     </ol>
     <p>找不到 Creative Cloud 的元件時，會顯示「找不到自動安裝所需的 Creative Cloud 元件」。請安裝或更新 Creative Cloud 桌面應用程式，或從「開啟增效模組資料夾」手動安裝。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">傳送與結果</h3>
-    <p>傳送後，畫面右下角會出現「Premiere Pro 整合」小工具，並依序顯示「正在 Premiere Pro 中處理…」→「已完成匯入至 Premiere Pro」。在 Premiere Pro 端，會對開啟中專案的序列進行下列處理。</p>
+    <p>傳送後，畫面右下角會出現「Premiere Pro 整合」小工具，並依序顯示「正在 Premiere Pro 中處理…」→「已完成匯入至 Premiere Pro」。即使是較大的專案（較長的影片或對象較多的影片），處理的進度也會持續更新。在 Premiere Pro 端，會依下列方式匯入。</p>
+    <ul>
+      <li>Premiere Pro 中已開啟專案時，不會關閉該專案，而是新增一個素材箱（名稱為「Deepmosaic - 影片名稱 - 日期時間」），並在其中建立原始影片與新的序列。既有的序列與素材不會改變。每傳送一次就會多一個素材箱（不需要的素材箱可以連同內容一起刪除）</li>
+      <li>未開啟專案時（Premiere Pro 的首頁畫面），會建立新的專案（.prproj）並匯入</li>
+      <li>匯入前會先儲存開啟中的專案（這是為了在匯入途中 Premiere Pro 停止時，也不會失去作業內容）。尚未儲存的變更也會在此時一併儲存。匯入後也會再儲存一次</li>
+    </ul>
+    <p>在建立的序列中，會進行下列處理。</p>
     <ul>
       <li>將原始片段複製到上方的視訊軌，並套用 Premiere Pro 內建的「馬賽克」效果，以及依偵測框設定關鍵影格的「裁切」效果（每個偵測對象各 1 個片段）</li>
       <li>在編輯畫面中修正的內容會傳送過去：新增的框、框的移動與大小變更、刪除、關閉的框（依 ID、依時間）、排除馬賽克、ID 的合併、連接的區間（內插）、追蹤的結果、範圍的刪除、標籤的變更、像素大小（馬賽克格的大小）的設定（依類別、依 ID、依時間）。整體的邊緣羽化值也會反映</li>
@@ -190,7 +197,8 @@ hash:
       <li>可變影格速率的影片（因為在 Premiere Pro 中，影片的影格與馬賽克的位置會對不上。會顯示「此影片為可變影格速率，因此無法傳送到 Premiere Pro。」）</li>
       <li>視訊的開始位置與音訊錯開的影片中，H.264 的 MP4 / MOV 以外的影片（H.264 的 MP4 / MOV 會自動對齊後傳送）</li>
     </ul>
-    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請確認 Premiere Pro 已啟動，且已安裝 Deepmosaic 增效模組（0.1.22 或更新版本），然後重新啟動 Premiere Pro 再試一次。</p>
+    <p>開啟的是唯讀等無法儲存的專案時，Premiere Pro 會一直顯示儲存的對話方塊而無法繼續。此時約 2 分鐘後傳送會失敗（「匯入失敗」），專案中不會新增任何內容。請關閉 Premiere Pro 中留下的儲存對話方塊，將專案儲存到可以儲存的位置後，再傳送一次。傳送途中失敗時，新增的素材箱（空的，或只完成一部分）可能會留在專案中。留下的素材箱可以刪除。</p>
+    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請確認 Premiere Pro 已啟動，且已安裝 Deepmosaic 增效模組（0.1.25 或更新版本），然後重新啟動 Premiere Pro 再試一次。</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/premiere-setup.webp" alt="按下「匯入至 Premiere Pro」時顯示的說明對話方塊" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro 整合的說明。會依準備狀況顯示下一個步驟</figcaption>

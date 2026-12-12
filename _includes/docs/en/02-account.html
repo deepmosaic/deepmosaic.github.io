@@ -5,7 +5,7 @@ hash:
   license: 34c5e4670fd2aeb6
   plan: bade68096eecdac5
   account: 7c9f478c8192e0dc
-  support: 4f9c6c95dcbef49c
+  support: 950f4cdf32f1d583
 {%- endcomment -%}
 {%- assign free_plan = site.data.plans.tiers | where: "code", "free" | first -%}
 <section id="license" class="scroll-mt-24">
@@ -122,7 +122,7 @@ hash:
   {% include docs-h2.html kicker="Account" title="Contact us" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
     <p>To report a problem or ask a question, use "Contact us" in the profile menu (sign-in required). The email address you're signed in with is filled in automatically. Enter your message and press "Send", and "We've received your inquiry. It may take a little while for us to reply." appears. Replies are sent to your registered email address.</p>
-    <p>When you report a problem, include the version shown in the footer, what you were doing, and the message that appeared. This helps us investigate faster. If you can't sign in, use the <a href="/en/contact/">contact form</a>.</p>
+    <p>When you report a problem, include the version shown in the footer, what you were doing, and the message that appeared. This helps us investigate faster. When an export (in the progress window or the queue) or a detection fails, the message shows a "Support ID" and a "Copy" button. Press "Copy" to copy the ID; "Copied." appears. Paste the ID into your inquiry. The ID lets us trace that failure (it doesn't contain any personal information). If you can't sign in, use the <a href="/en/contact/">contact form</a>.</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/feedback.webp" alt="The Contact us dialog, with the signed-in email address and a message field" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Contact us dialog</figcaption>

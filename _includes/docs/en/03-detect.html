@@ -5,7 +5,7 @@ hash:
   detect-options: a8825399bb1f67ae
   detect-mosaic: 3fd831c82bdc9d38
   batch: aacda8c5fc093c4a
-  detect: a28162751b446567
+  detect: b8ae19a1b1d97b3d
   queue: ffd9410f19c11593
 {%- endcomment -%}
 <section id="import" class="scroll-mt-24">
@@ -293,6 +293,10 @@ hash:
       <div class="kv-row kv-alt">
         <div class="kv-key">Log</div>
         <div class="kv-val">The detection log appears on the right side of the screen (collapsed by default). You can filter it by level and step (text search, "Copy visible lines", and "Open log folder" are for development and don't appear in the release version). If updates stop, "No response for N seconds" appears. After completion or when an error occurs, a "Time by step" table appears. When the app's display language is English or Traditional Chinese, log lines are also shown in that language (some lines may still be shown in Japanese). Logs sent with an inquiry stay in the original Japanese, regardless of the display language. When you contact us about a problem, attaching this log helps us investigate faster</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Failure</div>
+        <div class="kv-val">When a detection fails, the reason appears together with a "Support ID" and a "Copy" button. When you contact us, include this ID (<a href="#support">Contact us</a>). Even if "Queue" in the menu bar is open, the failure message appears on top of "Queue"</div>
       </div>
     </div>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Resuming or discarding an interrupted detection</h3>

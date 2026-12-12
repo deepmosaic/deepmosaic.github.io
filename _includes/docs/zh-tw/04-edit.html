@@ -2,15 +2,15 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 61709c23d9576557
+  edit-player: 99c3d91985d2fce7
   edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: c1bb509a424caaa7
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
   edit-toolbar: 404de0fc6f2757b2
-  edit-mosaic: 7a2cd96c7800ceec
+  edit-mosaic: f5e5ccee858a3874
   edit-persons: cea51fcdbb82d167
-  shortcuts: 9553e13b7f63f2fd
+  shortcuts: 1c80d6f6b9587ca7
   edit-sidebar: a79fa6a7d8ebf971
   timeline-edit: 8cafe8250709f21c
   edit-media: be1280c18a091c35
@@ -175,7 +175,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">在畫面邊緣被截斷的偵測框</div>
-        <div class="kv-val">碰到畫面邊緣而被截斷的偵測框，會依碰到邊緣前後影格的大小，自動補足到畫面外。馬賽克只會繪製在畫面內，但形狀（橢圓等）是依補足後的框決定，因此即使臉部走出畫面，馬賽克的形狀也不會在邊緣被壓扁。預覽與匯出都會反映。此補足功能適用於以 2.8.1 以上版本偵測的影片</div>
+        <div class="kv-val">碰到畫面邊緣而被截斷的偵測框，會依碰到邊緣前後影格的大小，自動補足到畫面外。馬賽克只會繪製在畫面內，但形狀（橢圓等）是依補足後的框決定，因此即使臉部走出畫面，馬賽克的形狀也不會在邊緣被壓扁。預覽與匯出都會反映。此補足功能適用於以 2.8.1 以上版本偵測的影片。在編輯畫面中，框的形狀接觸畫面邊緣的部分，線條會以平滑的曲線稍微延伸到畫面外（畫面大小的 2%）繪製，且不會在邊緣上繪製線條。這只影響顯示，匯出、儲存與傳送至 Premiere Pro 的形狀都不會改變。未碰到畫面邊緣的形狀，顯示方式與以往相同</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">繪製框（左鍵拖曳）</div>
@@ -667,6 +667,7 @@ hash:
         <div class="kv-val">只有在「依 ID」分頁中選擇偵測到的對象或新增的框時才會顯示（排除遮罩，以及「全部」「依類別」「依場景」「依時間」分頁中沒有此項目。預設關閉）。開啟後，該框的內側會保留原本的影像，並在框的外側（背景）套用馬賽克 / 模糊（使用該框的類型、馬賽克格與模糊設定）。同時作用於馬賽克套用預覽（<kbd>M</kbd>）與匯出。同一畫面中有多個反轉的框時，會保留位於任一框內側的部分。此設定不包含在「將此設定設為預設」中，新增框時的設定自動沿用也不會沿用（以橡皮擦分割出的區塊，會連同原本框的設定一起沿用）。與框的右鍵選單中的「反轉（外側套用馬賽克）」「反轉（外側套用模糊）」是相同的設定（<a href="#edit-player">偵測框的操作</a>）。有反轉框的專案無法傳送到 Premiere Pro（<a href="#premiere">Premiere Pro 整合</a>）</div>
       </div>
     </div>
+    <p>「依 ID」分頁的「目標 ID：」可以輸入文字來篩選。會比對 ID 的顯示（3 個字元的代碼），並依完全符合、開頭符合、部分符合的順序排列；沒有符合的項目時，會顯示「沒有符合的 ID」。尚未選取任何項目時，會顯示「— 選取 —」。選取中的 ID 因 ID 的合併、框的刪除或復原而從清單中消失時，會取消選取（合併時會移到合併後的 ID）。框已全部刪除的 ID 不會出現在清單中（復原後會再出現）。</p>
     <p>各項目可用右端的 {% include icon.html name="RotateCcw" class="inline h-3.5 w-3.5 align-[-2px]" %} 按鈕恢復為預設值。按下「全部」分頁中的「將此設定設為預設」，其內容就會成為<b>下次偵測的影片</b>的初始設定（此影片的設定不會改變）。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">依時間</h3>
     <p>在「依時間」分頁中，可依影片的時間範圍變更馬賽克的外觀。</p>
@@ -775,6 +776,7 @@ hash:
       <li>「時間軸」各列的快捷鍵在顯示時間軸時有效（摺疊時無效）。時間軸編輯的復原與偵測框的 <kbd>Ctrl+Z</kbd> 是分開的，使用 <kbd>Ctrl+Shift+Z</kbd> / <kbd>Ctrl+Shift+Y</kbd></li>
       <li><kbd>Delete</kbd> 的對象會依最後操作的位置而改變。最後操作的是播放器（影像）時，會刪除選取的偵測框；最後操作的是時間軸時，會刪除選取的片段、文字或音訊軌道。<kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd>（複製 / 貼上）也一樣，在播放器中是偵測框，在時間軸中是片段、文字與音訊軌道（在側邊欄選取文字時，也視為操作了時間軸）。<kbd>V</kbd> 也一樣，最後操作的是播放器時為切換靜音，最後操作的是時間軸時為切換為選取模式（最後操作的是時間軸時，按 <kbd>R</kbd> 會切換為範圍模式）</li>
       <li>快速按 2 次 <kbd>Shift</kbd> 可固定形狀的沿用，再按 2 次或按 <kbd>Esc</kbd> 即可解除。在日文輸入法（IME）等會使用單按 <kbd>Shift</kbd> 的環境中，可能無效</li>
+      <li>對話方塊與強制回應視窗可按 <kbd>Esc</kbd> 關閉（與「關閉」「取消」相同，不會變更任何內容就關閉）。重疊開啟時只會關閉最上層的 1 個；在對話方塊中開啟清單或選單時，會先關閉清單或選單。選單列的「佇列」也可按 <kbd>Esc</kbd> 關閉。開啟對話方塊期間，編輯頁面的鍵盤操作（取消選取、刪除、復原等）會無效。使用授權合約、使用條款等的同意畫面、停止提供的畫面、無法取消之處理的進度顯示，以及需要變更方案時的畫面，無法按 <kbd>Esc</kbd> 關閉。浮動面板（馬賽克設定、人物圖庫、動態圖表）也無法按 <kbd>Esc</kbd> 關閉</li>
     </ul>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/edit-shortcuts.webp" alt="在編輯頁面中顯示的快捷鍵說明" width="1280" height="1100" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">

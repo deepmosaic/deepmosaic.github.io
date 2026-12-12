@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 9d9ac1ddfbe3a997
+  edit-encode: 2c6ec67a60f2a383
   timecode: f748d055179c7e6f
-  encode-progress: 191c6d9ebd950d22
+  encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 7c280efc0086ed24
+  premiere: 3a5a4aed0fca5e78
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -62,6 +62,7 @@ hash:
     <p>Areas covered by an <a href="#edit-bbox">exclusion mask</a> get no mosaic and are exported as the original video, and their edges blend in with the edge feather. For a detection box that runs off the edge of the frame, mosaic is applied to the part inside the frame, based on the shape extended beyond the edge of the frame during detection (the shape isn't squashed at the edge).</p>
     <p>"MOV (ProRes 422)" exports in ProRes 422. Its image quality (bitrate) is lower than "MOV (ProRes 422 HQ)", so the files are smaller (roughly 2/3 the size). In earlier versions, choosing "MOV (ProRes 422)" still exported in 422 HQ. If you need the same quality as before, choose "MOV (ProRes 422 HQ)".</p>
     <p>"MOV (DV)" can export only 720×480 (29.97 fps) and 720×576 (25 fps). "MOV (DNxHR …)" and "MOV (CineForm)" can export only videos whose width and height are even numbers, and "MOV (CineForm)" also requires a width that is a multiple of 16 and a height of 32 or more (otherwise, the reason is shown when you start). All of these formats use a MOV container, and the files are dozens of times larger than H.264, so keep an eye on the free space at the save location.</p>
+    <p>For a video where the mosaic settings change many times, if the app expects that this PC doesn't have enough memory to export it, "This video's format doesn't allow the mosaic to be processed in parts, so exporting needs more memory (about N GB) than this PC has installed (M GB). There isn't enough memory to export it." appears before the export starts, and the video isn't exported. Try lowering the resolution, exporting the video in parts, or exporting on a PC with more memory.</p>
   </div>
 </section>
 
@@ -110,7 +111,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Progress</div>
-        <div class="kv-val">The percentage complete, "Frame N / M", "Speed (fps)", and "Time remaining". When the export finishes, "Complete ✓" appears; when it's stopped, "Canceled"; and when it fails, "Failed" with the error details</div>
+        <div class="kv-val">The percentage complete, "Frame N / M", "Speed (fps)", and "Time remaining". When the export finishes, "Complete ✓" appears; when it's stopped, "Canceled"; and when it fails, "Failed" with the error details, "Support ID", and a "Copy" button (<a href="#support">Contact us</a>)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Output info</div>
@@ -167,7 +168,7 @@ hash:
     <ul>
       <li>Adobe Premiere Pro 25.3 or later is installed</li>
       <li>You're signed in to the Creative Cloud desktop app (required to install the plug-in automatically)</li>
-      <li>Deepmosaic plug-in 0.1.22 or later. If an older version is installed, "The plug-in needs an update" appears when you send, and you can update it from the button in the guidance (you need to restart Premiere Pro after the update). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
+      <li>Deepmosaic plug-in 0.1.25 or later. If an older version is installed, "The plug-in needs an update (0.1.25)." appears when you send. The plug-in isn't replaced automatically, so press "Download and install" to update it (you need to restart Premiere Pro after the update). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">First-time setup</h3>
     <ol>
@@ -177,7 +178,13 @@ hash:
     </ol>
     <p>If the Creative Cloud component can't be found, "The Creative Cloud component needed for automatic installation was not found" appears. Install or update the Creative Cloud desktop app, or install the plug-in manually from "Open plug-in folder".</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Sending and results</h3>
-    <p>When you send, the "Premiere Pro integration" widget appears at the bottom right of the screen and moves from "Processing in Premiere Pro…" to "Import into Premiere Pro complete". Premiere Pro then does the following to the sequence in the open project.</p>
+    <p>When you send, the "Premiere Pro integration" widget appears at the bottom right of the screen and moves from "Processing in Premiere Pro…" to "Import into Premiere Pro complete". Even for a large project (a long video or a video with many targets), the progress keeps updating. In Premiere Pro, the data is imported as follows.</p>
+    <ul>
+      <li>If a project is open in Premiere Pro, the project stays open, and a new bin (named "Deepmosaic - video name - date and time") is added to it. The original video and a new sequence are created in that bin. Existing sequences and media don't change. Each time you send, one more bin is added (you can delete a bin you no longer need, along with its contents)</li>
+      <li>If no project is open (Premiere Pro is on its home screen), a new project (.prproj) is created and the data is imported into it</li>
+      <li>Before importing, the open project is saved (so that you don't lose your work if Premiere Pro stops during the import). Any changes you hadn't saved yet are also saved at this point. The project is saved once more after the import</li>
+    </ul>
+    <p>The following is done in the new sequence.</p>
     <ul>
       <li>The original clip is duplicated onto the video track above, and Premiere Pro's standard "Mosaic" effect is applied along with a "Crop" effect keyframed to match the detection boxes (1 clip per detected object)</li>
       <li>The changes you made on the edit page are carried over: added boxes, moved and resized boxes, deletions, boxes turned off (By ID and By time), mosaic exclusions, merged IDs, connected sections (interpolation), tracking results, deleted ranges, label changes, and pixel size settings (By class, By ID, and By time). The overall edge feather value is also applied</li>
@@ -190,7 +197,8 @@ hash:
       <li>Videos with a variable frame rate (in Premiere Pro, the video frames and the mosaic positions don't line up. "This video has a variable frame rate, so it can't be sent to Premiere Pro." appears)</li>
       <li>Videos whose video starts at a different position from the audio, unless they're H.264 MP4 / MOV (H.264 MP4 / MOV videos are adjusted automatically before sending)</li>
     </ul>
-    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.22 or later) is installed, restart Premiere Pro, and then try again.</p>
+    <p>If the open project can't be saved (for example, because it's read-only), Premiere Pro's save dialog stays open and the import doesn't proceed. In this case, sending fails after about 2 minutes ("Import failed"), and nothing is added to the project. Close the save dialog left open in Premiere Pro, save the project to a location where it can be saved, and then send again. If sending fails partway through, the bin that was added (empty or partly filled) may remain in the project. You can delete the remaining bin.</p>
+    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.25 or later) is installed, restart Premiere Pro, and then try again.</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/premiere-setup.webp" alt="Guidance dialog shown when you press Import into Premiere Pro" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro integration guidance. The next step shown depends on what is ready</figcaption>

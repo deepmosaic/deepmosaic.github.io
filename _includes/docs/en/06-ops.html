@@ -6,7 +6,7 @@ hash:
   uninstall: ace89672cd475884
   usage: 74ceb93e983f5c2b
   spec: 07b3e14544016446
-  trouble: e79c14d71c87becd
+  trouble: c90a9547f6367dbf
   web: 70f28eb8f301c594
   licenses: 80968f0a3bfde9cc
 {%- endcomment -%}
@@ -153,6 +153,7 @@ hash:
       <li>If an ∞ box you placed manually disappears partway through: An ∞ box ends just before the frame where it was deleted. Add it again with <kbd>2</kbd> at the position where you want it to continue.</li>
       <li>If "This project caused a problem the last time the app was launched" appears on the home screen: Press "Check". If no problem is found, you can open the project as usual. If a problem is found, try restoring it from the last saved state with "Repair".</li>
       <li>If "N projects failed to convert" appears: Press "Retry". If it keeps happening, <a href="#support">contact us</a>.</li>
+      <li>If keyboard operations (deselecting, deleting, undoing, and so on) don't work: While a dialog or modal is open, the edit page's keyboard operations don't work. Close it with <kbd>Esc</kbd> (or "Close" / "Cancel"). When several are stacked, one press of <kbd>Esc</kbd> closes only the topmost one (<a href="#shortcuts">Keyboard shortcuts</a>).</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Export</h3>
     <ul>
@@ -160,14 +161,16 @@ hash:
       <li>If an export ends in "Failed": Check the free space and permissions of the save location, and whether the output file is open in another app. The error details appear below "Failed" in the progress window.</li>
       <li>If "Mosaic will not apply to any area." appears: There are no detections, or all tracks have been excluded from mosaic. Check this on the edit page.</li>
       <li>If you closed the progress window: You can reopen it with "Open progress in a separate window" under "Queue" in the menu bar.</li>
+      <li>If "This video's format doesn't allow the mosaic to be processed in parts, so exporting needs more memory (about N GB) than this PC has installed (M GB). There isn't enough memory to export it." appears before the export starts: Try lowering the resolution, exporting the video in parts, or exporting on a PC with more memory (<a href="#edit-encode">Export</a>).</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Premiere Pro integration</h3>
     <ul>
       <li>If "Adobe Premiere Pro was not found on this PC." appears: Install Premiere Pro 25.3 or later.</li>
       <li>If "The Creative Cloud component needed for automatic installation was not found" appears: Install or update the Creative Cloud desktop app and sign in to it, or install the plug-in manually from "Open plug-in folder".</li>
-      <li>If sending ends in "Timed out": Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.22 or later) is installed, restart Premiere Pro, and then try again. You also need to restart Premiere Pro right after you install or update the plug-in.</li>
+      <li>If sending ends in "Timed out": Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.25 or later) is installed, restart Premiere Pro, and then try again. You also need to restart Premiere Pro right after you install or update the plug-in.</li>
+      <li>If "Import failed" appears: If the open project can't be saved (for example, because it's read-only), Premiere Pro's save dialog stays open, the import doesn't proceed, and sending fails after about 2 minutes. Close the save dialog left open in Premiere Pro, save the project to a location where it can be saved, and then send again (<a href="#premiere">Premiere Pro integration</a>).</li>
     </ul>
-    <p>If this doesn't solve the problem, contact us through <a href="#support">Contact us</a> in the app or the <a href="/en/contact/">contact form</a>. Attaching the version shown in the footer and <code>%USERPROFILE%\.deepmosaic\logs\app.log</code> (for detection problems, also the file updated around the time of that detection in <code>%USERPROFILE%\.deepmosaic\logs\runs</code>, where the log of each detection is kept) helps us investigate faster.</p>
+    <p>If this doesn't solve the problem, contact us through <a href="#support">Contact us</a> in the app or the <a href="/en/contact/">contact form</a>. Attaching the version shown in the footer and <code>%USERPROFILE%\.deepmosaic\logs\app.log</code> (for detection problems, also the file updated around the time of that detection in <code>%USERPROFILE%\.deepmosaic\logs\runs</code>, where the log of each detection is kept) helps us investigate faster. If a "Support ID" appears in the message for a failed export or detection, copy it with "Copy" and include it.</p>
   </div>
 </section>
 
