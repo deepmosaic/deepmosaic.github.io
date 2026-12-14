@@ -5,7 +5,7 @@ hash:
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 4160407e42217478
+  premiere: faef3ec0d11dd87b
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -168,7 +168,7 @@ hash:
     <ul>
       <li>Adobe Premiere Pro 25.3 or later is installed</li>
       <li>You're signed in to the Creative Cloud desktop app (required to install the plug-in automatically)</li>
-      <li>Deepmosaic plug-in 0.1.27 or later. If it isn't installed or an older version is installed, it's downloaded and installed automatically when you send ("First-time setup" below). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
+      <li>Deepmosaic plug-in 0.1.28 or later. If it isn't installed or an older version is installed, it's downloaded and installed automatically when you send ("First-time setup" below). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">First-time setup</h3>
     <ol>
@@ -201,7 +201,7 @@ hash:
       <li>Videos whose video starts at a different position from the audio, unless they're H.264 MP4 / MOV (H.264 MP4 / MOV videos are adjusted automatically before sending)</li>
     </ul>
     <p>If the open project can't be saved (for example, because it's read-only), Premiere Pro's save dialog stays open and the import doesn't proceed. In this case, sending fails after about 2 minutes ("Import failed"), and nothing is added to the project. Close the save dialog left open in Premiere Pro, save the project to a location where it can be saved, and then send again. If sending fails partway through, the bin that was added (empty or partly filled) may remain in the project. You can delete the remaining bin.</p>
-    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.27 or later) is installed, restart Premiere Pro, and then try again. If the app finds that the plug-in isn't loaded in Premiere Pro, "The plug-in is not loaded in Premiere Pro." appears without waiting for the timeout. If Premiere Pro doesn't pick up the import, the import is canceled ("Premiere Pro didn't pick up this import, so it was canceled."; the old import won't be imported late even if Premiere Pro starts working later).</p>
+    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.28 or later) is installed, restart Premiere Pro, and then try again. If the app finds that the plug-in isn't loaded in Premiere Pro, "The plug-in is not loaded in Premiere Pro." appears without waiting for the timeout. If Premiere Pro doesn't pick up the import, the import is canceled ("Premiere Pro didn't pick up this import, so it was canceled."; the old import won't be imported late even if Premiere Pro starts working later).</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/premiere-setup.webp" alt="Guidance dialog shown when you press Import into Premiere Pro" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro integration guidance. The next step shown depends on what is ready</figcaption>
