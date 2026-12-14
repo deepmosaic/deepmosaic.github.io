@@ -2,7 +2,7 @@
 source: _includes/docs/03-detect.html
 hash:
   import: 8a00993e1cf49506
-  detect-options: a8825399bb1f67ae
+  detect-options: ece300e45ce26d70
   detect-mosaic: 3fd831c82bdc9d38
   batch: aacda8c5fc093c4a
   detect: b8ae19a1b1d97b3d
@@ -167,7 +167,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">GPU display (top right)</div>
-        <div class="kv-val">The name of the GPU used for detection. If a CUDA-capable GPU is recognized and you're signed in, the high-accuracy model is chosen; otherwise, the lightweight model is chosen. The choice is made <b>automatically</b> (there is no manual selection). Even on a PC with a GPU, "Preparing the high-accuracy model — the lightweight model will be used for detection this time." appears above "Start" while the high-accuracy model is being downloaded, and "Sign in to use the high-accuracy model — the lightweight model will be used for detection this time." (with a "Sign in" button) appears when you aren't signed in. In those cases, that detection runs with the lightweight model. On a PC whose GPU has less than 4 GB of memory, detection uses the lightweight model, and mosaic refinement (mosaic that follows the shape of the object) is not used ("This GPU does not have enough memory, so the lightweight model is used." appears)</div>
+        <div class="kv-val">The name of the GPU used for detection. If a CUDA-capable GPU is recognized and you're signed in, the high-accuracy model is chosen; otherwise, the lightweight model is chosen. The choice is made <b>automatically</b> (there is no manual selection). Even on a PC with a GPU, "Preparing the high-accuracy model — the lightweight model will be used for detection." appears above "Start" while the high-accuracy model is being downloaded, and "Sign in to use the high-accuracy model — the lightweight model will be used for detection." (with a "Sign in" button) appears when you aren't signed in, even while the high-accuracy model is being downloaded. In those cases, that detection runs with the lightweight model. If the file in the high-accuracy model's storage location differs from the distributed one (such as a different file left by an old version), the app doesn't use it and automatically downloads it again; until that finishes, detection uses the lightweight model. On a PC whose GPU has less than 4 GB of memory, detection uses the lightweight model, and mosaic refinement (mosaic that follows the shape of the object) is not used ("This GPU does not have enough memory, so the lightweight model is used." appears)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Checking required files</div>

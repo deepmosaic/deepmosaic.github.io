@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 2c6ec67a60f2a383
+  edit-encode: 3d81b1c1b0ca3b8c
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 3a5a4aed0fca5e78
+  premiere: c0faec8f0bf21771
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -27,7 +27,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">位元速率</div>
-        <div class="kv-val">與原始影片相同（預設）/ 自動（依品質決定）/ 50 / 20 / 10 / 5 / 2 Mbps。「與原始影片相同」會以原始影片的視訊位元速率為目標進行匯出（即使變更解析度或影格速率，值也相同）。音訊也會配合原始音訊的位元速率（PCM 格式除外）。無法讀取原始位元速率的影片，或 ProRes 等由格式決定位元速率的影片，會與「自動」的行為相同。在舊版中維持「自動」的情況下，首次啟動時只會切換一次為「與原始影片相同」（之後重新選擇的值會被記住）。DV / DNxHR / CineForm 的位元速率由格式決定，因此無法選擇</div>
+        <div class="kv-val">與原始影片相同（預設）/ 自動（依品質決定）/ 50 / 20 / 10 / 5 / 2 Mbps。「與原始影片相同」會以原始影片的視訊位元速率為目標進行匯出（即使變更解析度或影格速率，值也相同）。音訊也會配合原始音訊的位元速率（PCM 格式除外）。未編輯音訊時（例如未調整音量、BGM、淡入淡出或編輯片段），會直接沿用原始音訊而不重新壓縮（匯出格式無法容納的音訊會重新壓縮）。無法讀取原始位元速率的影片，或 ProRes 等由格式決定位元速率的影片，會與「自動」的行為相同。在舊版中維持「自動」的情況下，首次啟動時只會切換一次為「與原始影片相同」（之後重新選擇的值會被記住）。DV / DNxHR / CineForm 的位元速率由格式決定，因此無法選擇</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">時間碼</div>
@@ -163,19 +163,22 @@ hash:
 <section id="premiere" class="scroll-mt-24">
   {% include docs-h2.html kicker="匯出與整合" title="Premiere Pro 整合" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>從影片卡片的選單，或編輯頁面頁首的按鈕（<kbd>Ctrl+Shift+P</kbd>），可將包含在編輯畫面中修正內容的馬賽克資訊自動匯入 Adobe Premiere Pro 的專案。傳送前會自動檢查 Premiere 主程式、增效模組與啟動狀態，尚未準備就緒時會引導完成設定步驟。此功能僅限 Windows 版。</p>
+    <p>從影片卡片的選單，或編輯頁面頁首的按鈕（<kbd>Ctrl+Shift+P</kbd>），可將包含在編輯畫面中修正內容的馬賽克資訊自動匯入 Adobe Premiere Pro 的專案。傳送前會自動檢查 Premiere 主程式、增效模組與啟動狀態，增效模組的安裝與 Premiere Pro 的啟動都會自動進行。此功能僅限 Windows 版。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">前提條件</h3>
     <ul>
       <li>已安裝 Adobe Premiere Pro 25.3 以上版本</li>
       <li>已登入 Creative Cloud 桌面應用程式（自動安裝增效模組時需要）</li>
-      <li>Deepmosaic 增效模組 0.1.25 以上版本。若安裝的是舊版本，傳送時會顯示「增效模組需要更新（0.1.25）。」。增效模組不會自動替換，請按「下載並安裝」進行更新（更新後需要重新啟動 Premiere Pro）。不需要在 Premiere Pro 中開啟面板（增效模組會在 Premiere Pro 啟動時運作）</li>
+      <li>Deepmosaic 增效模組 0.1.26 以上版本。尚未安裝或為舊版本時，傳送時會自動下載並安裝（下方的「首次設定」）。不需要在 Premiere Pro 中開啟面板（增效模組會在 Premiere Pro 啟動時運作）</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">首次設定</h3>
     <ol>
-      <li>按下「匯入至 Premiere Pro」後，若尚未安裝增效模組，會顯示「下載並安裝」。按下後，會取得並安裝 Deepmosaic 專用的 Premiere Pro 增效模組（UXP）</li>
-      <li>畫面會顯示「已安裝增效模組。」若 Premiere Pro 原本正在執行，請重新啟動後再執行一次</li>
-      <li>Premiere Pro 未啟動時，會顯示「若要傳送編輯內容，需要啟動 Premiere Pro。」，請按下「啟動並傳送」</li>
+      <li>按下「匯入至 Premiere Pro」後，若尚未安裝增效模組或為舊版本，會自動取得並安裝 Deepmosaic 專用的 Premiere Pro 增效模組（UXP）（會依序顯示「準備中…」→「下載中… N%」→「驗證中…」→「安裝中…」）。不需要按下按鈕，完成後會直接進入傳送</li>
+      <li>Premiere Pro 未啟動時，會在不詢問的情況下啟動 Premiere Pro 後再傳送</li>
+      <li>在 Premiere Pro 執行中首次安裝增效模組時，若 Premiere Pro 當場載入增效模組，會直接傳送。未載入時會顯示「已安裝增效模組。」與「由於 Premiere Pro 正在執行，增效模組將於重新啟動後載入。」，請重新啟動 Premiere Pro 後再執行一次</li>
+      <li>已安裝舊版本的增效模組且 Premiere Pro 正在執行時，不會更換增效模組，並會顯示「Premiere Pro 執行中無法更換增效模組。請儲存工作並結束 Premiere Pro 後，再次執行「匯入至 Premiere Pro」。」（因為在 Premiere Pro 執行中更換的話，即使重新啟動也會持續載入先前的版本）。結束 Premiere Pro 後再執行，會更新增效模組、啟動 Premiere Pro 並傳送</li>
     </ol>
+    <p>下載或安裝失敗時，會顯示原因與重試的按鈕（「下載並安裝」或「安裝」）。安裝後若在 Creative Cloud 的增效模組清單中增效模組為停用或找不到，則不會傳送並顯示原因（<a href="#trouble">疑難排解</a>）。若因先前在 Premiere Pro 執行中更換增效模組而殘留先前的版本，會在 Premiere Pro 關閉時（應用程式啟動時，或啟動 Premiere Pro 之前）自動修正。</p>
+    <p>在 Premiere Pro 中開啟增效模組的面板時，會顯示匯入狀態（「正在等待從 Deepmosaic 匯入」「匯入中…」「匯入完成」「匯入失敗」）與增效模組的版本。</p>
     <p>找不到 Creative Cloud 的元件時，會顯示「找不到自動安裝所需的 Creative Cloud 元件」。請安裝或更新 Creative Cloud 桌面應用程式，或從「開啟增效模組資料夾」手動安裝。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">傳送與結果</h3>
     <p>傳送後，畫面右下角會出現「Premiere Pro 整合」小工具，並依序顯示「正在 Premiere Pro 中處理…」→「已完成匯入至 Premiere Pro」。即使是較大的專案（較長的影片或對象較多的影片），處理的進度也會持續更新。在 Premiere Pro 端，會依下列方式匯入。</p>
@@ -198,7 +201,7 @@ hash:
       <li>視訊的開始位置與音訊錯開的影片中，H.264 的 MP4 / MOV 以外的影片（H.264 的 MP4 / MOV 會自動對齊後傳送）</li>
     </ul>
     <p>開啟的是唯讀等無法儲存的專案時，Premiere Pro 會一直顯示儲存的對話方塊而無法繼續。此時約 2 分鐘後傳送會失敗（「匯入失敗」），專案中不會新增任何內容。請關閉 Premiere Pro 中留下的儲存對話方塊，將專案儲存到可以儲存的位置後，再傳送一次。傳送途中失敗時，新增的素材箱（空的，或只完成一部分）可能會留在專案中。留下的素材箱可以刪除。</p>
-    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請確認 Premiere Pro 已啟動，且已安裝 Deepmosaic 增效模組（0.1.25 或更新版本），然後重新啟動 Premiere Pro 再試一次。</p>
+    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請確認 Premiere Pro 已啟動，且已安裝 Deepmosaic 增效模組（0.1.26 或更新版本），然後重新啟動 Premiere Pro 再試一次。若得知 Premiere Pro 中未載入增效模組，不會等到逾時，而是顯示「Premiere Pro 中未載入增效模組。」。Premiere Pro 未接收匯入時，該次匯入會取消（「Premiere Pro 未接收此次匯入，因此已取消。」。之後即使 Premiere Pro 開始運作，舊的匯入也不會延遲匯入）。</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/premiere-setup.webp" alt="按下「匯入至 Premiere Pro」時顯示的說明對話方塊" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro 整合的說明。會依準備狀況顯示下一個步驟</figcaption>

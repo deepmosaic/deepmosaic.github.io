@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 2c6ec67a60f2a383
+  edit-encode: 3d81b1c1b0ca3b8c
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 3a5a4aed0fca5e78
+  premiere: c0faec8f0bf21771
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -27,7 +27,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Bitrate</div>
-        <div class="kv-val">Same as source video (default) / Auto (quality-based) / 50 / 20 / 10 / 5 / 2 Mbps. "Same as source video" targets the video bitrate of the source video (the value stays the same even if you change the resolution or frame rate). The audio is also matched to the bitrate of the source audio (except PCM formats). For videos whose source bitrate can't be read, and for formats where the bitrate is determined by the format, such as ProRes, it works the same as "Auto". If the setting was left at "Auto" in an earlier version, it switches to "Same as source video" once, the first time you start the app (any value you choose after that is remembered). For DV / DNxHR / CineForm, the bitrate is determined by the format and can't be selected</div>
+        <div class="kv-val">Same as source video (default) / Auto (quality-based) / 50 / 20 / 10 / 5 / 2 Mbps. "Same as source video" targets the video bitrate of the source video (the value stays the same even if you change the resolution or frame rate). The audio is also matched to the bitrate of the source audio (except PCM formats). If you haven't edited the audio (no volume, BGM, fade, or clip edits, for example), the original audio is kept as is without being re-encoded (audio that the export format can't hold is re-encoded). For videos whose source bitrate can't be read, and for formats where the bitrate is determined by the format, such as ProRes, it works the same as "Auto". If the setting was left at "Auto" in an earlier version, it switches to "Same as source video" once, the first time you start the app (any value you choose after that is remembered). For DV / DNxHR / CineForm, the bitrate is determined by the format and can't be selected</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Timecode</div>
@@ -163,19 +163,22 @@ hash:
 <section id="premiere" class="scroll-mt-24">
   {% include docs-h2.html kicker="Export and integration" title="Premiere Pro integration" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>From the video card menu or the button in the edit page header (<kbd>Ctrl+Shift+P</kbd>), you can automatically import the mosaic information, including the changes you made on the edit page, into an Adobe Premiere Pro project. Before sending, the app automatically checks Premiere Pro itself, the plug-in, and whether Premiere Pro is running, and if anything isn't ready, it guides you through the setup steps. This feature is available only in the Windows app.</p>
+    <p>From the video card menu or the button in the edit page header (<kbd>Ctrl+Shift+P</kbd>), you can automatically import the mosaic information, including the changes you made on the edit page, into an Adobe Premiere Pro project. Before sending, the app automatically checks Premiere Pro itself, the plug-in, and whether Premiere Pro is running, and installing the plug-in and starting Premiere Pro are done automatically. This feature is available only in the Windows app.</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Requirements</h3>
     <ul>
       <li>Adobe Premiere Pro 25.3 or later is installed</li>
       <li>You're signed in to the Creative Cloud desktop app (required to install the plug-in automatically)</li>
-      <li>Deepmosaic plug-in 0.1.25 or later. If an older version is installed, "The plug-in needs an update (0.1.25)." appears when you send. The plug-in isn't replaced automatically, so press "Download and install" to update it (you need to restart Premiere Pro after the update). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
+      <li>Deepmosaic plug-in 0.1.26 or later. If it isn't installed or an older version is installed, it's downloaded and installed automatically when you send ("First-time setup" below). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">First-time setup</h3>
     <ol>
-      <li>Press "Import into Premiere Pro". If the plug-in isn't installed yet, "Download and install" appears. Press it to download and install the Premiere Pro plug-in (UXP) for Deepmosaic</li>
-      <li>"The plug-in has been installed." appears. If Premiere Pro was already running, restart it and then run the import again</li>
-      <li>If Premiere Pro isn't running, "Premiere Pro must be started to send your edits." appears. Press "Start and send"</li>
+      <li>When you press "Import into Premiere Pro" and the plug-in isn't installed or is an older version, the Premiere Pro plug-in (UXP) for Deepmosaic is downloaded and installed automatically ("Preparing…" → "Downloading… N%" → "Verifying…" → "Installing…" appears). You don't need to press any button; when it finishes, sending continues</li>
+      <li>If Premiere Pro isn't running, Premiere Pro is started without asking, and then the data is sent</li>
+      <li>If you install the plug-in for the first time while Premiere Pro is running and Premiere Pro loads it right away, the data is sent as is. If it isn't loaded, "The plug-in has been installed." and "Premiere Pro is running, so the plug-in will load after it restarts." appear. Restart Premiere Pro, and then run the import again</li>
+      <li>If an older version of the plug-in is installed and Premiere Pro is running, the plug-in isn't replaced, and "The plug-in can't be replaced while Premiere Pro is running. Save your work, close Premiere Pro, then run "Import into Premiere Pro" again." appears (if the plug-in is replaced while Premiere Pro is running, the previous version keeps loading even after a restart). When you run it after closing Premiere Pro, the plug-in is updated, Premiere Pro is started, and the data is sent</li>
     </ol>
+    <p>If downloading or installing fails, the reason and a button to try again ("Download and install" or "Install") appear. If, after installation, the plug-in is turned off or missing in the Creative Cloud plug-in list, nothing is sent and the reason appears (<a href="#trouble">Troubleshooting</a>). If a previous version was left behind because the plug-in was replaced while Premiere Pro was running, it's fixed automatically while Premiere Pro is closed (when the app starts or before Premiere Pro is started).</p>
+    <p>When you open the plug-in's panel in Premiere Pro, it shows the import status ("Waiting for an import from Deepmosaic", "Importing…", "Import finished", or "Import failed") and the plug-in version.</p>
     <p>If the Creative Cloud component can't be found, "The Creative Cloud component needed for automatic installation was not found" appears. Install or update the Creative Cloud desktop app, or install the plug-in manually from "Open plug-in folder".</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Sending and results</h3>
     <p>When you send, the "Premiere Pro integration" widget appears at the bottom right of the screen and moves from "Processing in Premiere Pro…" to "Import into Premiere Pro complete". Even for a large project (a long video or a video with many targets), the progress keeps updating. In Premiere Pro, the data is imported as follows.</p>
@@ -198,7 +201,7 @@ hash:
       <li>Videos whose video starts at a different position from the audio, unless they're H.264 MP4 / MOV (H.264 MP4 / MOV videos are adjusted automatically before sending)</li>
     </ul>
     <p>If the open project can't be saved (for example, because it's read-only), Premiere Pro's save dialog stays open and the import doesn't proceed. In this case, sending fails after about 2 minutes ("Import failed"), and nothing is added to the project. Close the save dialog left open in Premiere Pro, save the project to a location where it can be saved, and then send again. If sending fails partway through, the bin that was added (empty or partly filled) may remain in the project. You can delete the remaining bin.</p>
-    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.25 or later) is installed, restart Premiere Pro, and then try again.</p>
+    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.26 or later) is installed, restart Premiere Pro, and then try again. If the app finds that the plug-in isn't loaded in Premiere Pro, "The plug-in is not loaded in Premiere Pro." appears without waiting for the timeout. If Premiere Pro doesn't pick up the import, the import is canceled ("Premiere Pro didn't pick up this import, so it was canceled."; the old import won't be imported late even if Premiere Pro starts working later).</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/premiere-setup.webp" alt="Guidance dialog shown when you press Import into Premiere Pro" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro integration guidance. The next step shown depends on what is ready</figcaption>

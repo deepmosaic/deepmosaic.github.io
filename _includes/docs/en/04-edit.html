@@ -2,7 +2,7 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 99c3d91985d2fce7
+  edit-player: 0f4db10a963078df
   edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: c1bb509a424caaa7
   edit-track: 77c82e428a1e4e43
@@ -175,7 +175,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Detection boxes cut off at the edge</div>
-        <div class="kv-val">A detection box cut off at the edge of the frame is automatically extended beyond the edge of the frame, based on the box size in the frames before and after it touches the edge. Mosaic is drawn only inside the frame, but its shape (such as an ellipse) is based on the extended box, so even when a face is leaving the frame, the mosaic shape isn't squashed at the edge. This applies to both the preview and the export. This automatic extension is available for videos detected with version 2.8.1 or later. On the edit page, where a box's shape touches the edge of the frame, its outline is drawn extending a little beyond the edge (2% of the frame size) in a smooth curve, and no line is drawn along the edge itself. This affects only the display; the shape used for export, saving, and sending to Premiere Pro doesn't change. Shapes that don't reach the edge of the frame are displayed as before</div>
+        <div class="kv-val">A detection box cut off at the edge of the frame is automatically extended beyond the edge of the frame, based on the box size in the frames before and after it touches the edge. Mosaic is drawn only inside the frame, but its shape (such as an ellipse) is based on the extended box, so even when a face is leaving the frame, the mosaic shape isn't squashed at the edge. This applies to both the preview and the export. This automatic extension is available for videos detected with version 2.8.1 or later. On the edit page, where a box's shape touches the edge of the frame, its outline is drawn extending a little beyond the edge (2% of the frame size) in a smooth curve, and no line is drawn along the edge itself. The points, handles, and rotation handle of the selected box are also shown on the outline drawn past the edge, and you can grab, drag, and range-select them there. Frames you fixed by hand (frames where you changed the box position or shape) are shown the same way if the current shape touches the edge of the frame. This affects only the display; the shape used for export, saving, and sending to Premiere Pro doesn't change. Shapes that don't reach the edge of the frame are displayed as before</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Draw a box (left-drag)</div>

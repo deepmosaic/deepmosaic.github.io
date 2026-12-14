@@ -4,7 +4,7 @@ hash:
   _head: f97072e0e98f2a64
   about: ba4c8b9e379c91b7
   install: 5dd284a8908748cc
-  setup: fe509bdca2356f8b
+  setup: 9f681f50ded5277a
   layout: 6cd7ea3a4f6af89c
   theme: 1ad3ef16adc8f0cd
 {%- endcomment -%}
@@ -93,7 +93,7 @@ hash:
     <p>On first launch, the "Before you start" dialog appears before the initial setup. Review the End User License Agreement and the Terms of Service (you can read the full text from the links in the dialog), select the "I agree to the End User License Agreement and the Terms of Service" check box, and press "Agree and continue" to start the setup. If you choose "Decline (quit)", the app quits. When the End User License Agreement or the Terms of Service is revised, "The End User License Agreement and Terms of Service have been updated" appears when the app starts, so agree to them again.</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Downloading data</h3>
     <p>The detection engine and the lightweight detection model are included in the app. On first launch, the model data needed for AI detection is downloaded automatically ({{ spec_storage.val }}). During the download, the overall progress (%) and the time remaining are shown, and you can't do anything else until it finishes. Depending on your connection speed, it can take anywhere from a few minutes to more than ten minutes.</p>
-    <p>Some data, such as the high-accuracy model, is fetched in the background after you reach the home screen. Until that finishes, detection uses the lightweight model, and the detection options screen shows "Preparing the high-accuracy model (about N MB left) — the lightweight model will be used for detection this time."</p>
+    <p>Some data, such as the high-accuracy model, is fetched in the background after you reach the home screen. Until that finishes, detection uses the lightweight model, and the detection options screen shows "Preparing the high-accuracy model (about N MB left) — the lightweight model will be used for detection." When you aren't signed in, this message doesn't appear and the download continues in the background (when you aren't signed in, detection uses the lightweight model even after the download).</p>
     <p>When the download finishes, a test run of detection and export ("Test run in progress…") starts automatically. If a problem is found, only the affected data is downloaded again automatically. When it is done, the app moves to the home screen on its own and shows "Installation complete" (you don't need to press "Continue").</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">What you can't do during setup</h3>
     <p>Until the download and the test run finish, all menu items except "File ▸ Quit" and "Help" (other than "Tutorials") are disabled, and closing the window or reloading the screen is also blocked. If you quit partway through, the app fetches only the missing data and resumes the next time it starts.</p>
