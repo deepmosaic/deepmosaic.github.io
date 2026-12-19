@@ -4,7 +4,9 @@
 //
 //   - サインイン画面の入口は「サインイン」と「組織コードをお持ちの方（法人）」の 2 つ。パスワードの入口は案内しない。
 //   - 「サインイン」はメールに届く 6 桁の確認コードで入る。以前からパスワードでお使いの方も、同じメールアドレスで
-//     確認コードを入力すれば今までと同じアカウントでサインインできる。
+//     確認コードを入力すれば今までと同じアカウントでサインインできる。初めて確認コードでサインインした時点で
+//     アカウントが確認コードのサインインに引き継がれ、以後パスワードは使わない (ほかの端末は一度サインインし直す
+//     場合がある)。新しいアカウントは確認コードだけで作る。英語・繁体字の docs も同じ内容を書く。
 //   - 「組織コードをお持ちの方（法人）」を押すと「法人サインイン」の画面になり、「組織コード」欄に入力して「サインイン」を押す。
 //   - 法人: 案内メールのリンク →「アプリで開く」→ 法人サインインの画面 → サインイン。管理者はコードを入れない。
 //   - メニューバー「ヘルプ」の旧「このアプリについて」は「ライセンス」。一覧はソフト名の行だけで、押すと中身が開く。
@@ -64,6 +66,7 @@ const ABSENT_LABELS = [
 	'パスワードでログインする',
 	'パスワードでログイン',
 	'メールアドレスのコードではじめる',
+	'パスワードでサインイン',
 ]
 const ENTERPRISE_LABEL = '組織コードをお持ちの方（法人）'
 /** 法人の入口を押した後の面の題名 */
@@ -134,6 +137,12 @@ test('サインイン画面の入口は 2 つ、以前からパスワードで�
 	)
 	for (const label of ABSENT_LABELS) assert.ok(!text.includes(`「${label}」`), `アプリに無いボタン名「${label}」を引用している: ${text}`)
 	assert.ok(!text.includes('このメールアドレスはパスワードで登録済みです'), `旧い案内文が残っている: ${text}`)
+	assert.match(
+		text,
+		/初めて確認コードでサインインした時点で、パスワードで登録していたアカウントが確認コードのサインインに引き継がれ、以後はパスワードを使いません/,
+	)
+	assert.match(text, /ほかの端末や Web 版では一度サインインし直していただく場合があります/)
+	assert.match(text, /新しくアカウントを作るときも確認コードだけで、パスワードでの登録はできません/)
 })
 
 test('「既存の方はパスワードのまま」「コードではログインできない」を docs と /join/ に書かない', () => {
@@ -189,6 +198,8 @@ test('#trouble: 移動中のまま・以前からパスワードでお使いの�
 		troubleLogin,
 		/以前からパスワードでお使いの方: 「サインイン」から同じメールアドレスで確認コードを入力すると、今までと同じアカウントでサインインできます/,
 	)
+	assert.match(troubleLogin, /初めて確認コードでサインインした時点でアカウントが引き継がれ、以後はパスワードを使いません/)
+	assert.match(troubleLogin, /ほかの端末や Web 版では一度サインインし直していただく場合があります/)
 	assert.doesNotMatch(troubleLogin, /パスワードを忘れた場合/)
 })
 
@@ -243,6 +254,9 @@ test('Web 版の始め方と組織コードでの参加が Web 版の画面の�
 		start.includes('以前からパスワードでお使いの方も、同じメールアドレスで確認コードを入力すれば今までと同じアカウントでサインインできます'),
 		`始め方: ${start}`,
 	)
+	assert.ok(start.includes('初めて確認コードでサインインした時点でアカウントが引き継がれ、以後はパスワードを使いません'), `始め方: ${start}`)
+	assert.ok(start.includes('Desktop 版などほかの端末では一度サインインし直していただく場合があります'), `始め方: ${start}`)
+	assert.ok(start.includes('新しくアカウントを作るときも確認コードだけです'), `始め方: ${start}`)
 	assert.ok(start.includes(`「${SIGN_IN_LABEL}」と「${ENTERPRISE_LABEL}」の 2 つ`), `始め方: ${start}`)
 	assert.doesNotMatch(start, /「ログイン」を押します/)
 	const org = kvValue(sectionOf(web, 'team') ?? '', '組織コードでの参加')
@@ -261,6 +275,58 @@ test('ボタンの入れ替わりの説明が無い (サインイン画面はボ
 		assert.doesNotMatch(textOf(read(file)), /大きいボタンが/, `${file} にボタンの入れ替わりの説明が残っている`)
 	}
 })
+
+// ── 英語・繁体字の docs ─────────────────────────────────────────────────────
+
+/** 言語ごとの、引き継ぎ・以後パスワードを使わない・ほかの端末で一度サインインし直し・新しいアカウントは確認コードだけ、の語 */
+const TRANSLATED_SIGN_IN = {
+	en: {
+		carried: 'carried over',
+		noPassword: 'no longer use the password',
+		again: 'sign in again once',
+		newAccounts: 'New accounts are also created with a confirmation code only',
+		passwordButton: '"Sign in with password"',
+	},
+	'zh-tw': {
+		carried: '改為以驗證碼登入',
+		noPassword: '之後不再使用密碼',
+		again: '重新登入一次',
+		newAccounts: '建立新帳號也只能使用驗證碼',
+		passwordButton: '「使用密碼登入」',
+	},
+}
+
+for (const [lang, words] of Object.entries(TRANSLATED_SIGN_IN)) {
+	test(`${lang}: #license・#trouble・#start に確認コードへの引き継ぎ・以後パスワードを使わない・ほかの端末のサインインし直し`, () => {
+		const dir = `${DOCS_DIR}/${lang}`
+		const sections = {
+			license: sectionOf(read(`${dir}/02-account.html`), 'license'),
+			trouble: sectionOf(read(`${dir}/06-ops.html`), 'trouble'),
+			start: sectionOf(read(`${dir}/web.html`), 'start'),
+		}
+		for (const [id, html] of Object.entries(sections)) {
+			assert.ok(html, `陽性対照: ${dir} の #${id} が読めていない`)
+			const text = textOf(html)
+			assert.ok(text.includes(words.carried), `${lang} #${id} に引き継ぎの説明が無い: ${text}`)
+			assert.ok(text.includes(words.noPassword), `${lang} #${id} に以後パスワードを使わない説明が無い: ${text}`)
+			assert.ok(text.includes(words.again), `${lang} #${id} にほかの端末のサインインし直しの説明が無い: ${text}`)
+		}
+		for (const id of ['license', 'start']) {
+			const text = textOf(sections[id])
+			assert.ok(text.includes(words.newAccounts), `${lang} #${id} に新しいアカウントは確認コードだけの説明が無い: ${text}`)
+		}
+	})
+
+	test(`${lang}: docs でパスワードのボタン名を引用しない`, () => {
+		const dir = `${DOCS_DIR}/${lang}`
+		const files = readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.html'))
+		assert.ok(files.length >= 8, `陽性対照: ${dir} の章が読めていない: ${files}`)
+		for (const f of files) {
+			const text = textOf(read(`${dir}/${f}`))
+			assert.ok(!text.includes(words.passwordButton), `${dir}/${f} にパスワードのボタン名 ${words.passwordButton} を引用している`)
+		}
+	})
+}
 
 // ── 「ライセンス」(旧「このアプリについて」) ────────────────────────────────
 
