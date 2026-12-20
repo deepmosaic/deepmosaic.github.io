@@ -5,7 +5,7 @@ hash:
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 1dd241953f9f4ce8
+  premiere: f5669e59c8e20d77
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -191,9 +191,17 @@ hash:
     <ul>
       <li>The original clip is duplicated onto the video track above, and Premiere Pro's standard "Mosaic" effect is applied along with a "Crop" effect keyframed to match the detection boxes (1 clip per detected object)</li>
       <li>The changes you made on the edit page are carried over: added boxes, moved and resized boxes, deletions, boxes turned off (By ID and By time), mosaic exclusions, merged IDs, connected sections (interpolation), tracking results, deleted ranges, label changes, and pixel size settings (By class, By ID, and By time). The overall edge feather value is also applied</li>
-      <li>Things that Premiere Pro's "Mosaic" can't represent are carried over in a close form: blur becomes mosaic, ellipses and polygons become their bounding rectangles, opacity becomes 100%, and Sharp colors isn't applied. Exclusion masks don't cut holes. The pixel size is applied as a single value per ID (with By time settings, the coarser one is used). Timeline edits (trimming, splitting, text, and so on) aren't carried over (all of these are applied when you export)</li>
+      <li>Things that Premiere Pro's "Mosaic" can't represent are carried over in a close form: blur becomes mosaic, ellipses and polygons become their bounding rectangles, opacity becomes 100%, and Sharp colors isn't applied (with Deepmosaic 2.29 or later and plug-in 0.1.30 or later, these 3 are carried over as described in "Settings carried over from 2.29 and plug-in 0.1.30" below). Exclusion masks don't cut holes. The pixel size is applied as a single value per ID (with By time settings, the coarser one is used). Timeline edits (trimming, splitting, text, and so on) aren't carried over (all of these are applied when you export)</li>
       <li>Up to 15 mosaics can overlap at the same time (each uses one Premiere Pro video track, and Premiere Pro adds the tracks it needs automatically). If there are more, sending fails</li>
     </ul>
+    <h3 class="mt-6 text-[16px] font-bold text-ink">Settings carried over from 2.29 and plug-in 0.1.30</h3>
+    <p>With Deepmosaic 2.29 or later and Deepmosaic plug-in 0.1.30 or later, the following settings are carried over for each ID (if either one is an earlier version, they're carried over in a close form as described above).</p>
+    <ul>
+      <li>Opacity: goes into the "Opacity" of the mosaic clip (the most opaque value for each ID and scene)</li>
+      <li>Sharp colors: "Sharp Colors" of Premiere Pro's "Mosaic" is turned on (when most frames of that ID and scene use sharp colors)</li>
+      <li>Type "Blur": drawn with Premiere Pro's "Gaussian Blur" (when most frames of that ID and scene use blur). The blur strength is converted to a Premiere Pro value, but the look doesn't exactly match Deepmosaic's export</li>
+    </ul>
+    <p>Edge feather values for individual boxes aren't carried over (only the overall edge feather value is applied).</p>
     <p>If any box in a project has "Invert (apply outside)" turned on in the mosaic settings, the project isn't sent (Premiere Pro can't reproduce inversion, so the outside would be output without being hidden). In that case, "Sending was stopped because N settings use Invert (apply outside). Premiere Pro can't reproduce inversion, so the outside would be exported without being covered. Turn off Invert, or export from this app." appears. Turn off inversion, or export with this app.</p>
     <p>The following videos can't be sent. When you press the send button, a message appears and nothing is sent (you can still export with this app).</p>
     <ul>
