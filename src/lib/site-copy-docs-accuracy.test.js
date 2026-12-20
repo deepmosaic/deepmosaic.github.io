@@ -5,7 +5,7 @@
 //   - 06-ops #trouble: プランの反映は実際の操作 (前面に戻す・検出オプションを開く・再起動) で書き、無いボタン名を書かない。
 //     #update の「再確認」はアップデートの確認の画面にあるボタンなので残る。
 //   - 06-ops #trouble: スマート アプリ コントロールの設定の道筋は Windows セキュリティ アプリから。
-//   - 04-edit #shortcuts: Ctrl+Z の行はアプリのショートカットの凡例と同じ文 (3 言語)。#edit-bbox の取り消しは同じ順を書く。
+//   - 04-edit #shortcuts: Ctrl+Z の行はアプリのショートカットの凡例と同じ文 (3 言語)。#edit-bbox の取り消しは戻せる回数・戻す物が無いとき・凍結の解除の入口を書く。
 //   - web #requirements: Web 版の動画のサイズ・形式のメッセージはアプリの文と同じ。
 //   - 06-ops #trouble の最後: 製品版に無い「ログフォルダを開く」を案内せず、ログの置き場を書く。
 //   - 03-detect / 04-edit / 05-export: 画面の端の補完は「画面の外」まで補うことと、モザイクを描くのは画面の中だけであることを書く。
@@ -56,9 +56,9 @@ function shortcutText(file, id) {
 
 // ---- アプリの文 ----
 const UNDO_FRAME = {
-	ja: '連続 bbox の凍結解除 → 現フレーム初期化',
-	en: 'Unfreeze continuous BBox → reset current frame',
-	'zh-tw': '解除連續 BBox 的凍結 → 重設目前影格',
+	ja: '直前の操作を取り消す',
+	en: 'Undo last action',
+	'zh-tw': '復原上一個操作',
 }
 const WEB_SIZE_ERR = '「この動画 (NGB) はブラウザ版で扱える上限 (約 1.9GB) を超えています。デスクトップ版をご利用ください。」'
 const WEB_CONTAINER_ERR = '「この形式 (MKV) はブラウザ版では未対応です。mp4 (H.264) に変換するか、Desktop 版をご利用ください。」'
@@ -68,8 +68,8 @@ test('06-ops #trouble: プランの反映は実際の操作で書き、「再確
 	const item = trouble.match(/プランを変更したのにアプリに反映されない場合: [^。]*。[^。]*アプリを再起動してください。/)
 	assert.ok(item, 'プランの反映の項目が無い')
 	assert.doesNotMatch(trouble, /「再確認」/)
-	// 確かめる時機はアプリの実装どおり (前面化は前回の確認から 1 分以上・検出オプションを開いた時・表示中の 5 分ごと、検出中は後)
-	for (const w of ['画面を前面に戻したとき（前回の確認から 1 分以上たっているとき）', '検出オプションを開いたとき', '5 分ごと', '検出の実行中は、終わってから反映されます']) {
+	// 確かめる時機はアプリの実装どおり (前面化は前回の確認から 10 秒以上・検出オプションを開いた時・表示中の 1 分ごと、検出中は 1 本ごと)
+	for (const w of ['画面を前面に戻したとき（前回の確認から 10 秒以上たっているとき）', '検出オプションを開いたとき', '1 分ごと', '検出の実行中は、動画 1 本の検出が終わるごとに反映されます']) {
 		assert.ok(item[0].includes(w), `プランの反映の項目に「${w}」が無い: ${item[0]}`)
 	}
 	assert.doesNotMatch(item[0], /開いたままでも 5 分以内/, '放置で 5 分以内と言い切らない (見えている間だけ確かめる)')
@@ -95,10 +95,13 @@ test('04-edit #shortcuts: Ctrl+Z の行はアプリの凡例と同じ文 (3 言�
 	assert.equal(shortcutText('_includes/docs/zh-tw/04-edit.html', 'undo_frame'), UNDO_FRAME['zh-tw'])
 })
 
-test('04-edit #edit-bbox: 取り消しは終端の確定の解除が先で、凡例の凍結解除と対応させる', () => {
+test('04-edit #edit-bbox: 取り消しは 20 回まで・戻す物が無いときは何もしない・凍結の解除は右クリック', () => {
 	const undo = textOf(kvRowHtml(section('_includes/docs/04-edit.html', 'edit-bbox'), '取り消し') ?? '')
-	assert.match(undo, /凡例では「凍結解除」/)
-	assert.ok(undo.indexOf('終端の確定を解除') < undo.indexOf('現在のフレームの編集を元に戻します'), '終端の確定の解除が先に書かれていない')
+	assert.match(undo, /最大 20 回前まで戻れます/)
+	assert.match(undo, /消しゴムの 1 回のなぞり/)
+	assert.match(undo, /取り消す操作が無いときは何もしません/)
+	assert.match(undo, /「この連続 BBox の凍結を解除」/)
+	assert.doesNotMatch(undo, /凡例では「凍結解除」|現在のフレームの編集を元に戻します/)
 })
 
 test('web #requirements: 動画のサイズ・形式のメッセージはアプリの文と同じ', () => {

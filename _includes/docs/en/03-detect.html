@@ -2,7 +2,7 @@
 source: _includes/docs/03-detect.html
 hash:
   import: 8a00993e1cf49506
-  detect-options: ece300e45ce26d70
+  detect-options: b838f89b7a94cf78
   detect-mosaic: 3fd831c82bdc9d38
   batch: aacda8c5fc093c4a
   detect: b8ae19a1b1d97b3d
@@ -175,7 +175,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Mosaic refinement</div>
-        <div class="kv-val">Based on each detected box, AI creates an outline that follows the shape of the object, and mosaic is applied in that shape instead of the rectangular box. The outline may extend slightly beyond the detected box. <b>It is on by default in environments with a CUDA-capable NVIDIA GPU when you're signed in</b>, and no setting or notice for it appears on this screen. Separate parts get separate outlines, and you can work with them in that shape on the edit page (to go back to a rectangle, right-click on the edit page and select "Change shape"). Detection takes longer. <b>It isn't available in environments without a CUDA-capable NVIDIA GPU or when you aren't signed in,</b> and mosaic is applied with rectangular boxes instead</div>
+        <div class="kv-val">Based on each detected box, AI creates an outline that follows the shape of the object, and mosaic is applied in that shape instead of the rectangular box. The outline may extend slightly beyond the detected box. The outline is shown and exported as a smooth curve instead of the straight lines of a polygon (the curve never extends beyond the outline AI created, and the edit page shows the same shape that is exported). <b>It is on by default in environments with a CUDA-capable NVIDIA GPU when you're signed in</b>, and no setting or notice for it appears on this screen. Separate parts get separate outlines, and you can work with them in that shape on the edit page (to go back to a rectangle, right-click on the edit page and select "Change shape"). Detection takes longer. <b>It isn't available in environments without a CUDA-capable NVIDIA GPU or when you aren't signed in,</b> and mosaic is applied with rectangular boxes instead</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Mosaic</div>

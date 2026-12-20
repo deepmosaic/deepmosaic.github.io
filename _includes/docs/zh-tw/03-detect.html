@@ -2,7 +2,7 @@
 source: _includes/docs/03-detect.html
 hash:
   import: 8a00993e1cf49506
-  detect-options: ece300e45ce26d70
+  detect-options: b838f89b7a94cf78
   detect-mosaic: 3fd831c82bdc9d38
   batch: aacda8c5fc093c4a
   detect: b8ae19a1b1d97b3d
@@ -175,7 +175,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">馬賽克精修</div>
-        <div class="kv-val">AI 會依據偵測到的框建立貼合物體形狀的輪廓，並依該形狀而非方形框套用馬賽克。輪廓有時會稍微超出偵測到的框。<b>在有支援 CUDA 的 NVIDIA GPU 的環境中，登入後預設啟用</b>，此畫面不會顯示設定或說明。分開的部位會成為各自的輪廓，在編輯頁面中可直接以該形狀操作（若要改回方形，在編輯頁面按右鍵選擇「變更形狀」）。所需時間會變長。<b>沒有支援 CUDA 的 NVIDIA GPU 的環境或未登入時無法使用，</b>會以方形框套用馬賽克</div>
+        <div class="kv-val">AI 會依據偵測到的框建立貼合物體形狀的輪廓，並依該形狀而非方形框套用馬賽克。輪廓有時會稍微超出偵測到的框。輪廓會以平滑曲線而非多邊形的直線顯示與匯出（曲線不會超出 AI 建立的輪廓，編輯頁面的顯示與匯出的形狀相同）。<b>在有支援 CUDA 的 NVIDIA GPU 的環境中，登入後預設啟用</b>，此畫面不會顯示設定或說明。分開的部位會成為各自的輪廓，在編輯頁面中可直接以該形狀操作（若要改回方形，在編輯頁面按右鍵選擇「變更形狀」）。所需時間會變長。<b>沒有支援 CUDA 的 NVIDIA GPU 的環境或未登入時無法使用，</b>會以方形框套用馬賽克</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">馬賽克</div>

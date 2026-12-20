@@ -2,15 +2,15 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 0f4db10a963078df
+  edit-player: 77561efd8a848a25
   edit-zoom: 94ec5fdf4daebfa6
-  edit-bbox: c1bb509a424caaa7
+  edit-bbox: cf70751a963192a1
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
-  edit-toolbar: 404de0fc6f2757b2
+  edit-toolbar: d7c53de00f1cfb2c
   edit-mosaic: f5e5ccee858a3874
   edit-persons: cea51fcdbb82d167
-  shortcuts: 1c80d6f6b9587ca7
+  shortcuts: 364e48aca0a139c0
   edit-sidebar: a79fa6a7d8ebf971
   timeline-edit: 8cafe8250709f21c
   edit-media: be1280c18a091c35
@@ -131,11 +131,11 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">刪除</div>
-        <div class="kv-val">選取後按 <kbd>Delete</kbd>、按兩下框，或使用右鍵選單的「刪除此 BBox」。刪除只會套用到該影格的框（同一 ID 的其他影格會保留）</div>
+        <div class="kv-val">選取後按 <kbd>Delete</kbd>、按兩下框，或使用右鍵選單的「刪除此 BBox」。刪除只會套用到該影格的框（同一 ID 的其他影格會保留）。按 <kbd>Shift+Delete</kbd> 會從所有影格一次刪除選取框的整個 ID（會先確認。與右鍵選單的「刪除此 ID 的全部」相同）</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">連續刪除（橡皮擦）</div>
-        <div class="kv-val">在影像上按住 <kbd>E</kbd> 鍵，同時按住右鍵拖曳，即可當作橡皮擦。預設會從該影格刪除碰到圓圈的框。可用工具列的橡皮擦按鈕選擇擦除方式（刪除觸碰到的 BBox / 僅刪除觸碰到的部分）、形狀（圓形 / 圓角矩形）與大小（8～120px）。使用「僅刪除觸碰到的部分」時，擦除後的痕跡會以框的形狀（多邊形）保留下來；手動新增的框被分成 2 塊時，每一塊會各自成為獨立的框。按住不放時播放或用滾輪逐格移動，也能接著擦除經過的影格中的框（沒有按住 <kbd>E</kbd> 的右鍵拖曳，或右鍵沒有移動就放開時，會開啟一般的右鍵選單）</div>
+        <div class="kv-val">在影像上按住 <kbd>E</kbd> 鍵，同時按住右鍵拖曳，即可當作橡皮擦。預設會從該影格刪除碰到圓圈的框。可用工具列的橡皮擦按鈕選擇擦除方式（刪除觸碰到的 BBox / 僅刪除觸碰到的部分）、形狀（圓形 / 圓角矩形）與大小（8～120px）。使用「僅刪除觸碰到的部分」時，擦除後的痕跡會以框的形狀（多邊形）保留下來；手動新增的框被分成 2 塊時，每一塊會各自成為獨立的框。按住不放時播放或用滾輪逐格移動，也能接著擦除經過的影格中的框（沒有按住 <kbd>E</kbd> 的右鍵拖曳，或右鍵沒有移動就放開時，會開啟一般的右鍵選單）。擦除 1 次的操作可用 <kbd>Ctrl+Z</kbd> 按 1 次復原</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">刪除整個 ID（標籤的 ✕）</div>
@@ -143,7 +143,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">右鍵選單</div>
-        <div class="kv-val">臉部的框有「變更為男性臉部」「變更為女性臉部」（修正偵測到的性別）。所有的框都有「排除於馬賽克對象之外」「重新納入馬賽克對象」（將整條追蹤軌跡排除於馬賽克對象之外 / 恢復），其下方是「反轉（外側套用馬賽克）」「反轉（外側套用模糊）」（下方的「反轉」）、「設為排除遮罩」（排除遮罩的框則為「改回馬賽克」。<a href="#edit-bbox">將既有的框改為排除遮罩</a>）、「關閉此 ID 的全部馬賽克」（該 ID 的所有影格都不套用馬賽克。與在馬賽克設定的「依 ID」分頁取消「開啟馬賽克」相同，框會保留。已關閉的 ID 則有「開啟此 ID 的全部馬賽克」。排除於馬賽克對象之外的追蹤軌跡與排除遮罩的框不會出現此項目）、「刪除此 BBox」、「刪除此 ID 的全部」（用於偵測到的框時，與標籤的 ✕ 相同。用於手動新增的連續 BBox / 1 個影格的框 / 排除遮罩時，會從所有影格一次刪除該框。若有合併到偵測 ID 的連續 BBox 也會一併刪除，確認中會顯示其數量。兩者都可用 <kbd>Ctrl+Z</kbd> 按 1 次復原）。連續 BBox 有軌跡時會有「清除移動軌跡」。有可合併的 ID 時會有「合併 ID…」，已合併的 ID 則有「取消合併」（下方的「ID 合併」）。使用「變更形狀」可選擇範圍（此 BBox / 此 ID 全部 / 全部）並改為矩形 / 橢圓 / 多邊形，使用「將形狀重設為預設」可恢復原本的形狀。「從這裡連接」，已選擇連接來源時則有「設為中間點」「連接到這裡」。關鍵影格與連接操作請參閱<a href="#edit-track">追蹤與關鍵影格</a></div>
+        <div class="kv-val">臉部的框有「變更為男性臉部」「變更為女性臉部」（修正偵測到的性別）。所有的框都有「排除於馬賽克對象之外」「重新納入馬賽克對象」（將整條追蹤軌跡排除於馬賽克對象之外 / 恢復），其下方是「反轉（外側套用馬賽克）」「反轉（外側套用模糊）」（下方的「反轉」）、「設為排除遮罩」（排除遮罩的框則為「改回馬賽克」。<a href="#edit-bbox">將既有的框改為排除遮罩</a>）、「關閉此 ID 的全部馬賽克」（該 ID 的所有影格都不套用馬賽克。與在馬賽克設定的「依 ID」分頁取消「開啟馬賽克」相同，框會保留。已關閉的 ID 則有「開啟此 ID 的全部馬賽克」。排除於馬賽克對象之外的追蹤軌跡與排除遮罩的框不會出現此項目）、「刪除此 BBox」、「刪除此 ID 的全部」（用於偵測到的框時，與標籤的 ✕ 相同。用於手動新增的連續 BBox / 1 個影格的框 / 排除遮罩時，會從所有影格一次刪除該框。若有合併到偵測 ID 的連續 BBox 也會一併刪除，確認中會顯示其數量。兩者都可用 <kbd>Ctrl+Z</kbd> 按 1 次復原）。連續 BBox 有軌跡時會有「清除移動軌跡」，以刪除結束的連續 BBox 則有「解除此連續 BBox 的凍結」（只讓該 ID 再次延續到之後的影格）。有可合併的 ID 時會有「合併 ID…」，已合併的 ID 則有「取消合併」（下方的「ID 合併」）。使用「變更形狀」可選擇範圍（此 BBox / 此 ID 全部 / 全部）並改為矩形 / 橢圓 / 多邊形，使用「將形狀重設為預設」可恢復原本的形狀。「從這裡連接」，已選擇連接來源時則有「設為中間點」「連接到這裡」。關鍵影格與連接操作請參閱<a href="#edit-track">追蹤與關鍵影格</a></div>
       </div>
       <div class="kv-row">
         <div class="kv-key">反轉（套用於外側）</div>
@@ -261,7 +261,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">復原</div>
-        <div class="kv-val">若上一個編輯是 ID 的合併、全部刪除、對範圍套用形狀或依類別改為排除遮罩，<kbd>Ctrl+Z</kbd> 只會復原該編輯（<a href="#edit-player">偵測框的操作</a>）。其他情況下，以刪除方式結束 ∞ 框後立刻按下，會先取消已確定的結尾（快捷鍵說明中為「解除凍結」）；若沒有，則與「重設目前影格」相同，將目前影格的編輯復原</div>
+        <div class="kv-val">按 <kbd>Ctrl+Z</kbd> 可復原上一個操作。可復原的操作有 ID 的合併、「刪除此 ID 的全部」（包含 <kbd>Shift+Delete</kbd>）、貼上、連接、對範圍套用形狀、依類別改為排除遮罩、連續 BBox（∞）的 <kbd>Delete</kbd>、橡皮擦的 1 次擦除與解除凍結，連續按下最多可回到 20 步之前（中間做了其他編輯時，無法回到該編輯之前。<a href="#edit-player">偵測框的操作</a>）。沒有可復原的操作時不會執行任何動作（要將目前影格恢復原狀時，請使用工具列的「重設目前影格」）。要讓以刪除方式結束的 ∞ 框再次延續到之後的影格時，請在該框上按右鍵並選擇「解除此連續 BBox 的凍結」（只會影響該 ID）</div>
       </div>
     </div>
     <h3 class="mt-6 text-[16px] font-bold text-ink">排除遮罩（不套用馬賽克的範圍）</h3>
@@ -572,7 +572,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">重設目前影格</div>
-        <div class="kv-val">將目前影格的編輯（框的新增、移動、刪除）恢復為偵測結果。快捷鍵：<kbd>Ctrl+Z</kbd>（視上一個編輯而定，會先復原該編輯。請參閱<a href="#edit-bbox">復原</a>）</div>
+        <div class="kv-val">將目前影格的編輯（框的新增、移動、刪除）恢復為偵測結果（<kbd>Ctrl+Z</kbd> 不會將目前影格恢復原狀。請參閱<a href="#edit-bbox">復原</a>）</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">重設所有編輯</div>
@@ -809,19 +809,20 @@ hash:
           <tr data-shortcut="hud_toggle"><td><kbd>H</kbd></td><td>顯示 / 隱藏偵測疊加層</td></tr>
           <tr data-shortcut="preview_mode_toggle"><td><kbd>M</kbd></td><td>切換 BBox / 馬賽克預覽</td></tr>
           <tr data-shortcut="class_menu_toggle"><td><kbd>C</kbd></td><td>開啟 / 關閉工具列的「標籤」選單（要顯示的標籤與篩選）</td></tr>
-          <tr data-shortcut="bbox_add_single"><td rowspan="17">BBox 編輯</td><td><kbd>1</kbd></td><td>僅在此影格新增 BBox</td></tr>
+          <tr data-shortcut="bbox_add_single"><td rowspan="18">BBox 編輯</td><td><kbd>1</kbd></td><td>僅在此影格新增 BBox</td></tr>
           <tr data-shortcut="bbox_add_persistent"><td><kbd>2</kbd></td><td>在之後的影格新增連續 BBox</td></tr>
           <tr data-shortcut="avoid_add_single"><td><kbd>3</kbd></td><td>僅在此影格新增排除遮罩</td></tr>
           <tr data-shortcut="avoid_add_persistent"><td><kbd>4</kbd></td><td>在之後的影格連續新增排除遮罩</td></tr>
           <tr data-shortcut="bbox_shape_ellipse"><td><kbd>W</kbd></td><td>將要新增 / 繪製的 BBox 形狀設為橢圓（再按一次即恢復為矩形）</td></tr>
           <tr data-shortcut="bbox_shape_polygon"><td><kbd>O</kbd></td><td>將要新增 / 繪製的 BBox 形狀設為多邊形（再按一次即恢復為矩形）</td></tr>
           <tr data-shortcut="delete_bbox"><td><kbd>Delete</kbd></td><td>刪除選取的 BBox（最後操作的是播放器時）</td></tr>
+          <tr data-shortcut="delete_track"><td><kbd>Shift+Delete</kbd></td><td>刪除選取 BBox 的整個 ID（會先確認。最後操作的是播放器時）</td></tr>
           <tr data-shortcut="bbox_copy"><td><kbd>Ctrl+C</kbd></td><td>複製選取的 BBox（最後操作的是播放器時）</td></tr>
           <tr data-shortcut="bbox_paste"><td><kbd>Ctrl+V</kbd></td><td>將複製的 BBox 貼到目前的影格（最後操作的是播放器時）</td></tr>
           <tr data-shortcut="bbox_bridge"><td><kbd>Y</kbd></td><td>將選取的 BBox 設為連接來源 / 連接。在其他影格選取 BBox 後再按一次，就會建立依對象的移動連接各點之間的連續 BBox（最後操作的是播放器時。右鍵選單的「從這裡連接」「連接到這裡」也相同。按 1 次 <kbd>Ctrl+Z</kbd> 即可復原）</td></tr>
           <tr data-shortcut="bbox_bridge_mid"><td><kbd>Shift+Y</kbd></td><td>將選取的 BBox 設為中間點（已設定連接來源時。最後操作的是播放器時。右鍵選單的「設為中間點」也相同）</td></tr>
           <tr data-shortcut="bbox_bridge_cancel"><td><kbd>Esc</kbd></td><td>解除連接來源（放置點之後，不連接就停止）</td></tr>
-          <tr data-shortcut="undo_frame"><td><kbd>Ctrl+Z</kbd></td><td>解除連續 BBox 的凍結 → 重設目前影格</td></tr>
+          <tr data-shortcut="undo_frame"><td><kbd>Ctrl+Z</kbd></td><td>復原上一個操作</td></tr>
           <tr data-shortcut="bbox_rotate_cw"><td><kbd>Q</kbd></td><td>將選取的 BBox 旋轉 15°</td></tr>
           <tr data-shortcut="bbox_rotate_ccw"><td><kbd>Shift+Q</kbd></td><td>將選取的 BBox 旋轉 -15°（反方向）</td></tr>
           <tr data-shortcut="motion_key_here"><td><kbd>F</kbd></td><td>將所選 BBox 目前的位置設為關鍵影格（<a href="#edit-track">追蹤與關鍵影格</a>）</td></tr>

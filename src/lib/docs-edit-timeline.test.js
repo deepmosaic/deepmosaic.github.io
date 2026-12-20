@@ -114,6 +114,7 @@ const EDIT_SHORTCUTS_FIXTURE = [
 	['bbox_shape_ellipse', 'BBox 編集', ['W']],
 	['bbox_shape_polygon', 'BBox 編集', ['O']],
 	['delete_bbox', 'BBox 編集', ['Delete']],
+	['delete_track', 'BBox 編集', ['Shift', 'Delete']],
 	['bbox_copy', 'BBox 編集', ['Ctrl', 'C']],
 	['bbox_paste', 'BBox 編集', ['Ctrl', 'V']],
 	['bbox_bridge', 'BBox 編集', ['Y']],
@@ -167,12 +168,12 @@ const EDIT_SHORTCUTS_FIXTURE = [
 
 /**
  * 表の行数 (= 写しの数)。凡例専用の「マウス」の 18 個と carry_lock も数に含む (owner が無いだけで凡例にも表にも載る)。
- * BBox のコピー / 貼り付け (bbox_copy / bbox_paste、delete_bbox の直後) と BBox A→B をつなぐ
+ * ID をすべて削除 (delete_track = Shift+Delete、delete_bbox の直後) と BBox のコピー / 貼り付け (bbox_copy / bbox_paste、delete_track の直後) と BBox A→B をつなぐ
  * (bbox_bridge = Y、中間地点の bbox_bridge_mid = Shift+Y、凡例専用の bbox_bridge_cancel = Esc、bbox_paste の直後) も含む。
  * 前 / 次の検出のあるフレームへ (jump_prev_detected = 6 / jump_next_detected = 7、jump_next_empty の直後) も含む。
  * 範囲モードの切り替え (timeline_tool_select = V / timeline_tool_range = R、timeline_delete の直後) も含む。
  */
-const SHORTCUT_ROW_COUNT = 79
+const SHORTCUT_ROW_COUNT = 80
 
 /** タイムライン編集の節。/docs/#… の深いリンクになるので、変えるときは参照元も直す。 */
 const NEW_SECTIONS = [

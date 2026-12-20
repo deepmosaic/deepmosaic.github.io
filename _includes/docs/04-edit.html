@@ -109,11 +109,11 @@
       </div>
       <div class="kv-row">
         <div class="kv-key">削除</div>
-        <div class="kv-val">選択して <kbd>Delete</kbd>、枠をダブルクリック、または右クリックメニューの「この BBox を削除」。削除はそのフレームの枠だけに適用されます（同じ ID の他のフレームは残ります）</div>
+        <div class="kv-val">選択して <kbd>Delete</kbd>、枠をダブルクリック、または右クリックメニューの「この BBox を削除」。削除はそのフレームの枠だけに適用されます（同じ ID の他のフレームは残ります）。<kbd>Shift+Delete</kbd> では、選択中の枠の ID を全フレームからまとめて削除します（確認が出ます。右クリックメニューの「この ID をすべて削除」と同じです）</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">連続削除（消しゴム）</div>
-        <div class="kv-val">映像の上で <kbd>E</kbd> キーを押しながら右ボタンを押したままドラッグすると消しゴムになります。既定では円に触れた枠をそのフレームから削除します。ツールバーの消しゴムボタンで、消し方（触れた BBox を削除 / 触れた部分だけ削除）、形（円 / 角丸四角）、大きさ（8〜120px）を選べます。「触れた部分だけ削除」では、削った跡が枠の形（多角形）として残り、手動で追加した枠が 2 つに割れたときは片ごとに別の枠になります。押したまま再生したりホイールでコマ送りしたりすると、流れていくフレームの枠も続けて消せます（<kbd>E</kbd> を押していない右ドラッグや、右ボタンを動かさずに離したときは、いつもの右クリックメニューが開きます）</div>
+        <div class="kv-val">映像の上で <kbd>E</kbd> キーを押しながら右ボタンを押したままドラッグすると消しゴムになります。既定では円に触れた枠をそのフレームから削除します。ツールバーの消しゴムボタンで、消し方（触れた BBox を削除 / 触れた部分だけ削除）、形（円 / 角丸四角）、大きさ（8〜120px）を選べます。「触れた部分だけ削除」では、削った跡が枠の形（多角形）として残り、手動で追加した枠が 2 つに割れたときは片ごとに別の枠になります。押したまま再生したりホイールでコマ送りしたりすると、流れていくフレームの枠も続けて消せます（<kbd>E</kbd> を押していない右ドラッグや、右ボタンを動かさずに離したときは、いつもの右クリックメニューが開きます）。1 回のなぞりは <kbd>Ctrl+Z</kbd> 1 回で戻せます</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">ID ごと削除（チップの ✕）</div>
@@ -121,7 +121,7 @@
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">右クリックメニュー</div>
-        <div class="kv-val">顔の枠では「男性顔に変更」「女性顔に変更」（検出された性別の修正）。すべての枠で「モザイク対象外にする」「モザイク対象に戻す」（そのトラック全体をモザイクの対象から外す / 戻す）、その下に「反転 (外側にモザイク)」「反転 (外側にぼかし)」（下の「反転」）、「回避マスクにする」（回避マスクの枠では「モザイクに戻す」。<a href="#edit-bbox">回避マスクへの変更</a>）、「この ID をすべてオフにする」（その ID の全フレームでモザイクを掛けません。モザイク設定の「ID 別」タブで「モザイクをオン」を外すのと同じで、枠は残ります。オフにした ID では「この ID をすべてオンにする」。モザイク対象外にしたトラックと回避マスクの枠には出ません）、「この BBox を削除」、「この ID をすべて削除」（検出した枠ではチップの ✕ と同じ。手動で追加した連続 bbox / 1 フレームの枠 / 回避マスクでは、その枠を全フレームからまとめて消します。検出した ID に統合した連続 bbox があれば一緒に消え、確認にその件数が出ます。どちらも <kbd>Ctrl+Z</kbd> 1 回で戻せます）。連続 bbox に軌跡があるときは「移動軌跡をクリア」。統合できる ID があるときは「ID を統合…」、統合済みの ID では「統合を解除」（下の「ID の統合」）。「形を変更」では、範囲（この BBox / この ID すべて / すべて）を選んで四角 / 楕円 / 多角形に変えられ、「形を既定に戻す」で元の形に戻せます。「ここからつなぐ」、つなぐ元を選んでいるときは「中間地点にする」「ここへつなぐ」。キーとつなぐ操作は<a href="#edit-track">追跡とキー</a>を参照してください</div>
+        <div class="kv-val">顔の枠では「男性顔に変更」「女性顔に変更」（検出された性別の修正）。すべての枠で「モザイク対象外にする」「モザイク対象に戻す」（そのトラック全体をモザイクの対象から外す / 戻す）、その下に「反転 (外側にモザイク)」「反転 (外側にぼかし)」（下の「反転」）、「回避マスクにする」（回避マスクの枠では「モザイクに戻す」。<a href="#edit-bbox">回避マスクへの変更</a>）、「この ID をすべてオフにする」（その ID の全フレームでモザイクを掛けません。モザイク設定の「ID 別」タブで「モザイクをオン」を外すのと同じで、枠は残ります。オフにした ID では「この ID をすべてオンにする」。モザイク対象外にしたトラックと回避マスクの枠には出ません）、「この BBox を削除」、「この ID をすべて削除」（検出した枠ではチップの ✕ と同じ。手動で追加した連続 bbox / 1 フレームの枠 / 回避マスクでは、その枠を全フレームからまとめて消します。検出した ID に統合した連続 bbox があれば一緒に消え、確認にその件数が出ます。どちらも <kbd>Ctrl+Z</kbd> 1 回で戻せます）。連続 bbox に軌跡があるときは「移動軌跡をクリア」、削除で終わらせた連続 bbox では「この連続 BBox の凍結を解除」（その ID だけを、先のフレームへまた続けます）。統合できる ID があるときは「ID を統合…」、統合済みの ID では「統合を解除」（下の「ID の統合」）。「形を変更」では、範囲（この BBox / この ID すべて / すべて）を選んで四角 / 楕円 / 多角形に変えられ、「形を既定に戻す」で元の形に戻せます。「ここからつなぐ」、つなぐ元を選んでいるときは「中間地点にする」「ここへつなぐ」。キーとつなぐ操作は<a href="#edit-track">追跡とキー</a>を参照してください</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">反転（外側にかける）</div>
@@ -239,7 +239,7 @@
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">取り消し</div>
-        <div class="kv-val"><kbd>Ctrl+Z</kbd> は、直前の編集が ID の統合・全削除・形の範囲の書き込み・クラスごとの回避マスクへの変更ならそれだけを戻します（<a href="#edit-player">検出枠の操作</a>）。それ以外では、∞ の枠を削除で終わらせた直後ならまず終端の確定を解除し（ショートカットの凡例では「凍結解除」）、それも無ければ「現在のフレームをリセット」と同じく現在のフレームの編集を元に戻します</div>
+        <div class="kv-val"><kbd>Ctrl+Z</kbd> で直前の操作を取り消します。戻せるのは、ID の統合・「この ID をすべて削除」（<kbd>Shift+Delete</kbd> を含む）・貼り付け・つなぐ・形の範囲の書き込み・クラスごとの回避マスクへの変更・連続 bbox（∞）の <kbd>Delete</kbd>・消しゴムの 1 回のなぞり・凍結の解除で、続けて押すと最大 20 回前まで戻れます（間にほかの編集をしたときは、それより前には戻れません。<a href="#edit-player">検出枠の操作</a>）。取り消す操作が無いときは何もしません（現在のフレームを元に戻すときは、ツールバーの「現在のフレームをリセット」を使います）。∞ の枠を削除で終わらせた後に先のフレームへまた続けるときは、その枠を右クリックして「この連続 BBox の凍結を解除」を選びます（その ID だけが対象です）</div>
       </div>
     </div>
     <h3 class="mt-6 text-[16px] font-bold text-ink">回避マスク（モザイクをかけない範囲）</h3>
@@ -550,7 +550,7 @@
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">現在のフレームをリセット</div>
-        <div class="kv-val">現在のフレームの編集（枠の追加・移動・削除）を検出結果の状態に戻します。ショートカット: <kbd>Ctrl+Z</kbd>（直前の編集によっては、先にそちらを戻します。<a href="#edit-bbox">取り消し</a>）</div>
+        <div class="kv-val">現在のフレームの編集（枠の追加・移動・削除）を検出結果の状態に戻します（<kbd>Ctrl+Z</kbd> では現在のフレームは元に戻りません。<a href="#edit-bbox">取り消し</a>）</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">全編集リセット</div>
@@ -787,19 +787,20 @@
           <tr data-shortcut="hud_toggle"><td><kbd>H</kbd></td><td>検出オーバーレイの表示切替</td></tr>
           <tr data-shortcut="preview_mode_toggle"><td><kbd>M</kbd></td><td>bbox / モザイクプレビュー切替</td></tr>
           <tr data-shortcut="class_menu_toggle"><td><kbd>C</kbd></td><td>ツールバーの「ラベル」メニュー（表示するラベルと絞り込み）を開閉</td></tr>
-          <tr data-shortcut="bbox_add_single"><td rowspan="17">BBox 編集</td><td><kbd>1</kbd></td><td>このフレームのみに bbox 追加</td></tr>
+          <tr data-shortcut="bbox_add_single"><td rowspan="18">BBox 編集</td><td><kbd>1</kbd></td><td>このフレームのみに bbox 追加</td></tr>
           <tr data-shortcut="bbox_add_persistent"><td><kbd>2</kbd></td><td>以降のフレームに連続 bbox 追加</td></tr>
           <tr data-shortcut="avoid_add_single"><td><kbd>3</kbd></td><td>このフレームのみに回避マスクを追加</td></tr>
           <tr data-shortcut="avoid_add_persistent"><td><kbd>4</kbd></td><td>以降のフレームに連続で回避マスクを追加</td></tr>
           <tr data-shortcut="bbox_shape_ellipse"><td><kbd>W</kbd></td><td>追加する / 描く bbox の形を楕円に（もう一度押すと四角に戻ります）</td></tr>
           <tr data-shortcut="bbox_shape_polygon"><td><kbd>O</kbd></td><td>追加する / 描く bbox の形を多角形に（もう一度押すと四角に戻ります）</td></tr>
           <tr data-shortcut="delete_bbox"><td><kbd>Delete</kbd></td><td>選択中の bbox を削除（最後にプレイヤーを操作したとき）</td></tr>
+          <tr data-shortcut="delete_track"><td><kbd>Shift+Delete</kbd></td><td>選択中の BBox の ID をすべて削除（確認あり。最後にプレイヤーを操作したとき）</td></tr>
           <tr data-shortcut="bbox_copy"><td><kbd>Ctrl+C</kbd></td><td>選択中の bbox をコピー（最後にプレイヤーを操作したとき）</td></tr>
           <tr data-shortcut="bbox_paste"><td><kbd>Ctrl+V</kbd></td><td>コピーした bbox を今のフレームに貼り付け（最後にプレイヤーを操作したとき）</td></tr>
           <tr data-shortcut="bbox_bridge"><td><kbd>Y</kbd></td><td>選択中の bbox をつなぐ元にする / つなぐ。別のフレームで bbox を選んでもう一度押すと、地点の間を対象の動きに合わせてつなぐ連続 bbox を作ります（最後にプレイヤーを操作したとき。右クリックの「ここからつなぐ」「ここへつなぐ」でも同じ。<kbd>Ctrl+Z</kbd> 1 回で戻せます）</td></tr>
           <tr data-shortcut="bbox_bridge_mid"><td><kbd>Shift+Y</kbd></td><td>選択中の bbox を中間地点にする（つなぐ元の保持中。最後にプレイヤーを操作したとき。右クリックの「中間地点にする」でも同じ）</td></tr>
           <tr data-shortcut="bbox_bridge_cancel"><td><kbd>Esc</kbd></td><td>つなぐ元を解除（地点を置いた後に、つながずにやめる）</td></tr>
-          <tr data-shortcut="undo_frame"><td><kbd>Ctrl+Z</kbd></td><td>連続 bbox の凍結解除 → 現フレーム初期化</td></tr>
+          <tr data-shortcut="undo_frame"><td><kbd>Ctrl+Z</kbd></td><td>直前の操作を取り消す</td></tr>
           <tr data-shortcut="bbox_rotate_cw"><td><kbd>Q</kbd></td><td>選択中の bbox を 15° 回転</td></tr>
           <tr data-shortcut="bbox_rotate_ccw"><td><kbd>Shift+Q</kbd></td><td>選択中の bbox を -15° 回転（逆回り）</td></tr>
           <tr data-shortcut="motion_key_here"><td><kbd>F</kbd></td><td>選択中の bbox の今の位置をキーにする（<a href="#edit-track">追跡とキー</a>）</td></tr>

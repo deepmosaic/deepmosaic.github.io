@@ -6,7 +6,7 @@ hash:
   uninstall: ace89672cd475884
   usage: 74ceb93e983f5c2b
   spec: 07b3e14544016446
-  trouble: 5eb703271cdd9c90
+  trouble: a143d02f8e22d403
   web: 70f28eb8f301c594
   licenses: 80968f0a3bfde9cc
 {%- endcomment -%}
@@ -130,7 +130,7 @@ hash:
       <li>If "You cannot sign in right now. Try again later." appears: The authentication service is temporarily unreachable. Wait a while, then press "Sign in" again. If it continues, contact us through the <a href="/en/contact/">contact form</a>.</li>
       <li>If "Your account is currently signed in on another device" appears: You can use one device at a time. Press "Continue" to switch to this device (<a href="#license">Sign-in and license</a>).</li>
       <li>If an offline banner appears at the top of the screen: Local features keep working as usual. Only when "Sign in again." appears, sign in again from the profile menu.</li>
-      <li>If a plan change isn't reflected in the app: The app checks for changes when you bring its window back to the front (if at least 1 minute has passed since the last check), when you open the detection options, and every 5 minutes while the window is visible, and reflects a change within a few seconds (while detection is running, it is reflected after detection finishes). If it still doesn't change, restart the app.</li>
+      <li>If a plan change isn't reflected in the app: The app checks for changes when you bring its window back to the front (if at least 10 seconds have passed since the last check), when you open the detection options, and every minute while the window is visible, and reflects a change within a few seconds (while detection is running, it is reflected each time detection of one video finishes). If it still doesn't change, restart the app.</li>
       <li>If the remaining time doesn't go down or up: Usage time is added when detection completes. The larger free allowance from signing in takes effect the next time you launch the app after signing in.</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Loading and detection</h3>
@@ -166,14 +166,16 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">Premiere Pro integration</h3>
     <ul>
       <li>If "Adobe Premiere Pro was not found on this PC." appears: Install Premiere Pro 25.3 or later.</li>
+      <li>If "The plug-in doesn't work with your version of Premiere Pro (version)." appears: Update Premiere Pro to 25.3 or later, then try again.</li>
       <li>If "The Creative Cloud component needed for automatic installation was not found" appears: Install or update the Creative Cloud desktop app and sign in to it, or install the plug-in manually from "Open plug-in folder".</li>
-      <li>If sending ends in "Timed out": Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.28 or later) is installed, restart Premiere Pro, and then try again.</li>
+      <li>If sending ends in "Timed out": Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.29 or later) is installed, restart Premiere Pro, and then try again.</li>
       <li>If "The plug-in can't be replaced while Premiere Pro is running." appears: Save your work, close Premiere Pro, and then run "Import into Premiere Pro" again. The plug-in is updated, and then Premiere Pro is started and the data is sent.</li>
       <li>If "Premiere Pro is running, so the plug-in will load after it restarts." appears: Restart Premiere Pro, and then run "Import into Premiere Pro" again.</li>
       <li>If "The plug-in is not loaded in Premiere Pro." appears: Restart Premiere Pro. If this keeps happening, check that the Deepmosaic plug-in is turned on in Manage plugins in the Creative Cloud desktop app. If "Premiere Pro didn't pick up this import, so it was canceled." appears, also restart Premiere Pro and try again.</li>
       <li>If "Progress in Premiere Pro can't be confirmed." appears: If a dialog is open in Premiere Pro, close it (it appears in Premiere Pro when processing finishes).</li>
       <li>If "The import couldn't be completed because Premiere Pro closed." appears: Premiere Pro closed during the import. Start Premiere Pro, then run "Import into Premiere Pro" again (the unfinished import has been canceled).</li>
       <li>If "The plug-in is turned off." or "The plug-in couldn't be installed because you're not signed in to Creative Cloud." appears: Turn on the plug-in in Manage plugins in the Creative Cloud desktop app, or sign in to Creative Cloud, and then try again.</li>
+      <li>If "The mosaic couldn't be written in Premiere Pro. Quit and restart Premiere Pro, then run "Import into Premiere Pro" again." appears: Quit and restart Premiere Pro, then run "Import into Premiere Pro" again (in this case, the app doesn't resend automatically). If any partly created sequences remain in Premiere Pro, delete them.</li>
       <li>If "Import failed" appears: If the open project can't be saved (for example, because it's read-only), Premiere Pro's save dialog stays open, the import doesn't proceed, and sending fails after about 2 minutes. Close the save dialog left open in Premiere Pro, save the project to a location where it can be saved, and then send again (<a href="#premiere">Premiere Pro integration</a>).</li>
     </ul>
     <p>If this doesn't solve the problem, contact us through <a href="#support">Contact us</a> in the app or the <a href="/en/contact/">contact form</a>. Attaching the version shown in the footer and <code>%USERPROFILE%\.deepmosaic\logs\app.log</code> (for detection problems, also the file updated around the time of that detection in <code>%USERPROFILE%\.deepmosaic\logs\runs</code>, where the log of each detection is kept) helps us investigate faster. If a "Support ID" appears in the message for a failed export or detection, copy it with "Copy" and include it.</p>

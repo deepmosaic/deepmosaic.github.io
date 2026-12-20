@@ -2,15 +2,15 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 0f4db10a963078df
+  edit-player: 77561efd8a848a25
   edit-zoom: 94ec5fdf4daebfa6
-  edit-bbox: c1bb509a424caaa7
+  edit-bbox: cf70751a963192a1
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
-  edit-toolbar: 404de0fc6f2757b2
+  edit-toolbar: d7c53de00f1cfb2c
   edit-mosaic: f5e5ccee858a3874
   edit-persons: cea51fcdbb82d167
-  shortcuts: 1c80d6f6b9587ca7
+  shortcuts: 364e48aca0a139c0
   edit-sidebar: a79fa6a7d8ebf971
   timeline-edit: 8cafe8250709f21c
   edit-media: be1280c18a091c35
@@ -131,11 +131,11 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Delete</div>
-        <div class="kv-val">Select a box and press <kbd>Delete</kbd>, double-click the box, or choose "Delete this BBox" from the right-click menu. Deletion applies only to the box in that frame (boxes with the same ID in other frames remain)</div>
+        <div class="kv-val">Select a box and press <kbd>Delete</kbd>, double-click the box, or choose "Delete this BBox" from the right-click menu. Deletion applies only to the box in that frame (boxes with the same ID in other frames remain). <kbd>Shift+Delete</kbd> deletes the selected box's ID from all frames at once (a confirmation appears. The same as "Delete all of this ID" in the right-click menu)</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Continuous delete (eraser)</div>
-        <div class="kv-val">Hold down <kbd>E</kbd> and drag on the video with the right mouse button to use the eraser. By default, it deletes the boxes the circle touches from that frame. With the eraser button in the toolbar, you can choose how to erase (Delete touched BBoxes / Delete only touched parts), the shape (Circle / Rounded rectangle), and the size (8-120px). With "Delete only touched parts", the erased area stays cut out of the box's shape (as a polygon), and if a manually added box is split in two, each piece becomes a separate box. If you play or step frames with the wheel while holding the button, you can keep erasing boxes in the frames as they go by (a right-drag without <kbd>E</kbd>, or releasing the right button without moving it, opens the usual right-click menu)</div>
+        <div class="kv-val">Hold down <kbd>E</kbd> and drag on the video with the right mouse button to use the eraser. By default, it deletes the boxes the circle touches from that frame. With the eraser button in the toolbar, you can choose how to erase (Delete touched BBoxes / Delete only touched parts), the shape (Circle / Rounded rectangle), and the size (8-120px). With "Delete only touched parts", the erased area stays cut out of the box's shape (as a polygon), and if a manually added box is split in two, each piece becomes a separate box. If you play or step frames with the wheel while holding the button, you can keep erasing boxes in the frames as they go by (a right-drag without <kbd>E</kbd>, or releasing the right button without moving it, opens the usual right-click menu). One <kbd>Ctrl+Z</kbd> undoes one stroke</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Delete by ID (X on the chip)</div>
@@ -143,7 +143,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Right-click menu</div>
-        <div class="kv-val">For face boxes, "Change to male face" and "Change to female face" (to correct the detected gender). For all boxes, "Exclude from mosaic" and "Include in mosaic again" (excludes the whole track from mosaic, or includes it again), followed by "Invert (mosaic outside)" and "Invert (blur outside)" ("Invert" below), "Make exclusion mask" ("Change back to mosaic" for an exclusion mask. <a href="#edit-bbox">Changing existing boxes into exclusion masks</a>), "Turn off mosaic for this ID" (no mosaic is applied to that ID in any frame. This is the same as turning off "Mosaic on" on the "By ID" tab of the mosaic settings, and the boxes remain. For an ID that is turned off, "Turn on mosaic for this ID". It doesn't appear for tracks excluded from mosaic or for exclusion mask boxes), "Delete this BBox", and "Delete all of this ID" (for detected boxes, the same as the X on the chip. For manually added continuous BBoxes, single-frame boxes, and exclusion masks, it deletes that box from all frames at once. Any continuous BBoxes merged into a detected ID are deleted along with it, and the confirmation shows how many. Either way, one <kbd>Ctrl+Z</kbd> undoes it). When a continuous BBox has a motion path, "Clear motion path". When there are IDs that can be merged, "Merge IDs…", and for merged IDs, "Unmerge" ("Merging IDs" below). With "Change shape", choose a scope (this BBox / all of this ID / all) and change the shape to rectangle / ellipse / polygon. "Reset shape to default" restores the original shape. "Connect from here", and when a connection source is chosen, "Add as waypoint" and "Connect to here". For keyframes and connecting boxes, see <a href="#edit-track">Tracking and keyframes</a></div>
+        <div class="kv-val">For face boxes, "Change to male face" and "Change to female face" (to correct the detected gender). For all boxes, "Exclude from mosaic" and "Include in mosaic again" (excludes the whole track from mosaic, or includes it again), followed by "Invert (mosaic outside)" and "Invert (blur outside)" ("Invert" below), "Make exclusion mask" ("Change back to mosaic" for an exclusion mask. <a href="#edit-bbox">Changing existing boxes into exclusion masks</a>), "Turn off mosaic for this ID" (no mosaic is applied to that ID in any frame. This is the same as turning off "Mosaic on" on the "By ID" tab of the mosaic settings, and the boxes remain. For an ID that is turned off, "Turn on mosaic for this ID". It doesn't appear for tracks excluded from mosaic or for exclusion mask boxes), "Delete this BBox", and "Delete all of this ID" (for detected boxes, the same as the X on the chip. For manually added continuous BBoxes, single-frame boxes, and exclusion masks, it deletes that box from all frames at once. Any continuous BBoxes merged into a detected ID are deleted along with it, and the confirmation shows how many. Either way, one <kbd>Ctrl+Z</kbd> undoes it). When a continuous BBox has a motion path, "Clear motion path", and for a continuous BBox ended by deleting, "Unfreeze this continuous BBox" (continues only that ID into later frames again). When there are IDs that can be merged, "Merge IDs…", and for merged IDs, "Unmerge" ("Merging IDs" below). With "Change shape", choose a scope (this BBox / all of this ID / all) and change the shape to rectangle / ellipse / polygon. "Reset shape to default" restores the original shape. "Connect from here", and when a connection source is chosen, "Add as waypoint" and "Connect to here". For keyframes and connecting boxes, see <a href="#edit-track">Tracking and keyframes</a></div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Invert (apply outside)</div>
@@ -261,7 +261,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Undo</div>
-        <div class="kv-val">If the last edit was merging IDs, deleting all, applying a shape to a range, or changing a class into exclusion masks, <kbd>Ctrl+Z</kbd> undoes only that (<a href="#edit-player">Working with detection boxes</a>). Otherwise, right after you end an ∞ box by deleting it, it first undoes the confirmed end (shown as "Unfreeze" in the shortcut legend); if there is none, it reverts the edits in the current frame, the same as "Reset current frame"</div>
+        <div class="kv-val"><kbd>Ctrl+Z</kbd> undoes the last action. You can undo merging IDs, "Delete all of this ID" (including <kbd>Shift+Delete</kbd>), pasting, connecting, applying a shape to a range, changing a class into exclusion masks, <kbd>Delete</kbd> on a continuous BBox (∞), one eraser stroke, and unfreezing, and pressing it repeatedly goes back up to 20 steps (if you made another edit in between, you can't go back past it. <a href="#edit-player">Working with detection boxes</a>). When there's nothing to undo, it does nothing (to revert the current frame, use "Reset current frame" in the toolbar). To continue an ∞ box that you ended by deleting into later frames again, right-click that box and choose "Unfreeze this continuous BBox" (only that ID is affected)</div>
       </div>
     </div>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Exclusion mask (areas without mosaic)</h3>
@@ -572,7 +572,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Reset current frame</div>
-        <div class="kv-val">Returns the edits in the current frame (adding, moving, and deleting boxes) to the state of the detection results. Shortcut: <kbd>Ctrl+Z</kbd> (depending on the last edit, that is undone first; see <a href="#edit-bbox">Undo</a>)</div>
+        <div class="kv-val">Returns the edits in the current frame (adding, moving, and deleting boxes) to the state of the detection results (<kbd>Ctrl+Z</kbd> doesn't revert the current frame; see <a href="#edit-bbox">Undo</a>)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Reset all edits</div>
@@ -809,19 +809,20 @@ hash:
           <tr data-shortcut="hud_toggle"><td><kbd>H</kbd></td><td>Show / hide detection overlay</td></tr>
           <tr data-shortcut="preview_mode_toggle"><td><kbd>M</kbd></td><td>Switch BBox / mosaic preview</td></tr>
           <tr data-shortcut="class_menu_toggle"><td><kbd>C</kbd></td><td>Open / close the "Labels" menu in the toolbar (labels to show and filter)</td></tr>
-          <tr data-shortcut="bbox_add_single"><td rowspan="17">BBox editing</td><td><kbd>1</kbd></td><td>Add a BBox to this frame only</td></tr>
+          <tr data-shortcut="bbox_add_single"><td rowspan="18">BBox editing</td><td><kbd>1</kbd></td><td>Add a BBox to this frame only</td></tr>
           <tr data-shortcut="bbox_add_persistent"><td><kbd>2</kbd></td><td>Add a continuous BBox to the following frames</td></tr>
           <tr data-shortcut="avoid_add_single"><td><kbd>3</kbd></td><td>Add an exclusion mask to this frame only</td></tr>
           <tr data-shortcut="avoid_add_persistent"><td><kbd>4</kbd></td><td>Add a continuous exclusion mask to the following frames</td></tr>
           <tr data-shortcut="bbox_shape_ellipse"><td><kbd>W</kbd></td><td>Set the shape of BBoxes you add / draw to ellipse (press again to switch back to rectangle)</td></tr>
           <tr data-shortcut="bbox_shape_polygon"><td><kbd>O</kbd></td><td>Set the shape of BBoxes you add / draw to polygon (press again to switch back to rectangle)</td></tr>
           <tr data-shortcut="delete_bbox"><td><kbd>Delete</kbd></td><td>Delete the selected BBox (when you last worked in the player)</td></tr>
+          <tr data-shortcut="delete_track"><td><kbd>Shift+Delete</kbd></td><td>Delete all of the selected BBox's ID (asks first; when you last worked in the player)</td></tr>
           <tr data-shortcut="bbox_copy"><td><kbd>Ctrl+C</kbd></td><td>Copy the selected BBox (when you last worked in the player)</td></tr>
           <tr data-shortcut="bbox_paste"><td><kbd>Ctrl+V</kbd></td><td>Paste the copied BBox into the current frame (when you last worked in the player)</td></tr>
           <tr data-shortcut="bbox_bridge"><td><kbd>Y</kbd></td><td>Set the selected BBox as the connection source / connect. Select a BBox in another frame and press it again to create a continuous BBox that connects the points by following the subject's movement (when you last worked in the player. "Connect from here" and "Connect to here" in the right-click menu do the same. A single <kbd>Ctrl+Z</kbd> undoes it)</td></tr>
           <tr data-shortcut="bbox_bridge_mid"><td><kbd>Shift+Y</kbd></td><td>Add the selected BBox as a waypoint (while a connection source is set. When you last worked in the player. "Add as waypoint" in the right-click menu does the same)</td></tr>
           <tr data-shortcut="bbox_bridge_cancel"><td><kbd>Esc</kbd></td><td>Clear the connection source (stop without connecting after placing points)</td></tr>
-          <tr data-shortcut="undo_frame"><td><kbd>Ctrl+Z</kbd></td><td>Unfreeze continuous BBox → reset current frame</td></tr>
+          <tr data-shortcut="undo_frame"><td><kbd>Ctrl+Z</kbd></td><td>Undo last action</td></tr>
           <tr data-shortcut="bbox_rotate_cw"><td><kbd>Q</kbd></td><td>Rotate selected BBox by 15°</td></tr>
           <tr data-shortcut="bbox_rotate_ccw"><td><kbd>Shift+Q</kbd></td><td>Rotate selected BBox by -15° (counterclockwise)</td></tr>
           <tr data-shortcut="motion_key_here"><td><kbd>F</kbd></td><td>Make the current position of the selected BBox a keyframe (<a href="#edit-track">Tracking and keyframes</a>)</td></tr>

@@ -2,9 +2,9 @@
 source: _includes/docs/02-account.html
 hash:
   _head: af4397bcf97f87a7
-  license: 430027825241fd1d
+  license: ae5fc8321be58c29
   plan: bade68096eecdac5
-  account: 7c9f478c8192e0dc
+  account: 114124fd4314a409
   support: 950f4cdf32f1d583
 {%- endcomment -%}
 {%- assign free_plan = site.data.plans.tiers | where: "code", "free" | first -%}
@@ -21,7 +21,7 @@ hash:
     <ol>
       <li>按下個人資料選單（右上）中的「登入」，或頁尾的「登入即可增加到 {{ free_plan.included_hours }} 小時」</li>
       <li>在登入畫面的「電子郵件地址」欄位輸入電子郵件地址，然後按下「登入」。6 位數驗證碼會寄到該電子郵件地址（不會開啟瀏覽器）。驗證碼電子郵件為日文。</li>
-      <li>登入畫面會切換為輸入驗證碼，請在「驗證碼」欄位輸入電子郵件中的 6 位數驗證碼，然後按下「驗證並登入」（不需要密碼）。收不到驗證碼時，可按「重新寄送驗證碼」重新寄送（寄出後 60 秒即可按下）</li>
+      <li>登入畫面會切換為輸入驗證碼，請在「驗證碼」欄位（6 個方格）輸入電子郵件中的 6 位數驗證碼。輸入第 6 位數後會自動驗證（也可以按下「驗證並登入」。不需要密碼）。收不到驗證碼時，可按「重新寄送驗證碼」重新寄送（寄出後 60 秒即可按下）</li>
       <li>驗證完成後即會完成登入</li>
     </ol>
     <div class="kv my-3.5" style="--kv-label-w: 260px">
@@ -95,7 +95,7 @@ hash:
 <section id="account" class="scroll-mt-24">
   {% include docs-h2.html kicker="帳號" title="刪除帳號" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>已登入時，可從首頁畫面頁尾右側顯示的圖示刪除帳號。此操作無法復原。</p>
+    <p>已登入時，可從畫面下方頁尾右側（首頁畫面與其他畫面）顯示的圖示刪除帳號。此操作無法復原。</p>
     <ol>
       <li>若正在訂閱付費方案，請先從「方案訂閱與管理」取消訂閱（若仍有訂閱，會顯示「您仍有有效的方案訂閱」，無法刪除）</li>
       <li>按下頁尾的「刪除帳號」圖示，在確認畫面中輸入註冊的電子郵件地址</li>

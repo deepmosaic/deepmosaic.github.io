@@ -2,9 +2,9 @@
 source: _includes/docs/02-account.html
 hash:
   _head: af4397bcf97f87a7
-  license: 430027825241fd1d
+  license: ae5fc8321be58c29
   plan: bade68096eecdac5
-  account: 7c9f478c8192e0dc
+  account: 114124fd4314a409
   support: 950f4cdf32f1d583
 {%- endcomment -%}
 {%- assign free_plan = site.data.plans.tiers | where: "code", "free" | first -%}
@@ -21,7 +21,7 @@ hash:
     <ol>
       <li>Press "Sign in" in the profile menu (top right), or "Sign in to get {{ free_plan.included_hours }} h" in the footer.</li>
       <li>Enter your email address in the "Email address" field on the sign-in screen and press "Sign in". A 6-digit confirmation code is sent to that email address (no browser opens). The email with the confirmation code is in Japanese.</li>
-      <li>The sign-in screen switches to code entry. Enter the 6-digit code from the email in the "Confirmation code" field and press "Verify and sign in" (no password is needed). If the code doesn't arrive, you can send it again with "Resend code" (available 60 seconds after the code is sent).</li>
+      <li>The sign-in screen switches to code entry. Enter the 6-digit code from the email in the "Confirmation code" field (six boxes). The code is verified automatically when you enter the sixth digit (you can also press "Verify and sign in"; no password is needed). If the code doesn't arrive, you can send it again with "Resend code" (available 60 seconds after the code is sent).</li>
       <li>Once the code is verified, you're signed in.</li>
     </ol>
     <div class="kv my-3.5" style="--kv-label-w: 260px">
@@ -95,7 +95,7 @@ hash:
 <section id="account" class="scroll-mt-24">
   {% include docs-h2.html kicker="Account" title="Deleting your account" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>When you're signed in, you can delete your account from the icon shown on the right side of the footer on the home screen. This action can't be undone.</p>
+    <p>When you're signed in, you can delete your account from the icon shown on the right side of the footer at the bottom of the screen (on the home screen and other screens). This action can't be undone.</p>
     <ol>
       <li>If you're subscribed to a paid plan, first cancel your subscription from "Plan subscription and management" (if a subscription remains, "You still have an active plan subscription." appears and you can't delete your account).</li>
       <li>Press the "Delete account" icon in the footer, and enter your registered email address on the confirmation screen.</li>
