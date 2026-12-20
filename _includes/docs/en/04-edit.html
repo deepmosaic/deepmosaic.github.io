@@ -2,13 +2,13 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 77561efd8a848a25
+  edit-player: a0a2ff693c80b5b6
   edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: cf70751a963192a1
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
-  edit-toolbar: d7c53de00f1cfb2c
-  edit-mosaic: f5e5ccee858a3874
+  edit-toolbar: ba1c9f609c1f2bbc
+  edit-mosaic: a0933b57a1632ce5
   edit-persons: cea51fcdbb82d167
   shortcuts: 364e48aca0a139c0
   edit-sidebar: a79fa6a7d8ebf971
@@ -200,7 +200,7 @@ hash:
     </div>
     <p>Selecting, adding, and erasing detection boxes work only when the playhead is in a segment of the original video (the detection source). Segments of <a href="#edit-media">imported media</a> aren't subject to AI detection, so they have no boxes.</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/edit-context-menu.webp" alt="The menu shown when you right-click a detection box (change gender, exclude from mosaic, delete)" width="1188" height="596" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/en/edit-context-menu.webp" alt="The menu shown when you right-click a detection box (change gender, exclude from mosaic, delete)" width="1188" height="595" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">The box's right-click menu</figcaption>
     </figure>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Timeline</h3>
@@ -595,13 +595,17 @@ hash:
       <img src="/assets/img/screenshots/en/edit-toolbar.webp" alt="Edit toolbar" width="1172" height="48" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Edit toolbar</figcaption>
     </figure>
+    <figure class="my-4">
+      <img src="/assets/img/screenshots/en/edit-label-menu.webp" alt="The edit page with the &quot;Labels&quot; menu in the toolbar open. The labels to show are check boxes in the upper part, and the filter choices are in the lower part" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">The "Labels" menu (<kbd>C</kbd>). If it doesn't fit below, it opens upward so it isn't cut off at the bottom of the window</figcaption>
+    </figure>
   </div>
 </section>
 
 <section id="edit-mosaic" class="scroll-mt-24">
   {% include docs-h2.html kicker="Editing" title="Mosaic settings panel" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>You can set how the mosaic looks in 5 scopes (tabs). When several settings apply to the same box in the same frame, <b>the setting changed last</b> takes priority ("Setting priority" below). Drag the panel's header to move it anywhere, and drag its bottom-right corner to resize it (you can also select the corner and adjust it with the arrow keys, or double-click it to restore the default size). You can keep editing with the panel open. When you change a value, the change appears immediately in the mosaic preview (<kbd>M</kbd>).</p>
+    <p>You can set how the mosaic looks in 5 scopes (tabs). When several settings apply to the same box in the same frame, <b>the setting changed last</b> takes priority ("Setting priority" below). Drag the panel's header to move it anywhere, and drag its bottom-right corner to resize it (you can also select the corner and adjust it with the arrow keys, or double-click it to restore the default size). You can keep editing with the panel open. When you change a value, the change appears immediately in the mosaic preview (<kbd>M</kbd>). If you change a value while the view shows boxes (bbox), the view switches to mosaic automatically, and "Switched the preview to mosaic view (press M to switch back)" appears (it doesn't switch when you choose the same value again or just choose a tab or target).</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Scope tabs</div>
@@ -632,23 +636,23 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Pixel size</div>
-        <div class="kv-val">The "Set pixel size" button opens the settings screen. The current setting is shown below the button (for example, Fixed: 53 blocks across, By size range: 42-96 blocks across, or Proportional by split count /16). Block size is expressed as the number of blocks across the width of the frame (the more blocks, the finer), so the mosaic looks the same even when video resolutions differ. Shown only when the type is "Mosaic". On the "By ID", "By scene", and "By time" tabs, you can press it after choosing a target. Press "Apply" to apply the setting to the open tab (All / By class / By ID / By scene / By time). "Cancel" changes nothing. The initial value for newly detected videos is set in <a href="#detect-options">detection options</a> (the default is Fixed)</div>
+        <div class="kv-val">Shown only when the type is "Mosaic". Block size is expressed as the number of blocks across the width of the frame (the more blocks, the finer), so the mosaic looks the same even when video resolutions differ. While "Auto (dynamic)" is cleared (Fixed), you can change the number of blocks across the width right in the row with the slider or the number box. Selecting it switches to a setting that changes the blocks based on the size of the target, and "Detailed settings" opens the settings screen (the row shows a summary of the current setting, for example, By size range: 42-96 blocks across, or Proportional by split count /16). For "Mosaic" on the "By class" tab and for the IDs of <a href="#detect-mosaic">existing mosaic</a> on the "By ID" tab, you choose from "Fixed", "% of detected blocks", and "Auto (dynamic)" instead of the check box ("% of detected blocks" is 50-400% with the slider and 10-1000% in the number box. <a href="#detect-mosaic">Changing the block size</a>). On the "By ID", "By scene", and "By time" tabs, you can change it after choosing a target. The value applies to the open tab (All / By class / By ID / By scene / By time). The initial value for newly detected videos is set in <a href="#detect-options">detection options</a> (the default is Fixed)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Reading the settings screen</div>
-        <div class="kv-val">The preview and the graph are on the left. Drag the ellipse box in the preview to move it, or use its bottom-right handle to resize it, and mosaic is applied inside the box with the actual blocks. For the preview image, choose a person or a test pattern, or replace it with your own image. The graph shows the relationship between the target size (horizontal axis, as a proportion of the frame width) and the number of blocks (vertical axis, finer toward the top), and you can change it by dragging the lines and handles. The result at the top right shows the number of blocks for the current box (for example, 53 blocks across) and what determined it (range, split count, lower limit, upper limit, and so on). The minimum mosaic under the self-regulation standard (long side / 100 when the long side is 400px or more, minimum 4px) always takes precedence, so you can't choose a number of blocks finer than that</div>
+        <div class="kv-val">The screen opened with "Detailed settings" (only for "Auto (dynamic)"). The preview and the graph are on the left. By default, the preview is the video you're editing ("Video"). You can play, pause, and seek it, and mosaic with the blocks you're setting is applied to the boxes at that time (their bounding rectangles, only the targets of the open tab). No sound is played. Drag the ellipse box in the preview to move it, or use its bottom-right handle to resize it, and mosaic is applied inside the box with the actual blocks too. You can switch the preview to a person or a test pattern, or replace it with your own image (if the video can't be loaded, "Could not load the video. Showing a sample image instead." appears and the person sample is shown). The graph shows the relationship between the target size (horizontal axis, as a proportion of the frame width) and the number of blocks (vertical axis, finer toward the top), and you can change it by dragging the lines and handles. The result at the top right shows the number of blocks for the current box (for example, 53 blocks across) and what determined it (range, split count, lower limit, upper limit, and so on). The minimum mosaic under the self-regulation standard (long side / 100 when the long side is 400px or more, minimum 4px) always takes precedence, so you can't choose a number of blocks finer than that. Press "Apply" to apply the setting to the open tab. "Cancel" changes nothing</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Fixed</div>
-        <div class="kv-val">The setting used when "Automatic pixel size" is off. Uses the same block size for all frames and all targets. Specify it with "Blocks across the width" (the default is 53 blocks across. Fewer blocks are coarser, and more blocks are finer)</div>
+        <div class="kv-val">The setting used when "Auto (dynamic)" is cleared. Uses the same block size for all frames and all targets. Specify "Blocks across the width" with the slider or the number box in the row (the default is 53 blocks across. Fewer blocks are coarser, and more blocks are finer)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">By size range</div>
-        <div class="kv-val">Choose this with "Automatic pixel size" on. Sets the number of blocks across the width for each range of target size (the representative box size for each combination of cut and ID, expressed as a proportion of the frame width). You can have 1 to 6 ranges, and you can add, delete, or reset them to the default. Within the same cut and the same ID, the block size stays constant and doesn't flicker from frame to frame</div>
+        <div class="kv-val">Select "Auto (dynamic)" and choose this on the "Detailed settings" screen. Sets the number of blocks across the width for each range of target size (the representative box size for each combination of cut and ID, expressed as a proportion of the frame width). You can have 1 to 6 ranges, and you can add, delete, or reset them to the default. Within the same cut and the same ID, the block size stays constant and doesn't flicker from frame to frame</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Proportional by split count</div>
-        <div class="kv-val">Choose this with "Automatic pixel size" on. Divides the target size by "Fineness (split count across the target)" (8-64, default 16) and uses the result as the length of one side of a block. The larger the target appears, the larger the blocks, and the higher the value, the finer the mosaic. "Coarsest block" (N or more blocks across) sets a limit on how coarse it can get (you can also choose no limit). Within the same cut and the same ID, the block size stays constant</div>
+        <div class="kv-val">Select "Auto (dynamic)" and choose this on the "Detailed settings" screen. Divides the target size by "Fineness (split count across the target)" (8-64, default 16) and uses the result as the length of one side of a block. The larger the target appears, the larger the blocks, and the higher the value, the finer the mosaic. "Coarsest block" (N or more blocks across) sets a limit on how coarse it can get (you can also choose no limit). Within the same cut and the same ID, the block size stays constant</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Earlier projects</div>
@@ -706,7 +710,7 @@ hash:
       <li>When you open a setting that doesn't take effect on its tab, a message such as "This setting has no effect because "All" was changed later" appears. Press "Prioritize this setting" to make that setting the one changed last without changing its values, so it takes effect again</li>
       <li>When a change makes other settings stop taking effect, a notification such as "2 other settings no longer take effect after this change" appears. Press "Undo" in the notification to go back to the values and order before that change (only the most recent change. If you made another edit in between, "Couldn't undo (another edit was made after it)" appears)</li>
       <li>"By ID" settings added automatically when you add or paste a box or connect boxes (<a href="#edit-player">Carrying over mosaic settings</a>) don't count as "changed". Right after the box is created, it looks the same as before, and settings changed after that take priority</li>
-      <li>For IDs with "Invert (apply outside)" turned on, the settings of that ID are used regardless of the order. The per-ID settings of boxes for <a href="#detect-mosaic">existing mosaic</a> (including the block settings added by detection) are also used regardless of the order. Mosaic exclusion, exclusion masks, and the confidence threshold also apply regardless of the order</li>
+      <li>For IDs with "Invert (apply outside)" turned on, the settings of that ID are used regardless of the order. Mosaic exclusion, exclusion masks, and the confidence threshold also apply regardless of the order</li>
       <li>Projects created before 2.18 look the same as before when you open them (settings without a recorded order take priority in the previous order: By ID, By class, By scene, All)</li>
       <li>If you open a project in a version of Deepmosaic earlier than 2.18, the By time settings and the order are ignored, and the previous order is used (if you save it in that version, the By time settings and the order are lost)</li>
       <li>In <a href="#premiere">Premiere Pro integration</a>, turning mosaic off by time is passed, and By time pixel sizes are combined into a single value per ID (the coarser one). Other By time settings, such as blur strength, aren't passed</li>
@@ -718,6 +722,10 @@ hash:
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/edit-mosaic.webp" alt="The mosaic settings panel, where you specify the type, block size, and opacity of the mosaic" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Mosaic settings panel (All)</figcaption>
+    </figure>
+    <figure class="my-4">
+      <img src="/assets/img/screenshots/en/edit-pixel-detail.webp" alt="The screen opened with &quot;Detailed settings&quot; after setting the pixel size to &quot;Auto (dynamic)&quot;. The preview on the left shows the video being edited with mosaic on the boxes, with a play button and a seek slider below it" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">The "Detailed settings" screen. The preview is the video you're editing, so you can check the blocks while playing and seeking</figcaption>
     </figure>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/edit-mosaic-track.webp" alt="The By ID tab of the mosaic settings panel, with a target ID selected and shown as Overridden" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">

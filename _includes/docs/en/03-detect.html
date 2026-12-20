@@ -2,10 +2,10 @@
 source: _includes/docs/03-detect.html
 hash:
   import: 8a00993e1cf49506
-  detect-options: b838f89b7a94cf78
-  detect-mosaic: 726f3db9044c03c9
-  batch: aacda8c5fc093c4a
-  detect: b8ae19a1b1d97b3d
+  detect-options: 11934e2a45a59071
+  detect-mosaic: 6ae6123c351e01d8
+  batch: 4c5afca02395da92
+  detect: f2137fd0a7769b18
   queue: ffd9410f19c11593
 {%- endcomment -%}
 <section id="import" class="scroll-mt-24">
@@ -159,7 +159,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Pixel size</div>
-        <div class="kv-val">Press the "Set pixel size" button to open the settings screen and choose the size of the mosaic blocks (for how to read the screen, see <a href="#edit-mosaic">Mosaic settings</a>). The current setting (for example, Fixed: 53 blocks across) appears below the button. Block size is expressed as the number of blocks across the width of the frame, so the mosaic looks the same even if the video resolution differs. The default is Fixed (53 blocks across), which applies blocks of the same size to every frame and every target. Settings you confirm with "Apply" are saved and become the default for future detections too. After detection, you can change them anytime in <a href="#edit-mosaic">Mosaic settings</a> on the edit page</div>
+        <div class="kv-val">Choose the size of the mosaic blocks in the pixel size row of "Default mosaic settings". Block size is expressed as the number of blocks across the width of the frame (more blocks means finer), so the mosaic looks the same even if the video resolution differs. The default is Fixed (53 blocks across), which applies blocks of the same size to every frame and every target. While it's fixed, you can change it right in the row with the slider or the number box. Selecting "Auto (dynamic)" switches to a setting that changes the blocks based on the size of the target, and you set it on the settings screen opened with "Detailed settings" (for how to read the screen, see <a href="#edit-mosaic">Mosaic settings</a>. The preview on the settings screen can also use the video loaded on this screen). What you change is saved and becomes the default for future detections too. After detection, you can change them anytime in <a href="#edit-mosaic">Mosaic settings</a> on the edit page</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Processing after detection</div>
@@ -179,7 +179,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Mosaic</div>
-        <div class="kv-val">When turned on, it finds the areas of block mosaic already in your footage and shows them on the edit page as polygon boxes (label "Mosaic", purple). On export, Deepmosaic applies its own mosaic over those areas again, with a block size estimated from the blocks of the mosaic it found. The estimated blocks go into that target's per-ID mosaic settings (the number of blocks across the width for the pixel size "Fixed"), so you can change them on the "By ID" tab in <a href="#edit-mosaic">Mosaic settings</a>. Settings you change yourself aren't overwritten even if you detect again. The minimum block size for the export resolution (self-regulation standard) takes priority, just as with regular mosaic. Detection takes longer, and the extra time is included in "Estimated time" below the detection range. If the detection engine doesn't support this, the detection log shows "This detection engine doesn't support detecting existing mosaic, so this option is skipped and detection continues", and only the remaining targets are detected. For details, see <a href="#detect-mosaic">Finding existing mosaic and reapplying it</a></div>
+        <div class="kv-val">When turned on, it finds the areas of block mosaic already in your footage and shows them on the edit page as polygon boxes (label "Mosaic", purple). On export, Deepmosaic applies its own mosaic over those areas again. The block size of the mosaic it found is recorded for each ID as the detected block size, and by default the mosaic is reapplied at that size (100% of the detected blocks). You can change the block size with "All", "By class" ("Mosaic"), and "By ID" in <a href="#edit-mosaic">Mosaic settings</a>, and choosing "% of detected blocks" lets you make it coarser based on the blocks that were found. The minimum block size for the export resolution (self-regulation standard) takes priority, just as with regular mosaic. When you detect only "Mosaic", mosaic refinement isn't used. Detection takes longer, and the extra time is included in "Estimated time" below the detection range. If the detection engine doesn't support this, the detection log shows "This detection engine doesn't support detecting existing mosaic, so this option is skipped and detection continues", and only the remaining targets are detected. For details, see <a href="#detect-mosaic">Finding existing mosaic and reapplying it</a></div>
       </div>
     </div>
     <figure class="my-4">
@@ -191,7 +191,7 @@ hash:
     </figure>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/detect-options-panel.webp" alt="Detection targets and default mosaic settings"
-           width="316" height="473" loading="lazy" decoding="async" style="max-width:316px;width:100%;height:auto;margin:0 auto"
+           width="316" height="452" loading="lazy" decoding="async" style="max-width:316px;width:100%;height:auto;margin:0 auto"
            class="block rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Detection targets and default mosaic settings</figcaption>
     </figure>
@@ -209,19 +209,31 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">Steps</h3>
     <ol>
       <li>In <a href="#detect-options">detection options</a>, turn on "Mosaic" under "Detection targets". In the Desktop app, the body area and face check boxes and the default mosaic settings are disabled, and only mosaic boxes are detected (in the Web app, you can detect it together with body areas and faces)</li>
-      <li>Press "Start". A "Detect existing mosaic" stage is added to the <a href="#detect">AI detection</a> progress</li>
-      <li>When detection finishes, open the <a href="#edit-overview">edit page</a> and check the areas found, shown as purple polygon boxes (label "Mosaic")</li>
-      <li>Correct the boxes if needed. You can move the points of the polygons (<a href="#edit-player">Player and timeline</a>). To change the block size, select the target on the "By ID" tab in <a href="#edit-mosaic">Mosaic settings</a> and change it there</li>
-      <li>When you <a href="#edit-encode">export</a>, mosaic is applied over the box areas again, with a block size estimated from the blocks of the mosaic that was found</li>
+      <li>Press "Start". When you detect only "Mosaic", mosaic refinement isn't used, so <a href="#detect">AI detection</a> goes through 4 stages, "Prepare", "Preprocess", "Detect", and "Analyze". "Detect existing mosaic" runs within the "Detect" stage, and progress and time remaining are shown during it too</li>
+      <li>When detection finishes, press "Edit" on the completion screen to open the <a href="#edit-overview">edit page</a>, and check the areas found, shown as purple polygon boxes (label "Mosaic")</li>
+      <li>Correct the boxes if needed. You can move the points of the polygons (<a href="#edit-player">Player and timeline</a>). To change the block size, change it in <a href="#edit-mosaic">Mosaic settings</a> ("Changing the block size" below)</li>
+      <li>When you <a href="#edit-encode">export</a>, mosaic is applied over the box areas again. By default, it's reapplied at the block size of the mosaic that was found</li>
     </ol>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Reading the results</h3>
     <ul>
       <li>A "Mosaic" row appears on the timeline (after the face rows). Expand it to see the areas found, split into rows by ID</li>
       <li>In the toolbar labels (C), "Mosaic" appears in both the upper and lower rows. If you clear "Mosaic" in the upper row, it no longer appears in either the preview or the export (<a href="#edit-toolbar">Edit toolbar</a>)</li>
-      <li>"Mosaic" also appears on the "By class" tab of the mosaic settings, but the areas found have per-ID settings that hold the estimated blocks, and those are used regardless of the order of settings. So settings you change on the "All" and "By class" tabs don't apply to the areas found (only the "Mosaic on" switch follows the last setting, as for other boxes). To change their look (block size, type, opacity, and so on), select the target on the "By ID" tab and change it there. Settings you change yourself aren't overwritten even if you detect again</li>
+      <li>"Mosaic" also appears on the "By class" tab of the mosaic settings. As with other boxes, the look of the areas found changes with settings such as "All", "By class", and "By ID" ("Changing the block size" below)</li>
       <li>Tracks excluded from mosaic get "[mosaic excluded]" in their box labels</li>
       <li>If the same mosaic splits into a different ID partway through, merge them into one with "Merge IDs…" in the box's right-click menu. Fill in frames or areas that weren't found by drawing more boxes or by using <a href="#edit-track">tracking</a> (<a href="#edit-overview">Edit page</a>, <a href="#edit-toolbar">Edit toolbar</a>)</li>
     </ul>
+    <h3 class="mt-6 text-[16px] font-bold text-ink">Changing the block size</h3>
+    <ul>
+      <li>The block size of the mosaic that was found is recorded for each ID as the detected block size. By default, the pixel size of "Mosaic" on the "By class" tab of <a href="#edit-mosaic">Mosaic settings</a> is "100% of the detected blocks" (the blocks as found)</li>
+      <li>"All" and "By class" ("Mosaic") settings also apply to the areas found, as with other boxes. When settings overlap, the last one you set takes priority (<a href="#edit-mosaic">Setting priority</a>). For example, if you change the pixel size on "All" after detection, the areas found also use those blocks</li>
+      <li>For "Mosaic" on the "By class" tab and for the IDs of the areas found on the "By ID" tab, you choose the pixel size from "Fixed", "% of detected blocks", and "Auto (dynamic)". "% of detected blocks" is a percentage of the blocks that were found: 100% keeps them as found, and 150% makes them 1.5 times as coarse. The row shows the blocks that were found, such as "Detected: 48 blocks across → 32" (By ID) or "Detected: 40–56 blocks across (3 tracks)" (By class)</li>
+      <li>You can't make them finer than the blocks that were found. The original footage isn't there anymore, so even below 100%, the result doesn't look finer than the mosaic in your footage</li>
+      <li>In projects detected with an earlier version, "% of detected blocks" doesn't appear on the "By ID" tab (it appears if you detect again). Also, because "All" and "By class" settings now apply, the areas found may look different from before when you open the project. Check them in the preview (<kbd>M</kbd>) before exporting</li>
+    </ul>
+    <figure class="my-4">
+      <img src="/assets/img/screenshots/en/edit-mosaic-detected-track.webp" alt="The &quot;By ID&quot; tab of the mosaic settings panel with an ID of existing mosaic selected, the pixel size set to &quot;% of detected blocks&quot;, and 150% entered. The detected blocks and the current blocks are shown" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">"% of detected blocks" on the "By ID" tab. The detected blocks and the current blocks with the percentage applied are shown side by side</figcaption>
+    </figure>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Limitations</h3>
     <ul>
       <li>Mosaic with blocks that are too small isn't found. Especially in 4K footage, fine mosaic on targets that appear small is easy to miss</li>
@@ -249,7 +261,7 @@ hash:
       <li><a href="#edit-encode">Export settings</a> opens next. When you choose the folder to save to, file names are assigned automatically from the original video names, and if a file with the same name already exists, _2, _3, and so on are added to the end. Press "Start" to begin detection</li>
       <li>When detection finishes, the export goes straight into the <a href="#queue">queue</a>, and videos are exported in order. You can check progress from "Queue" in the menu bar</li>
     </ol>
-    <p>A batch run skips the step of reviewing the results on the edit page, so <b>always review the entire output video yourself before publishing or distributing it</b>. For the default mosaic settings, the batch run uses what you applied with "Set pixel size" and what you saved with "Make these settings the default" in the mosaic settings panel.</p>
+    <p>A batch run skips the step of reviewing the results on the edit page, so <b>always review the entire output video yourself before publishing or distributing it</b>. For the default mosaic settings, the batch run uses the pixel size you set in "Default mosaic settings" in detection options and what you saved with "Make these settings the default" in the mosaic settings panel.</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/detect-options-batch.webp" alt="The detection options screen with &quot;Export right after detection as a batch&quot; turned on" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">The detection options screen with batch run turned on</figcaption>
@@ -264,10 +276,14 @@ hash:
 <section id="detect" class="scroll-mt-24">
   {% include docs-h2.html kicker="Loading and detection" title="AI detection" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>When you press "Start" in <a href="#detect-options">detection options</a>, AI automatically detects the target objects in the video. Processing goes through 5 stages, "Prepare", "Preprocess", "Detect", "Analyze", and "Refine mosaic", in that order (4 stages when mosaic refinement isn't used). When "Mosaic" is turned on in detection options, a "Detect existing mosaic" stage, which looks for mosaic already in the video, is added (<a href="#detect-mosaic">Finding existing mosaic and reapplying it</a>). Overall progress, processing speed (fps), and time remaining are shown. All the stages that will be used are shown from the moment detection starts. You can pause, resume, and cancel processing. When you load several videos, you can check the waiting list in "<a href="#queue">Queue</a>" in the menu bar.</p>
+    <p>When you press "Start" in <a href="#detect-options">detection options</a>, AI automatically detects the target objects in the video. Processing goes through 5 stages, "Prepare", "Preprocess", "Detect", "Analyze", and "Refine mosaic", in that order (4 stages when mosaic refinement isn't used). When "Mosaic" is turned on in detection options, "Detect existing mosaic", which looks for mosaic already in the video, is added within the "Detect" stage, and since mosaic refinement isn't used, processing goes through 4 stages. Overall progress and time remaining are shown during it too (<a href="#detect-mosaic">Finding existing mosaic and reapplying it</a>). Overall progress, processing speed (fps), and time remaining are shown. All the stages that will be used are shown from the moment detection starts. You can pause, resume, and cancel processing. When you load several videos, you can check the waiting list in "<a href="#queue">Queue</a>" in the menu bar.</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/detect.webp" alt="The detection progress screen (5-stage stepper + time per step + progress bar)" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">The detection progress screen (stepper + time per step + progress bar. 5 stages when mosaic refinement is used. Turning on "Mosaic" adds a "Detect existing mosaic" stage)</figcaption>
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">The detection progress screen (stepper + time per step + progress bar. 5 stages when mosaic refinement is used)</figcaption>
+    </figure>
+    <figure class="my-4">
+      <img src="/assets/img/screenshots/en/detect-mosaic.webp" alt="The progress screen while detecting only &quot;Mosaic&quot;. The stepper has 4 stages, Prepare, Preprocess, Detect, and Analyze, and the Detect stage is running" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">4 stages when you detect only "Mosaic" (existing mosaic is searched for within the "Detect" stage)</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
@@ -288,7 +304,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Completion</div>
-        <div class="kv-val">"Processing complete" appears, and a card is added to the home screen. "Back to home" returns you to the list. If you're signed in on the Free plan, "… remaining · View plans" also appears. For a <a href="#batch">batch run</a>, "Detection complete" appears, and the export is added to the queue (you can check it with "View export progress")</div>
+        <div class="kv-val">"Processing complete" appears, and a card is added to the home screen. Pressing "Edit" opens the <a href="#edit-overview">edit page</a> for the video you detected (the last video detected, if you detected several in a row). "Back to home" below it (or <kbd>Esc</kbd>) returns you to the list. If you're signed in on the Free plan, "… remaining · View plans" also appears. For a <a href="#batch">batch run</a>, "Detection complete" appears, and the export is added to the queue (you can check it with "View export progress")</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Log</div>
@@ -299,6 +315,10 @@ hash:
         <div class="kv-val">When a detection fails, the reason appears together with a "Support ID" and a "Copy" button. When you contact us, include this ID (<a href="#support">Contact us</a>). Even if "Queue" in the menu bar is open, the failure message appears on top of "Queue"</div>
       </div>
     </div>
+    <figure class="my-4">
+      <img src="/assets/img/screenshots/en/detect-complete.webp" alt="The detection completion screen, with &quot;Processing complete&quot;, the video name, the main button &quot;Edit&quot;, and a &quot;Back to home&quot; link below it" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">Detection complete. "Edit" takes you straight to the edit page</figcaption>
+    </figure>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Resuming or discarding an interrupted detection</h3>
     <p>If detection stops partway, for example because the app was closed or the PC shut down, the next time the app starts, it appears under "Interrupted detections" above "All videos" on the home screen, and an "Interrupted detections" row with a count also appears in the left sidebar. The card shows the stage where it stopped and how far it got, such as "Interrupted (DETECT 42%)". Press "Resume" to continue detection from near where it stopped, not from the beginning. Press "Discard" and confirm to delete the detection's intermediate progress and proxy video (the original video isn't deleted). If it can't be resumed, for example because the original video is missing or has changed, the project has been edited, or it was created by a newer version of the app, the card shows the reason and you can't press "Resume" (if "Update the engine to resume." appears, apply the <a href="#update">update</a>).</p>
     <p>During processing, the progress and estimated time for each step are shown.</p>
