@@ -3,7 +3,7 @@ source: _includes/docs/03-detect.html
 hash:
   import: 8a00993e1cf49506
   detect-options: b838f89b7a94cf78
-  detect-mosaic: 3fd831c82bdc9d38
+  detect-mosaic: 726f3db9044c03c9
   batch: aacda8c5fc093c4a
   detect: b8ae19a1b1d97b3d
   queue: ffd9410f19c11593
@@ -218,7 +218,7 @@ hash:
     <ul>
       <li>A "Mosaic" row appears on the timeline (after the face rows). Expand it to see the areas found, split into rows by ID</li>
       <li>In the toolbar labels (C), "Mosaic" appears in both the upper and lower rows. If you clear "Mosaic" in the upper row, it no longer appears in either the preview or the export (<a href="#edit-toolbar">Edit toolbar</a>)</li>
-      <li>"Mosaic" also appears on the "By class" tab of the mosaic settings, so you can change the look of all the areas found at once. The estimated blocks go into the per-ID settings, and settings you change yourself aren't overwritten even if you detect again</li>
+      <li>"Mosaic" also appears on the "By class" tab of the mosaic settings, but the areas found have per-ID settings that hold the estimated blocks, and those are used regardless of the order of settings. So settings you change on the "All" and "By class" tabs don't apply to the areas found (only the "Mosaic on" switch follows the last setting, as for other boxes). To change their look (block size, type, opacity, and so on), select the target on the "By ID" tab and change it there. Settings you change yourself aren't overwritten even if you detect again</li>
       <li>Tracks excluded from mosaic get "[mosaic excluded]" in their box labels</li>
       <li>If the same mosaic splits into a different ID partway through, merge them into one with "Merge IDs…" in the box's right-click menu. Fill in frames or areas that weren't found by drawing more boxes or by using <a href="#edit-track">tracking</a> (<a href="#edit-overview">Edit page</a>, <a href="#edit-toolbar">Edit toolbar</a>)</li>
     </ul>
