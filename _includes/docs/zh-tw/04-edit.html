@@ -2,13 +2,13 @@
 source: _includes/docs/04-edit.html
 hash:
   edit-overview: 0eed4167d36c259d
-  edit-player: 77561efd8a848a25
+  edit-player: a0a2ff693c80b5b6
   edit-zoom: 94ec5fdf4daebfa6
   edit-bbox: cf70751a963192a1
   edit-track: 77c82e428a1e4e43
   edit-scenes: 4390289c837e654c
-  edit-toolbar: d7c53de00f1cfb2c
-  edit-mosaic: f5e5ccee858a3874
+  edit-toolbar: ba1c9f609c1f2bbc
+  edit-mosaic: a0933b57a1632ce5
   edit-persons: cea51fcdbb82d167
   shortcuts: 364e48aca0a139c0
   edit-sidebar: a79fa6a7d8ebf971
@@ -200,7 +200,7 @@ hash:
     </div>
     <p>只有在播放指標位於原始影片（偵測來源）的區段時，才能選取、新增偵測框與使用橡皮擦。<a href="#edit-media">匯入的素材</a>區段不在 AI 偵測的範圍內，因此沒有框。</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/edit-context-menu.webp" alt="在偵測框上按右鍵時的選單（變更性別、排除於馬賽克對象之外、刪除）" width="1188" height="596" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <img src="/assets/img/screenshots/zh-tw/edit-context-menu.webp" alt="在偵測框上按右鍵時的選單（變更性別、排除於馬賽克對象之外、刪除）" width="1188" height="595" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">框的右鍵選單</figcaption>
     </figure>
     <h3 class="mt-6 text-[16px] font-bold text-ink">時間軸</h3>
@@ -595,13 +595,17 @@ hash:
       <img src="/assets/img/screenshots/zh-tw/edit-toolbar.webp" alt="編輯工具列" width="1172" height="48" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">編輯工具列</figcaption>
     </figure>
+    <figure class="my-4">
+      <img src="/assets/img/screenshots/zh-tw/edit-label-menu.webp" alt="開啟工具列「標籤」選單的編輯頁面。上排是要顯示之標籤的勾選，下排是篩選的選項" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">「標籤」選單（<kbd>C</kbd>）。下方放不下時會往上開啟，不會在視窗下緣被截斷</figcaption>
+    </figure>
   </div>
 </section>
 
 <section id="edit-mosaic" class="scroll-mt-24">
   {% include docs-h2.html kicker="編輯" title="馬賽克設定面板" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>可依 5 個套用範圍（分頁）設定馬賽克的外觀。同一個框在同一影格套用多個設定時，以<b>最後設定的</b>為優先（下方的「設定的優先」）。面板可拖曳頁首移動到任意位置，拖曳右下角即可變更大小（也可選取角後用方向鍵調整，按兩下則恢復預設大小）。開啟時也能繼續編輯。變更值後，會當場反映在馬賽克套用預覽（<kbd>M</kbd>）中。</p>
+    <p>可依 5 個套用範圍（分頁）設定馬賽克的外觀。同一個框在同一影格套用多個設定時，以<b>最後設定的</b>為優先（下方的「設定的優先」）。面板可拖曳頁首移動到任意位置，拖曳右下角即可變更大小（也可選取角後用方向鍵調整，按兩下則恢復預設大小）。開啟時也能繼續編輯。變更值後，會當場反映在馬賽克套用預覽（<kbd>M</kbd>）中。顯示為框（bbox）時變更值，顯示會自動切換為馬賽克，並顯示「已將預覽切換為馬賽克顯示（按 M 可切回）」（重新選擇相同的值，或只選擇分頁、對象時不會切換）。</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">套用範圍分頁</div>
@@ -632,23 +636,23 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">像素大小</div>
-        <div class="kv-val">以「設定像素大小」按鈕開啟設定畫面。按鈕下方會顯示目前的設定（例：固定：橫向 53 個馬賽克格、依大小範圍：橫向 42～96 個馬賽克格、依分割數等比 ÷16）。馬賽克格的大小以畫面寬度上排列的格數來代表（數量越多越細），即使影片的解析度不同，看起來也一樣。只有類型為「馬賽克」時才會顯示，在「依 ID」「依場景」「依時間」分頁中，選擇對象後即可按下。按下「套用」會反映到開啟中的分頁（全部 / 依類別 / 依 ID / 依場景 / 依時間），按下「取消」則不會有任何變更。新偵測的影片的初始值由<a href="#detect-options">偵測選項</a>決定（預設為固定）</div>
+        <div class="kv-val">只有類型為「馬賽克」時才會顯示。馬賽克格的大小以畫面寬度上排列的格數來代表（數量越多越細），即使影片的解析度不同，看起來也一樣。未勾選「自動（動態）」時（固定），可直接以該列的滑桿或數值欄變更橫向的馬賽克格數。勾選後會改為依對象大小變更馬賽克格的設定，並以「詳細設定」開啟設定畫面（該列會顯示目前設定的摘要，例：依大小範圍：橫向 42～96 個馬賽克格、依分割數等比 ÷16）。依類別的「馬賽克」與<a href="#detect-mosaic">既有馬賽克</a>的依 ID 中，會改為從「固定」「偵測到的馬賽克格的 ◯%」「自動（動態）」3 者中選擇（「偵測到的馬賽克格的 ◯%」以滑桿為 50～400%，數值欄為 10～1000%。<a href="#detect-mosaic">變更馬賽克格的大小</a>）。在「依 ID」「依場景」「依時間」分頁中，選擇對象後即可變更。值會反映到開啟中的分頁（全部 / 依類別 / 依 ID / 依場景 / 依時間）。新偵測的影片的初始值由<a href="#detect-options">偵測選項</a>決定（預設為固定）</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">設定畫面說明</div>
-        <div class="kv-val">左側是預覽與圖表。預覽中的橢圓框可拖曳移動，並以右下的控點變更大小，框內會以實際的馬賽克格套用馬賽克。預覽圖片可從人物、測試圖樣中選擇，也能換成自己的圖片。圖表呈現對象大小（橫軸，相對於畫面寬度的比例）與格數（縱軸，越上面越細）的關係，可拖曳線或控點來變更。右上的結果會顯示目前的框對應的格數（例：橫向 53 個馬賽克格），以及決定因素（範圍、分割數、下限、上限等）。由於自主規範的最小馬賽克（長邊 400px 以上為長邊÷100，最小 4px）一律優先，無法選擇比它更細的格數</div>
+        <div class="kv-val">以「詳細設定」開啟的畫面（僅限「自動（動態）」時）。左側是預覽與圖表。預覽預設為編輯中的影片（「影片」），可播放、暫停與拖曳播放位置，該時間點的框（外接矩形，僅限開啟中分頁的對象）會以設定中的馬賽克格套用馬賽克（不會播放聲音）。預覽中的橢圓框可拖曳移動，並以右下的控點變更大小，框內也會以實際的馬賽克格套用馬賽克。預覽可切換為人物、測試圖樣，也能換成自己的圖片（無法載入影片時，會顯示「無法載入影片，改以範例圖片顯示。」並改為人物範例）。圖表呈現對象大小（橫軸，相對於畫面寬度的比例）與格數（縱軸，越上面越細）的關係，可拖曳線或控點來變更。右上的結果會顯示目前的框對應的格數（例：橫向 53 個馬賽克格），以及決定因素（範圍、分割數、下限、上限等）。由於自主規範的最小馬賽克（長邊 400px 以上為長邊÷100，最小 4px）一律優先，無法選擇比它更細的格數。按下「套用」會反映到開啟中的分頁，按下「取消」則不會有任何變更</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">固定</div>
-        <div class="kv-val">「自動像素大小」關閉時的設定。讓所有影格、所有對象都使用相同大小的馬賽克格。以「橫向的馬賽克格數」指定（預設為寬度 53 格。越少越粗，越多越細）</div>
+        <div class="kv-val">未勾選「自動（動態）」時的設定。讓所有影格、所有對象都使用相同大小的馬賽克格。以該列的滑桿或數值欄指定「橫向的馬賽克格數」（預設為寬度 53 格。越少越粗，越多越細）</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">依大小範圍</div>
-        <div class="kv-val">開啟「自動像素大小」後選擇。依對象大小（每個鏡頭 × ID 的框的代表大小，以相對於畫面寬度的比例呈現）的範圍，分別決定寬度上排列的格數。範圍為 1～6 個，可新增、刪除或恢復為預設。在同一鏡頭、同一 ID 內，馬賽克格保持一致，不會在影格之間閃爍</div>
+        <div class="kv-val">勾選「自動（動態）」後，在「詳細設定」的畫面中選擇。依對象大小（每個鏡頭 × ID 的框的代表大小，以相對於畫面寬度的比例呈現）的範圍，分別決定寬度上排列的格數。範圍為 1～6 個，可新增、刪除或恢復為預設。在同一鏡頭、同一 ID 內，馬賽克格保持一致，不會在影格之間閃爍</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">依分割數等比</div>
-        <div class="kv-val">開啟「自動像素大小」後選擇。以對象大小除以「細緻度（目標物的分割數）」（8～64，預設 16）的值作為馬賽克格的邊長。畫面中越大的對象，馬賽克格也越大；值越大則越細。可用「最粗的馬賽克格」（寬度 N 格以上）限制最粗的程度（也可選擇無限制）。在同一鏡頭、同一 ID 內，馬賽克格保持一致</div>
+        <div class="kv-val">勾選「自動（動態）」後，在「詳細設定」的畫面中選擇。以對象大小除以「細緻度（目標物的分割數）」（8～64，預設 16）的值作為馬賽克格的邊長。畫面中越大的對象，馬賽克格也越大；值越大則越細。可用「最粗的馬賽克格」（寬度 N 格以上）限制最粗的程度（也可選擇無限制）。在同一鏡頭、同一 ID 內，馬賽克格保持一致</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">先前的專案</div>
@@ -706,7 +710,7 @@ hash:
       <li>在分頁中開啟沒有作用的設定時，會顯示「由於之後變更了「全部」，此設定目前沒有作用」之類的內容。按下「優先使用此設定」，即可在不變更值的情況下，讓該設定成為最後設定的設定，重新生效</li>
       <li>變更設定後使其他設定失去作用時，會出現「此變更使其他 2 項設定不再有作用」之類的通知。按下通知中的「復原」，即可回到該變更之前的值與順序（只限最近 1 次。中間做了其他編輯時，會顯示「無法復原（之後已有其他編輯）」）</li>
       <li>新增、貼上框或連接框時自動附加的依 ID 的設定（<a href="#edit-player">沿用馬賽克設定</a>），不算作「設定」。剛建立後的外觀與之前相同，之後設定的設定會優先</li>
-      <li>開啟「反轉（套用於外側）」的 ID，無論順序都會使用該 ID 的設定。<a href="#detect-mosaic">既有馬賽克</a>框的依 ID 設定（包含偵測時加入的馬賽克格設定），也無論順序都會使用。排除馬賽克、排除遮罩與信賴度閾值，也無論順序都會有作用</li>
+      <li>開啟「反轉（套用於外側）」的 ID，無論順序都會使用該 ID 的設定。排除馬賽克、排除遮罩與信賴度閾值，也無論順序都會有作用</li>
       <li>在 2.18 之前建立的專案，開啟時的外觀與之前相同（沒有記錄順序的設定，會照以往以依 ID、依類別、依場景、全部的順序優先）</li>
       <li>以早於 2.18 的 Deepmosaic 開啟專案時，依時間的設定與順序會被忽略，並以以往的順序優先（在該版本中儲存後，依時間的設定與順序會遺失）</li>
       <li>在 <a href="#premiere">Premiere Pro 整合</a>中，依時間的關閉會傳遞，依時間的像素大小則會依每個 ID 整合為 1 個值（較粗的一方）後傳遞。模糊強度等其他依時間的設定不會傳遞</li>
@@ -718,6 +722,10 @@ hash:
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/edit-mosaic.webp" alt="馬賽克設定面板。指定要套用的馬賽克類型、馬賽克格大小與不透明度" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">馬賽克設定面板（全部）</figcaption>
+    </figure>
+    <figure class="my-4">
+      <img src="/assets/img/screenshots/zh-tw/edit-pixel-detail.webp" alt="將像素大小設為「自動（動態）」並開啟「詳細設定」的畫面。左側預覽顯示編輯中的影片，框上套用了馬賽克，下方有播放按鈕與播放位置的滑桿" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">「詳細設定」的畫面。預覽為編輯中的影片，可一邊播放、拖曳一邊確認馬賽克格</figcaption>
     </figure>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/edit-mosaic-track.webp" alt="馬賽克設定面板的依 ID 分頁。選擇了目標 ID，並顯示「已覆寫」" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
