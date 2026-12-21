@@ -1,0 +1,21 @@
+{%- comment -%}
+Content-Security-Policy の meta。layout の head の先頭 (文字コードの meta の直後、最初の script / link より前) で include する。
+方針の正は `_data/csp.yml`。計測のあるページだけ `tracking` の源を足し、connect-src には問い合わせフォームの送り先の origin を足す
+(送り先の決め方は `_includes/inquiry-form.html` と同じ)。
+{%- endcomment -%}
+{%- if jekyll.environment == "production" -%}
+  {%- assign csp_endpoint = site.data.inquiry.endpoint -%}
+{%- else -%}
+  {%- assign csp_endpoint = site.inquiry_endpoint_dev | default: site.data.inquiry.endpoint -%}
+{%- endif -%}
+{%- assign csp_endpoint_parts = csp_endpoint | split: "/" -%}
+{%- capture csp_value -%}
+{%- for csp_directive in site.data.csp.directives -%}
+{%- assign csp_name = csp_directive[0] -%}
+{{ csp_name }} {{ csp_directive[1] }}
+{%- unless page.no_tracking -%}{%- if site.data.csp.tracking[csp_name] %} {{ site.data.csp.tracking[csp_name] }}{%- endif -%}{%- endunless -%}
+{%- if csp_name == "connect-src" and csp_endpoint_parts.size > 2 %} {{ csp_endpoint_parts[0] }}//{{ csp_endpoint_parts[2] }}{%- endif -%}
+{%- unless forloop.last -%}; {% endunless -%}
+{%- endfor -%}
+{%- endcapture -%}
+<meta http-equiv="Content-Security-Policy" content="{{ csp_value }}">

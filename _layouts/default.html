@@ -6,6 +6,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+{% include csp-meta.html %}
 <script>document.documentElement.classList.add('js');</script>
 
 {%- assign L = site.data.lang[page.lang] -%}{%- assign page_desc = page.description | default: L.meta_desc -%}{%- assign i18n_ja_url = page.ja_url | default: page.url | replace: 'index.html', '' -%}{%- assign i18n_listed = site.data.i18n_pages[i18n_ja_url] -%}
@@ -47,13 +48,7 @@
 <meta name="referrer" content="no-referrer">
 {% else %}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EKGBQ8QWS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-6EKGBQ8QWS');
-</script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-6EKGBQ8QWS');</script>
 {%- endif %}
 
 {%- assign og_image = page.og_image | default: site.data.site.seo.og_image -%}
@@ -86,7 +81,7 @@
 <link href="/assets/dist/app.css?v={{ site.time | date: '%s' }}" rel="stylesheet" media="screen"/>
 
 {% if page.needs_video %}
-<link href="https://vjs.zencdn.net/8.23.9/video-js.css" type="text/css" rel="stylesheet" media="screen"/>
+<link href="https://vjs.zencdn.net/8.23.9/video-js.css" type="text/css" rel="stylesheet" media="screen" integrity="sha384-dpbcCWfATZaCWE7JVFqi6oCsj7ub0Jrb6MSSYcJLafFDdYY0Sz1gLhY+dayi0ZEm" crossorigin="anonymous"/>
 {% endif %}
 
 {% unless page.no_tracking %}<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aedf52894436452180c0ae694b54e87b"}'></script>{% endunless %}
@@ -97,7 +92,7 @@
 {{ content }}
 
 {% if page.needs_video %}
-<script src="https://vjs.zencdn.net/8.23.9/video.min.js"></script>
+<script src="https://vjs.zencdn.net/8.23.9/video.min.js" integrity="sha384-ib5Ib2/u3skvx/UC1qt1wTRh1Gm8vlpDE2/+nPkKepgbYrTS56FP1RX+Wl+41d48" crossorigin="anonymous"></script>
 {% endif %}
 <script type="module" src="/assets/dist/app.js?v={{ site.time | date: '%s' }}"></script>
 

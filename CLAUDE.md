@@ -176,6 +176,7 @@ npm run build && bundle exec jekyll build
   純ロジックは `src/lib/attribution.js`（DOM に触らない。`node --test` で検証）。
   **素の href にクエリを焼き込まないこと** — 全訪問者とクローラに同じ utm が配られる。
 - 新クラス追加時は Tailwind の `@source`（`src/app.css`）が対象 HTML を走査していること。新ディレクトリの HTML は `@source` に追加。
+- **CSP (meta)**: 方針の正は `_data/csp.yml` (冒頭の注記に従う)。inline の `<script>` は 1 行・Liquid なしで hash を足す。版を固定した外部の資源には SRI。
 - Front matter: 全ページに `layout` / `title` / `description` を必ず指定 (SEO)
   - `title` はパンくず JSON-LD とナビが使う。SERP 用の文字列は `seo_title` に書く
     (無ければ `title｜<共通サフィックス>` が自動で組まれる)。**全角 30 文字以内**に収めること
@@ -210,7 +211,7 @@ npm run build && bundle exec jekyll build
 - `vite`
 
 **外部 (CDN, 条件付き)**
-- `video.js` (docs のみ・`needs_video: true` 時)
+- `video.js` (docs のみ・`needs_video: true` 時。SRI 付き。版を上げたら `integrity` を npm の同じ版の `dist/` から求め直す)
 
 ---
 

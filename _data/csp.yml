@@ -1,0 +1,30 @@
+# 全ページの Content-Security-Policy (meta) の方針。組むのは `_includes/csp-meta.html` (layout の head の先頭)。
+#
+# directives  全ページに付ける指示。値は源を空白で区切った 1 行 (二重引用符で囲む)。
+# tracking    計測のあるページ (page.no_tracking でないページ) だけ、同じ名前の指示の後ろに足す源。
+#             計測の送り先はここにだけ書く (no_tracking のページの出力に計測の名前を出さない)。
+#             *.g.doubleclick.net と *.google.com は GA4 の Google シグナル・広告のリンクが有効なときの送り先
+#             (Google の CSP の指針。無効なら使われないだけ)。
+# connect-src には、問い合わせフォームの送り先の origin を部品が後ろに足す (`_data/inquiry.yml` の endpoint と同じ決め方)。
+#
+# inline の <script> を足す・直すときは 1 行で書き、`'sha256-<base64>'` をここに足す (古い hash は消す)。
+# 値は `npm test` (src/lib/i18n-site-csp.test.js) が求めて照合し、ビルドの出力は `node scripts/i18n/check-site.mjs _site` (checks/csp.mjs) が見る。
+# frame-ancestors は meta では効かないので書かない (応答ヘッダで付ける)。
+directives:
+  default-src: "'self'"
+  script-src: "'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-QRTQ7Af5Vj1LTq5zAQBR178kqf01Z5VFK19s69lOgHQ=' https://vjs.zencdn.net https://challenges.cloudflare.com"
+  style-src: "'self' 'unsafe-inline' https://vjs.zencdn.net"
+  img-src: "'self' data: https://deepmosaic-r2-proxy.deepmosaic.workers.dev"
+  font-src: "'self' data:"
+  media-src: "'self' blob: https://deepmosaic-r2-proxy.deepmosaic.workers.dev"
+  connect-src: "'self'"
+  frame-src: "https://www.youtube-nocookie.com https://challenges.cloudflare.com"
+  worker-src: "'self' blob:"
+  manifest-src: "'self'"
+  object-src: "'none'"
+  base-uri: "'self'"
+  form-action: "'self'"
+tracking:
+  script-src: "'sha256-ID3PZOfL5aYKaJOKSDb7p23crjS3YPE+kAiDr/4WAOE=' https://www.googletagmanager.com https://static.cloudflareinsights.com"
+  img-src: "https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com"
+  connect-src: "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com"
