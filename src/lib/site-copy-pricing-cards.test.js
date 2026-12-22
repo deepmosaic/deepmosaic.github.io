@@ -77,7 +77,7 @@ test('公開の tier は free / light / enterprise。pro は tier として残�
 	assertPublicTiers(TIERS)
 	const pro = byCode('pro')
 	for (const k of ['price', 'price_display', 'price_incl_display', 'price_unit']) assert.ok(!(k in pro), `pro.${k} が残っている`)
-	assert.equal(pro.max_contracts, 2)
+	assert.equal(pro.max_contracts, 1)
 	assert.equal(pro.included_hours, 20)
 })
 

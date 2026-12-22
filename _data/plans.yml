@@ -86,7 +86,7 @@ tiers:
     display: card
     included_hours: 20
     included_basis: "monthly"
-    max_contracts: 2
+    max_contracts: 1
     overage_per_hour: null
     carryover_hours: null
     trial_days: 0

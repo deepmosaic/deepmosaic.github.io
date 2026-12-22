@@ -83,7 +83,8 @@ test('契約本数の上限が今のカタログの値と一致する', () => {
   assert.equal(byCode('free').max_contracts, 1);
   // HOBBY (code は light) は 1 本まで
   assert.equal(byCode('light').max_contracts, 1);
-  assert.equal(byCode('pro').max_contracts, 2);
+  // Pro も 1 本まで (T-3751。HOBBY と同じく本数の選択肢を出さない)
+  assert.equal(byCode('pro').max_contracts, 1);
   // シート単価で自己申込を塞いでいるため複数契約の対象外
   assert.equal(byCode('enterprise').max_contracts, 1);
 });
@@ -91,8 +92,8 @@ test('契約本数の上限が今のカタログの値と一致する', () => {
 test('サイトが出す合計時間は included_hours × max_contracts で導出できる', () => {
   // 合計時間はどこにも手書きしない、という設計の固定。HOBBY は 1 本なので込み時間と同じ 5 時間
   assert.equal(byCode('light').included_hours * byCode('light').max_contracts, 5);
-  // Pro は月 20 時間 × 2 契約 = 40 時間
-  assert.equal(byCode('pro').included_hours * byCode('pro').max_contracts, 40);
+  // Pro も 1 本なので込み時間と同じ 20 時間 (T-3751)
+  assert.equal(byCode('pro').included_hours * byCode('pro').max_contracts, 20);
 });
 
 // ── 単位換算 ────────────────────────────────────────────────────────────────

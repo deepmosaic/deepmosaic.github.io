@@ -2,7 +2,7 @@
 # tiers は ja の tiers[].code をキーにし、ja の tier が持つ文の欄だけを持つ。
 # 円の記号はデータに書かない (currency_prefix / currency_suffix で付ける)。ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/plans.yml"
-_source_hash: "4b91067fb9b929eb2f473327160e381b0b3cec239b4376ab3af11f28673082a0"
+_source_hash: "eaec1589fd53f68f097d7c3e3152e109ba545e5695404eee733d49ee0700398e"
 tax_note: "excl. tax"
 rollout_note: ""
 currency_prefix: "¥"
