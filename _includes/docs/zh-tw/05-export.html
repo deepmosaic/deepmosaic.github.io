@@ -5,7 +5,7 @@ hash:
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 83000e9e49f8ea66
+  premiere: cfd3c468ef725f7b
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -180,6 +180,23 @@ hash:
     <p>下載或安裝失敗時，會顯示原因與重試的按鈕（「下載並安裝」或「安裝」）。安裝後若在 Creative Cloud 的增效模組清單中增效模組為停用或找不到，則不會傳送並顯示原因（<a href="#trouble">疑難排解</a>）。若因先前在 Premiere Pro 執行中更換增效模組而殘留先前的版本，會在 Premiere Pro 關閉時（Deepmosaic 啟動 Premiere Pro 之前；安裝程式版在應用程式啟動時也會修正）自動修正。</p>
     <p>在 Premiere Pro 中開啟增效模組的面板時，會顯示匯入狀態（「正在等待從 Deepmosaic 匯入」「匯入中…」「匯入完成」「匯入失敗」）與增效模組的版本。</p>
     <p>找不到 Creative Cloud 的元件時，會顯示「找不到自動安裝所需的 Creative Cloud 元件」。請安裝或更新 Creative Cloud 桌面應用程式，或從「開啟增效模組資料夾」手動安裝。</p>
+    <h3 class="mt-6 text-[16px] font-bold text-ink">無法安裝增效模組時</h3>
+    <p>增效模組的安裝因相同原因連續失敗 2 次時（顯示「無法安裝增效模組（不在 Creative Cloud 的增效模組清單中）。」「無法確認增效模組是否已啟用。」時，或找不到 Creative Cloud 的元件時），會顯示「若仍無法順利完成，請依序嘗試下列步驟。」與下列步驟。重新啟動應用程式後，次數會重新計算。</p>
+    <ol>
+      <li>結束 Creative Cloud 並重新啟動後，再次執行「匯入至 Premiere Pro」</li>
+      <li>重新啟動 PC 後，再次執行「匯入至 Premiere Pro」</li>
+      <li>手動安裝增效模組（請參閱下方的「手動安裝增效模組」）</li>
+      <li>若問題仍未解決，請附上顯示的詢問用 ID 並聯絡我們</li>
+    </ol>
+    <h3 class="mt-6 text-[16px] font-bold text-ink">手動安裝增效模組</h3>
+    <p>按下上述步驟中的「取得增效模組檔案」後，會將增效模組檔案（.ccx）備妥在「下載」資料夾（沒有時為「Documents」資料夾）的「Deepmosaic」中，並在檔案總管中以選取該檔案的狀態開啟。資料夾未自動開啟時，請在檔案總管中開啟顯示的資料夾。接著依下列步驟進行。</p>
+    <ol>
+      <li>按兩下該檔案（.ccx）</li>
+      <li>當 Creative Cloud 要求確認時，請繼續進行安裝</li>
+      <li>若出現 Windows 的確認畫面（使用者帳戶控制），請選擇「是」</li>
+      <li>安裝完成後，請重新啟動 Premiere Pro，並再次執行「匯入至 Premiere Pro」</li>
+    </ol>
+    <p>若安裝因錯誤代碼 1002 而停止，請再按兩下該檔案，並在 Windows 的確認畫面中選擇「是」。若要求輸入系統管理員密碼，請由此電腦的系統管理員輸入。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">傳送與結果</h3>
     <p>傳送後，畫面右下角會出現「Premiere Pro 整合」小工具，並依序顯示「正在 Premiere Pro 中處理…」→「已完成匯入至 Premiere Pro」。處理期間會顯示「匯入完成前，請勿操作 Premiere Pro。」。完成後，Premiere Pro 中會選取第 1 個馬賽克片段（Premiere Pro 26.3 以上版本）。即使是較大的專案（較長的影片或對象較多的影片），處理的進度也會持續更新。在 Premiere Pro 端，會依下列方式匯入。</p>
     <ul>
@@ -208,8 +225,9 @@ hash:
       <li>可變影格速率的影片（因為在 Premiere Pro 中，影片的影格與馬賽克的位置會對不上。會顯示「此影片為可變影格速率，因此無法傳送到 Premiere Pro。」）</li>
       <li>視訊的開始位置與音訊錯開的影片中，H.264 的 MP4 / MOV 以外的影片（H.264 的 MP4 / MOV 會自動對齊後傳送）</li>
     </ul>
+    <p>像範例專案或從其他 PC 匯入的專案這樣，原始影片不在原本的位置時，會傳送專案中所含的原始影片副本。原始影片與副本都找不到時，會顯示「找不到原始影片，因此已中止傳送到 Premiere Pro。」。請確認原始影片沒有被移動、刪除或變更名稱後，再傳送一次（仍可使用本應用程式的匯出功能）。</p>
     <p>開啟的是唯讀等無法儲存的專案時，Premiere Pro 會一直顯示儲存的對話方塊而無法繼續。此時約 2 分鐘後傳送會失敗（「匯入失敗」），專案中不會新增任何內容。請關閉 Premiere Pro 中留下的儲存對話方塊，將專案儲存到可以儲存的位置後，再傳送一次。傳送途中失敗時，新增的素材箱（空的，或只完成一部分）可能會留在專案中。留下的素材箱可以刪除。</p>
-    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請確認 Premiere Pro 已啟動，且已安裝 Deepmosaic 增效模組（0.1.30 或更新版本），然後重新啟動 Premiere Pro 再試一次。若得知 Premiere Pro 中未載入增效模組，不會等到逾時，而是顯示「Premiere Pro 中未載入增效模組。」。Premiere Pro 未接收匯入時，該次匯入會取消（「Premiere Pro 未接收此次匯入，因此已取消。」。之後即使 Premiere Pro 開始運作，舊的匯入也不會延遲匯入）。</p>
+    <p>匯入後，可以像一般的 Premiere Pro 編輯一樣調整位置與馬賽克格的大小。傳送後一段時間沒有回應時，會顯示「逾時」，請確認 Premiere Pro 已啟動，且已安裝 Deepmosaic 增效模組（0.1.30 或更新版本），然後重新啟動 Premiere Pro 再試一次。若得知 Premiere Pro 中未載入增效模組，不會等到逾時，而是顯示「Premiere Pro 中未載入增效模組。」。Premiere Pro 未接收匯入時，該次匯入會取消（「Premiere Pro 未接收此次匯入，因此已取消。」。之後即使 Premiere Pro 開始運作，舊的匯入也不會延遲匯入）。若因已將「文件」(Documents) 資料夾移至其他位置（例如其他磁碟機），導致增效模組無法接收匯入，會顯示「Premiere Pro 增效模組無法接收此次匯入。」與確認位置的方法（在檔案總管中以滑鼠右鍵按一下「文件」(Documents) 資料夾，並在「內容」的「位置」索引標籤中確認）。兩種情況都會顯示詢問用 ID，若持續發生，請附上該 ID 聯絡我們。</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/zh-tw/premiere-setup.webp" alt="按下「匯入至 Premiere Pro」時顯示的說明對話方塊" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro 整合的說明。會依準備狀況顯示下一個步驟</figcaption>

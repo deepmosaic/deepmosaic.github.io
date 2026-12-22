@@ -5,7 +5,7 @@ hash:
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: 83000e9e49f8ea66
+  premiere: cfd3c468ef725f7b
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -180,6 +180,23 @@ hash:
     <p>If downloading or installing fails, the reason and a button to try again ("Download and install" or "Install") appear. If, after installation, the plug-in is turned off or missing in the Creative Cloud plug-in list, nothing is sent and the reason appears (<a href="#trouble">Troubleshooting</a>). If a previous version was left behind because the plug-in was replaced while Premiere Pro was running, it's fixed automatically while Premiere Pro is closed (before Deepmosaic starts Premiere Pro; in the installer edition, also when the app starts).</p>
     <p>When you open the plug-in's panel in Premiere Pro, it shows the import status ("Waiting for an import from Deepmosaic", "Importing…", "Import finished", or "Import failed") and the plug-in version.</p>
     <p>If the Creative Cloud component can't be found, "The Creative Cloud component needed for automatic installation was not found" appears. Install or update the Creative Cloud desktop app, or install the plug-in manually from "Open plug-in folder".</p>
+    <h3 class="mt-6 text-[16px] font-bold text-ink">If the plug-in can't be installed</h3>
+    <p>If installing the plug-in fails twice in a row for the same reason (when "The plug-in couldn't be installed (it isn't in the Creative Cloud plug-in list)." or "We couldn't confirm that the plug-in is turned on." appears, or when the Creative Cloud component can't be found), "If it still doesn't work, try the following in order." appears with the following steps. The count starts over when you restart the app.</p>
+    <ol>
+      <li>Quit Creative Cloud and start it again, then run "Import into Premiere Pro" again</li>
+      <li>Restart your PC, then run "Import into Premiere Pro" again</li>
+      <li>Install the plug-in manually (see "Installing the plug-in manually" below)</li>
+      <li>If the problem persists, contact us and include the support ID shown</li>
+    </ol>
+    <h3 class="mt-6 text-[16px] font-bold text-ink">Installing the plug-in manually</h3>
+    <p>When you press "Get the plug-in file" in the steps above, the plug-in file (.ccx) is placed in the "Deepmosaic" folder in your Downloads folder (or your Documents folder if there's no Downloads folder), and File Explorer opens with that file selected. If the folder doesn't open automatically, open the folder shown in File Explorer. Then continue as follows.</p>
+    <ol>
+      <li>Double-click the file (.ccx)</li>
+      <li>When Creative Cloud asks for confirmation, continue with the installation</li>
+      <li>If the Windows confirmation screen (User Account Control) appears, choose Yes</li>
+      <li>After the installation finishes, restart Premiere Pro and run "Import into Premiere Pro" again</li>
+    </ol>
+    <p>If the installation stops with error code 1002, double-click the file again and choose Yes on the Windows confirmation screen. If you are asked for an administrator password, ask this PC's administrator to enter it.</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Sending and results</h3>
     <p>When you send, the "Premiere Pro integration" widget appears at the bottom right of the screen and moves from "Processing in Premiere Pro…" to "Import into Premiere Pro complete". While it's processing, "Don't use Premiere Pro until the import is complete." is shown. When it's complete, the first mosaic clip is selected in Premiere Pro (Premiere Pro 26.3 or later). Even for a large project (a long video or a video with many targets), the progress keeps updating. In Premiere Pro, the data is imported as follows.</p>
     <ul>
@@ -208,8 +225,9 @@ hash:
       <li>Videos with a variable frame rate (in Premiere Pro, the video frames and the mosaic positions don't line up. "This video has a variable frame rate, so it can't be sent to Premiere Pro." appears)</li>
       <li>Videos whose video starts at a different position from the audio, unless they're H.264 MP4 / MOV (H.264 MP4 / MOV videos are adjusted automatically before sending)</li>
     </ul>
+    <p>When the original video isn't in its original location, as with a sample project or a project imported from another PC, the copy of the original video included in the project is sent. If neither the original video nor the copy can be found, "The original video couldn't be found, so sending to Premiere Pro was stopped." appears. Check that the original video hasn't been moved, deleted, or had its name changed, then send it again (you can still export with this app).</p>
     <p>If the open project can't be saved (for example, because it's read-only), Premiere Pro's save dialog stays open and the import doesn't proceed. In this case, sending fails after about 2 minutes ("Import failed"), and nothing is added to the project. Close the save dialog left open in Premiere Pro, save the project to a location where it can be saved, and then send again. If sending fails partway through, the bin that was added (empty or partly filled) may remain in the project. You can delete the remaining bin.</p>
-    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.30 or later) is installed, restart Premiere Pro, and then try again. If the app finds that the plug-in isn't loaded in Premiere Pro, "The plug-in is not loaded in Premiere Pro." appears without waiting for the timeout. If Premiere Pro doesn't pick up the import, the import is canceled ("Premiere Pro didn't pick up this import, so it was canceled."; the old import won't be imported late even if Premiere Pro starts working later).</p>
+    <p>After the import, you can adjust the position and block size with normal Premiere Pro editing. If there's no response for a while after sending, "Timed out" appears. Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.30 or later) is installed, restart Premiere Pro, and then try again. If the app finds that the plug-in isn't loaded in Premiere Pro, "The plug-in is not loaded in Premiere Pro." appears without waiting for the timeout. If Premiere Pro doesn't pick up the import, the import is canceled ("Premiere Pro didn't pick up this import, so it was canceled."; the old import won't be imported late even if Premiere Pro starts working later). If the plug-in couldn't receive the import because the Documents folder has been moved to another location (such as another drive), "The Premiere Pro plug-in couldn't receive this import." appears along with how to check the location (in File Explorer, right-click Documents and check the Location tab in Properties). In both cases a support ID is shown, so if this keeps happening, contact us and include the ID.</p>
     <figure class="my-4">
       <img src="/assets/img/screenshots/en/premiere-setup.webp" alt="Guidance dialog shown when you press Import into Premiere Pro" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">Premiere Pro integration guidance. The next step shown depends on what is ready</figcaption>

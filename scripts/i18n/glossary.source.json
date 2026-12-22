@@ -2,7 +2,7 @@
 	"desktop_ref": "main",
 	"note": "アプリの用語集 (glossary.json と glossary-chars.json) の写し。glossary.json は各語の note を外した形で写す。sha256 は改行を LF にそろえた内容の値。",
 	"sha256": {
-		"glossary.json": "62c3968529fad158a8bf9c6750a579f4b9b172dfec80a5a172b76c9f716fd83a",
+		"glossary.json": "d9b7d2d2d49b36e114b240f01d3f6f01d8aa4a6b20cb8c19167ecbd8c9c4217b",
 		"glossary-chars.json": "72f3938ebf32bfe18b9240403203d9d1cbf2f1eca2cf4c3c3b4d7d21cb813775"
 	}
 }

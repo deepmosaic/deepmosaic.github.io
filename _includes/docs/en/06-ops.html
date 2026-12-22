@@ -6,7 +6,7 @@ hash:
   uninstall: ace89672cd475884
   usage: 74ceb93e983f5c2b
   spec: 07b3e14544016446
-  trouble: 5d2e6a11f5de689d
+  trouble: 368e191346542a67
   web: 70f28eb8f301c594
   licenses: 80968f0a3bfde9cc
 {%- endcomment -%}
@@ -168,6 +168,11 @@ hash:
       <li>If "Adobe Premiere Pro was not found on this PC." appears: Install Premiere Pro 25.3 or later.</li>
       <li>If "The plug-in doesn't work with your version of Premiere Pro (version)." appears: Update Premiere Pro to 25.3 or later, then try again.</li>
       <li>If "The Creative Cloud component needed for automatic installation was not found" appears: Install or update the Creative Cloud desktop app and sign in to it, or install the plug-in manually from "Open plug-in folder".</li>
+      <li>If "The plug-in couldn't be installed (it isn't in the Creative Cloud plug-in list)." appears: Run "Import into Premiere Pro" again. If it fails twice in a row for the same reason, steps to restart Creative Cloud, restart your PC, and install the plug-in manually are shown in order (<a href="#premiere">Premiere Pro integration</a>).</li>
+      <li>If "We couldn't confirm that the plug-in is turned on." appears: Open Creative Cloud, check that the plug-in is turned on in Manage plugins, then try again. If it fails twice in a row for the same reason, the same steps as above are shown.</li>
+      <li>If a manual installation of the plug-in stops with error code 1002: Double-click the file (.ccx) again and choose Yes on the Windows confirmation screen (User Account Control). If you are asked for an administrator password, ask this PC's administrator to enter it.</li>
+      <li>If "The Premiere Pro plug-in couldn't receive this import." appears: If the Documents folder has been moved to another location (such as another drive), the plug-in can't receive the import. In File Explorer, right-click Documents and check the location on the Location tab in Properties. If this doesn't help, contact us and include the ID shown.</li>
+      <li>If "The original video couldn't be found, so sending to Premiere Pro was stopped." appears: Check that the original video hasn't been moved, deleted, or had its name changed, then send it again. You can also create a video with the mosaic applied by exporting it from this app.</li>
       <li>If sending ends in "Timed out": Check that Premiere Pro has been started and the Deepmosaic plug-in (0.1.30 or later) is installed, restart Premiere Pro, and then try again.</li>
       <li>If "The plug-in can't be replaced while Premiere Pro is running." appears: Save your work, close Premiere Pro, and then run "Import into Premiere Pro" again. The plug-in is updated, and then Premiere Pro is started and the data is sent.</li>
       <li>If "Premiere Pro is running, so the plug-in will load after it restarts." appears: Restart Premiere Pro, and then run "Import into Premiere Pro" again.</li>
