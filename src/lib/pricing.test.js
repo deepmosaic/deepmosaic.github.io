@@ -47,6 +47,9 @@ const PRO = { ...byCode('pro'), price: TEST_PRICE.pro };
 const ENT = { ...byCode('enterprise'), price: TEST_PRICE.enterprise };
 /** 計算の規則を確かめる有料プランの並び (plans.yml の順) */
 const paidPriced = [byCode('light'), PRO, ENT];
+// 本数を積む仕組み (max_contracts ≥ 2) を確かめる架空のプラン。今のカタログは HOBBY・Pro とも 1 本だけ (T-3751)。
+const MULTI = { ...PRO, code: 'multi_x2', max_contracts: 2 };
+const multiPriced = [byCode('light'), MULTI, ENT];
 
 test('plans.yml から 4 プランが読める', () => {
   assert.deepEqual(
@@ -137,15 +140,18 @@ test('込み時間を超えたら契約を積む。上限本数でも足りな�
   // 本数を増やしても単価は変わらない (割引なし) ので費用は本数に比例する。
   assert.equal(monthlyCost(byCode('light'), 5), 2980); // 1 本 (上限)
   assert.equal(monthlyCost(byCode('light'), 6), Number.POSITIVE_INFINITY); // 上限超え (同じプランは 1 本まで)
-  assert.equal(monthlyCost(PRO, 20), TEST_PRICE.pro); // 1 本
-  assert.equal(monthlyCost(PRO, 21), TEST_PRICE.pro * 2); // 2 本 (上限)
-  assert.equal(monthlyCost(PRO, 41), Number.POSITIVE_INFINITY); // 上限超え
+  assert.equal(monthlyCost(PRO, 20), TEST_PRICE.pro); // 1 本 (上限)
+  assert.equal(monthlyCost(PRO, 21), Number.POSITIVE_INFINITY); // 上限超え (Pro も 1 本まで、T-3751)
+  // 上限 2 本の架空のプランでは積む
+  assert.equal(monthlyCost(MULTI, 21), TEST_PRICE.pro * 2); // 2 本 (上限)
+  assert.equal(monthlyCost(MULTI, 41), Number.POSITIVE_INFINITY); // 上限超え
 });
 
 test('契約本数の上限はデータから読む (コードに数値を持たない)', () => {
   // _data/plans.yml は料金のカタログの写しで、ずれは scripts/check-plan-catalog.mjs が検知する。
   assert.equal(contractLimit(byCode('light')), 1);
-  assert.equal(contractLimit(byCode('pro')), 2);
+  assert.equal(contractLimit(byCode('pro')), 1);
+  assert.equal(contractLimit(MULTI), 2);
   // 欠落・0・負値は 1 に丸める (0 に倒れると「1 本も契約できない」になる)
   assert.equal(contractLimit({}), 1);
   assert.equal(contractLimit({ max_contracts: 0 }), 1);
@@ -156,8 +162,10 @@ test('必要契約本数は切り上げ、上限を超えたら null', () => {
   assert.equal(contractsNeeded(byCode('light'), 0), 1);
   assert.equal(contractsNeeded(byCode('light'), 5), 1);
   assert.equal(contractsNeeded(byCode('light'), 5.1), null);
-  assert.equal(contractsNeeded(byCode('pro'), 40), 2);
-  assert.equal(contractsNeeded(byCode('pro'), 40.1), null);
+  assert.equal(contractsNeeded(byCode('pro'), 20), 1);
+  assert.equal(contractsNeeded(byCode('pro'), 20.1), null);
+  assert.equal(contractsNeeded(MULTI, 40), 2);
+  assert.equal(contractsNeeded(MULTI, 40.1), null);
 });
 
 test('超過単価は全プランで空で、内訳文に超過が出ない', () => {
@@ -222,11 +230,18 @@ test('Enterprise (アカウント共有型) は月次プランで賄えるうち
   // 仮の単価では Enterprise 1 アカウントが Light×2 / Pro より安いが、Enterprise はお見積りの契約なので、
   // 月次プランで賄えない作業量になったときだけ Enterprise を出す。
   assert.ok(TEST_PRICE.enterprise < byCode('light').price * 2, '前提: 単価だけなら Enterprise が安い');
-  for (const h of [0, 11, 12, 16, 20, 21, 40]) {
+  for (const h of [0, 11, 12, 16, 20]) {
     assert.notEqual(cheapestPlan(paidPriced, h).tier.code, 'enterprise', `${h} 時間で Enterprise が出た`);
   }
-  assert.equal(cheapestPlan(paidPriced, 41).tier.code, 'enterprise');
-  assert.equal(cheapestPlan(paidPriced, 41).cost, TEST_PRICE.enterprise * 3);
+  // 今のカタログでは Pro も 1 本 (20 時間) までなので、21 時間から Enterprise
+  assert.equal(cheapestPlan(paidPriced, 21).tier.code, 'enterprise');
+  assert.equal(cheapestPlan(paidPriced, 21).cost, TEST_PRICE.enterprise * 2);
+  // 上限 2 本の架空のプランがあれば、それで賄えるうちは Enterprise を出さない
+  for (const h of [21, 40]) {
+    assert.notEqual(cheapestPlan(multiPriced, h).tier.code, 'enterprise', `${h} 時間で Enterprise が出た (架空の 2 本)`);
+  }
+  assert.equal(cheapestPlan(multiPriced, 41).tier.code, 'enterprise');
+  assert.equal(cheapestPlan(multiPriced, 41).cost, TEST_PRICE.enterprise * 3);
 });
 
 test('cheapestPlan は候補が無ければ null、アカウント共有型だけならそれを返す', () => {
@@ -271,29 +286,31 @@ test('作業量が増えると HOBBY → Pro → Enterprise に切り替わる (
   assert.equal(cheapestPlan(paidPriced, 5).tier.code, 'light');
   //   6h: HOBBY は 1 本 (5h) までで候補外           → Pro
   assert.equal(cheapestPlan(paidPriced, 6).tier.code, 'pro');
-  //  40h: Pro×2 で賄える (Enterprise は月次プランで賄えないときだけ) → まだ Pro
-  assert.equal(cheapestPlan(paidPriced, 40).tier.code, 'pro');
-  //  41h: Pro は 2 本でも 40h までで候補外           → Enterprise
-  assert.equal(cheapestPlan(paidPriced, 41).tier.code, 'enterprise');
+  //  20h: Pro×1 で賄える (Enterprise は月次プランで賄えないときだけ) → まだ Pro
+  assert.equal(cheapestPlan(paidPriced, 20).tier.code, 'pro');
+  //  21h: Pro も 1 本 (20h) までで候補外 (T-3751)    → Enterprise
+  assert.equal(cheapestPlan(paidPriced, 21).tier.code, 'enterprise');
 });
 
 test('込み時間ちょうどでは本数を増やさない (境界の丸め事故を防ぐ)', () => {
   assert.equal(monthlyCost(byCode('light'), 5), 2980);
   assert.equal(monthlyCost(byCode('light'), 5.000001), Number.POSITIVE_INFINITY);
   assert.equal(monthlyCost(PRO, 20), TEST_PRICE.pro);
-  assert.equal(monthlyCost(PRO, 20.000001), TEST_PRICE.pro * 2);
+  assert.equal(monthlyCost(PRO, 20.000001), Number.POSITIVE_INFINITY);
+  assert.equal(monthlyCost(MULTI, 20), TEST_PRICE.pro);
+  assert.equal(monthlyCost(MULTI, 20.000001), TEST_PRICE.pro * 2);
 });
 
 test('内訳文がプランごとの条件をデータから組み立てる', () => {
   assert.equal(planBreakdown(byCode('pro'), 12), '月 20 時間込み');
   // 1 本で賄える時間数では本数を出さない
   assert.equal(planBreakdown(byCode('light'), 4), '月 5 時間込み');
-  // 複数契約が必要な時間数では本数と合計時間を出す (上限 2 本のプラン)
-  assert.equal(planBreakdown(byCode('pro'), 21), '2 契約（月 40 時間込み）');
-  // Pro の上限 (2 本 = 40 時間) を超える時間数では **そもそも Pro が候補に出ない**。
-  // ここで planBreakdown(pro, 41) を assert すると「賄えないプランの内訳文」を
+  // 複数契約が必要な時間数では本数と合計時間を出す (上限 2 本の架空のプラン)
+  assert.equal(planBreakdown(MULTI, 21), '2 契約（月 40 時間込み）');
+  // Pro の上限 (1 本 = 20 時間、T-3751) を超える時間数では **そもそも Pro が候補に出ない**。
+  // ここで planBreakdown(pro, 21) を assert すると「賄えないプランの内訳文」を
   // 仕様として固定してしまうので、適合プランの選択のほうを固定する
-  assert.equal(cheapestPlan(paidPriced, 41).tier.code, 'enterprise');
+  assert.equal(cheapestPlan(paidPriced, 21).tier.code, 'enterprise');
   // 表示上の呼称は「アカウント」(識別子は seats のまま)
   assert.equal(planBreakdown(byCode('enterprise'), 12), '1 アカウント（20 時間をプール共有）');
   // プールを超えるとアカウント数が増え、内訳もそれに追従する

@@ -235,34 +235,37 @@ test('pricing.js: formatYenFor は ja / en が ¥1,000、zh-tw が 1,000 日圓 
 	assert.equal(formatYenFor(undefined, 2980), formatYen(2980))
 })
 
+// 本数を積む内訳文 (max_contracts ≥ 2) を確かめる架空のプラン。今のカタログは HOBBY・Pro とも 1 本だけ (T-3751)。
+const tierOf = (code) => (code === 'multi_x2' ? { ...byCode('pro'), code: 'multi_x2', max_contracts: 2 } : byCode(code))
+
 test('pricing.js: planBreakdown の言語の引数を省くと今の ja の文字列のまま', () => {
-	for (const [code, h] of [['pro', 12], ['light', 4], ['pro', 21], ['enterprise', 12], ['enterprise', 73], ['free', 1]]) {
-		assert.equal(planBreakdown(byCode(code), h), planBreakdown(byCode(code), h, 'ja'), `${code} ${h}`)
+	for (const [code, h] of [['pro', 12], ['light', 4], ['multi_x2', 21], ['enterprise', 12], ['enterprise', 73], ['free', 1]]) {
+		assert.equal(planBreakdown(tierOf(code), h), planBreakdown(tierOf(code), h, 'ja'), `${code} ${h}`)
 	}
 	assert.equal(planBreakdown(byCode('light'), 4), '月 5 時間込み')
-	assert.equal(planBreakdown(byCode('pro'), 21), '2 契約（月 40 時間込み）')
+	assert.equal(planBreakdown(tierOf('multi_x2'), 21), '2 契約（月 40 時間込み）')
 	assert.equal(planBreakdown(byCode('enterprise'), 12), '1 アカウント（20 時間をプール共有）')
 })
 
 test('pricing.js: planBreakdown の英中は数値が同じで仮名が無く、lintValue を通る', () => {
-	const cases = [['pro', 12], ['light', 4], ['pro', 21], ['enterprise', 12], ['enterprise', 73], ['free', 1]]
+	const cases = [['pro', 12], ['light', 4], ['multi_x2', 21], ['enterprise', 12], ['enterprise', 73], ['free', 1]]
 	const digits = (s) => (s.match(/\d+/g) ?? []).sort()
 	for (const lang of ['en', 'zh-tw']) {
 		for (const [code, h] of cases) {
-			const ja = planBreakdown(byCode(code), h)
-			const s = planBreakdown(byCode(code), h, lang)
+			const ja = planBreakdown(tierOf(code), h)
+			const s = planBreakdown(tierOf(code), h, lang)
 			assert.doesNotMatch(s, KANA, `${lang} ${code} ${h}: ${s}`)
 			assert.deepEqual(digits(s), digits(ja), `${lang} ${code} ${h}: ${s}`)
 			assert.deepEqual(lintValue(lang, s), [], `${lang} ${code} ${h}: ${s}`)
 		}
 	}
 	assert.equal(planBreakdown(byCode('light'), 4, 'en'), '5 hours / month included')
-	assert.equal(planBreakdown(byCode('pro'), 21, 'en'), '2 subscriptions (40 hours / month included)')
+	assert.equal(planBreakdown(tierOf('multi_x2'), 21, 'en'), '2 subscriptions (40 hours / month included)')
 	assert.equal(planBreakdown(byCode('pro'), 12, 'en'), '20 hours / month included')
 	assert.equal(planBreakdown(byCode('enterprise'), 12, 'en'), '1 account (20 hours shared as a pool)')
 	assert.equal(planBreakdown(byCode('enterprise'), 73, 'en'), '4 accounts (80 hours shared as a pool)')
 	assert.equal(planBreakdown(byCode('light'), 4, 'zh-tw'), '每月含 5 小時')
-	assert.equal(planBreakdown(byCode('pro'), 21, 'zh-tw'), '2 份訂閱（每月含 40 小時）')
+	assert.equal(planBreakdown(tierOf('multi_x2'), 21, 'zh-tw'), '2 份訂閱（每月含 40 小時）')
 	assert.equal(planBreakdown(byCode('enterprise'), 12, 'zh-tw'), '1 個帳號（20 小時以額度池共用）')
 })
 
