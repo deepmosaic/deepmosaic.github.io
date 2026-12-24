@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 3d81b1c1b0ca3b8c
+  edit-encode: b29cf1a4a6c5461c
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: d02772487dcd5072
+  premiere: 7b51c02ca377c757
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -62,6 +62,7 @@ hash:
     <p>Areas covered by an <a href="#edit-bbox">exclusion mask</a> get no mosaic and are exported as the original video, and their edges blend in with the edge feather. For a detection box that runs off the edge of the frame, mosaic is applied to the part inside the frame, based on the shape extended beyond the edge of the frame during detection (the shape isn't squashed at the edge).</p>
     <p>"MOV (ProRes 422)" exports in ProRes 422. Its image quality (bitrate) is lower than "MOV (ProRes 422 HQ)", so the files are smaller (roughly 2/3 the size). In earlier versions, choosing "MOV (ProRes 422)" still exported in 422 HQ. If you need the same quality as before, choose "MOV (ProRes 422 HQ)".</p>
     <p>"MOV (DV)" can export only 720×480 (29.97 fps) and 720×576 (25 fps). "MOV (DNxHR …)" and "MOV (CineForm)" can export only videos whose width and height are even numbers, and "MOV (CineForm)" also requires a width that is a multiple of 16 and a height of 32 or more (otherwise, the reason is shown when you start). All of these formats use a MOV container, and the files are dozens of times larger than H.264, so keep an eye on the free space at the save location.</p>
+    <p>If a video contains audio in a format the app can't read (such as Spatial Audio from an iPhone), it's exported using only the audio the app can read. If there is no audio the app can read, the video is exported without audio. If the first audio track is in a format the app can't read, the original audio may be missing when you export a video with timeline edits (such as trims, text, or a watermark). Check the audio after exporting.</p>
     <p>For a video where the mosaic settings change many times, if the app expects that this PC doesn't have enough memory to export it, "This video's format doesn't allow the mosaic to be processed in parts, so exporting needs more memory (about N GB) than this PC has installed (M GB). There isn't enough memory to export it." appears before the export starts, and the video isn't exported. Try lowering the resolution, exporting the video in parts, or exporting on a PC with more memory.</p>
   </div>
 </section>
@@ -168,7 +169,7 @@ hash:
     <ul>
       <li>Adobe Premiere Pro 25.3 or later is installed (with an older version, the plug-in isn't installed and you're asked to update Premiere Pro)</li>
       <li>You're signed in to the Creative Cloud desktop app (required to install the plug-in automatically)</li>
-      <li>Deepmosaic plug-in 0.1.30 or later. If it isn't installed or an older version is installed, it's downloaded and installed automatically when you send ("First-time setup" below). If the plug-in was removed outside the app (for example, in Creative Cloud), it's also reinstalled when you send, as long as Premiere Pro isn't running at that time (if you removed it while Premiere Pro was running and then sent right away, the import may not be picked up and may be canceled. In that case, run "Import into Premiere Pro" again). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
+      <li>Deepmosaic plug-in 0.1.30 or later. If it isn't installed or an older version is installed, it's downloaded and installed automatically when you send ("First-time setup" below). If the plug-in was removed outside the app (for example, in Creative Cloud), it's also reinstalled when you send (even if you removed it while Premiere Pro was running). You don't need to open a panel in Premiere Pro (the plug-in runs when Premiere Pro starts)</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">First-time setup</h3>
     <ol>

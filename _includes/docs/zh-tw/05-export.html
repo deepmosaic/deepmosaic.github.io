@@ -1,11 +1,11 @@
 {%- comment -%}
 source: _includes/docs/05-export.html
 hash:
-  edit-encode: 3d81b1c1b0ca3b8c
+  edit-encode: b29cf1a4a6c5461c
   timecode: f748d055179c7e6f
   encode-progress: be2ae2c1645f7370
   project-io: bdb4091349742833
-  premiere: d02772487dcd5072
+  premiere: 7b51c02ca377c757
   review: ec4663a63313a8de
 {%- endcomment -%}
 <section id="edit-encode" class="scroll-mt-24">
@@ -62,6 +62,7 @@ hash:
     <p>放置<a href="#edit-bbox">排除遮罩</a>的範圍不會套用馬賽克，會以原始影像匯出，邊緣則以邊緣羽化自然融合。跨到畫面邊緣的偵測框，會依偵測時補全到畫面外的形狀，在畫面內的部分套用馬賽克（形狀不會在邊緣被壓扁）。</p>
     <p>「MOV (ProRes 422)」會以 ProRes 422 匯出。畫質（位元速率）比「MOV (ProRes 422 HQ)」低，因此檔案較小（大約為 2/3）。在先前的版本中，即使選擇「MOV (ProRes 422)」，也會以 422 HQ 匯出。需要與以往相同的畫質時，請選擇「MOV (ProRes 422 HQ)」。</p>
     <p>「MOV (DV)」只能匯出 720×480（29.97 fps）與 720×576（25 fps）。「MOV (DNxHR …)」與「MOV (CineForm)」只能匯出寬度與高度皆為偶數的影片，「MOV (CineForm)」還需要寬度為 16 的倍數、高度為 32 以上（不符合時，開始時會顯示原因）。這些格式的容器都是 MOV，檔案大小會是 H.264 的數十倍，請注意儲存位置的可用空間。</p>
+    <p>影片中含有本應用程式無法讀取的音訊格式（例如 iPhone 的空間音訊）時，只會使用可讀取的音訊進行匯出。沒有任何可讀取的音訊時，會以無音訊的方式匯出。第一個音訊為無法讀取的格式時，若影片有時間軸編輯（例如修剪、文字、浮水印），匯出的影片可能不含原始音訊。匯出後請確認音訊。</p>
     <p>在馬賽克設定切換次數較多的影片中，若預估這台電腦的記憶體不足以匯出，會在開始匯出前顯示「此影片的格式無法分段處理馬賽克，因此匯出所需的記憶體（約 N GB）超過此電腦安裝的記憶體（M GB），記憶體不足，無法匯出。」，且不會進行匯出。請嘗試降低解析度、將影片分段匯出，或在記憶體較多的電腦上匯出。</p>
   </div>
 </section>
@@ -168,7 +169,7 @@ hash:
     <ul>
       <li>已安裝 Adobe Premiere Pro 25.3 以上版本（版本較舊時，不會安裝增效模組，而會提示您更新 Premiere Pro）</li>
       <li>已登入 Creative Cloud 桌面應用程式（自動安裝增效模組時需要）</li>
-      <li>Deepmosaic 增效模組 0.1.30 以上版本。尚未安裝或為舊版本時，傳送時會自動下載並安裝（下方的「首次設定」）。若已在應用程式外 (例如 Creative Cloud) 移除增效模組，只要傳送時 Premiere Pro 未在執行，也會重新安裝（若在 Premiere Pro 執行中移除後直接傳送，匯入可能不會被接收而遭取消。此時請再次執行「匯入至 Premiere Pro」）。不需要在 Premiere Pro 中開啟面板（增效模組會在 Premiere Pro 啟動時運作）</li>
+      <li>Deepmosaic 增效模組 0.1.30 以上版本。尚未安裝或為舊版本時，傳送時會自動下載並安裝（下方的「首次設定」）。若已在應用程式外 (例如 Creative Cloud) 移除增效模組，傳送時也會重新安裝（在 Premiere Pro 執行中移除時也一樣）。不需要在 Premiere Pro 中開啟面板（增效模組會在 Premiere Pro 啟動時運作）</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">首次設定</h3>
     <ol>
