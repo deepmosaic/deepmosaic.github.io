@@ -2,7 +2,7 @@
 # tiers は ja の tiers[].code をキーにし、ja の tier が持つ文の欄だけを持つ。
 # 円の記号はデータに書かない (currency_prefix / currency_suffix で付ける)。ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/plans.yml"
-_source_hash: "eaec1589fd53f68f097d7c3e3152e109ba545e5695404eee733d49ee0700398e"
+_source_hash: "9015b3751356f64fd517f373488ef11d939902480403505822e090952a4bd936"
 tax_note: "未稅"
 rollout_note: ""
 currency_prefix: ""
@@ -17,7 +17,7 @@ tiers:
       - "不需登記信用卡"
       - "免費期間結束後，仍可繼續編輯與匯出既有專案"
   light:
-    summary: "適合同人與個人拍攝的創作者。額度依每月 1 至 3 部影片的步調設計。僅限個人訂閱（也可用於商業製作；法人不得訂閱或報銷費用）。"
+    summary: "適合同人與個人拍攝的創作者。額度依每月 1 至 3 部影片的步調設計。僅限個人訂閱。"
     price_unit: "/ 月"
     specs:
       - label: "內含時數"

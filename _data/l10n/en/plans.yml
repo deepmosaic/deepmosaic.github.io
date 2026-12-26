@@ -2,7 +2,7 @@
 # tiers は ja の tiers[].code をキーにし、ja の tier が持つ文の欄だけを持つ。
 # 円の記号はデータに書かない (currency_prefix / currency_suffix で付ける)。ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/plans.yml"
-_source_hash: "eaec1589fd53f68f097d7c3e3152e109ba545e5695404eee733d49ee0700398e"
+_source_hash: "9015b3751356f64fd517f373488ef11d939902480403505822e090952a4bd936"
 tax_note: "excl. tax"
 rollout_note: ""
 currency_prefix: "¥"
@@ -17,7 +17,7 @@ tiers:
       - "No credit card required"
       - "After the free period ends, you can keep editing and exporting existing projects"
   light:
-    summary: "For indie creators and individual videographers. An allowance sized for 1–3 videos a month. For individual subscriptions only (commercial work is fine; companies can't subscribe or reimburse the fee)."
+    summary: "For indie creators and individual videographers. An allowance sized for 1–3 videos a month. For individual subscriptions only."
     price_unit: "/ month"
     specs:
       - label: "Included hours"
