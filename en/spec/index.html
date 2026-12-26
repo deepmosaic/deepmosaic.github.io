@@ -4,7 +4,7 @@ lang: en
 permalink: /en/spec/
 ja_url: /spec/
 source: spec/index.html
-source_hash: "7d62ee660333963a39d49568b222d955f012efdc4b2123cbf37f023ee92845b6"
+source_hash: "29db58573429d01b193e7d92ee5050950288a7470bf2cbe2398c90447a3516f3"
 title: System requirements
 seo_title: "System requirements | Deepmosaic - AI that adds mosaic"
 description: "Deepmosaic system requirements: supported OS, memory, and GPU, processing speed by GPU based on production measurements, and supported load and export formats."
@@ -14,9 +14,7 @@ schemas:
 ---
 
 {%- assign SPEC = site.data.l10n.en.spec -%}
-{%- comment -%}Windows の表の Microsoft Store 版の行 (store_only: true) は distribution.store_enabled が true のときだけ出す (_includes/faq.html と同じ扱い){%- endcomment -%}
 {%- assign SPEC_WIN = SPEC.windows -%}
-{%- unless site.data.site.distribution.store_enabled -%}{%- assign SPEC_WIN = SPEC.windows | where_exp: "r", "r.store_only != true" -%}{%- endunless -%}
 
 {% include header.html %}
 

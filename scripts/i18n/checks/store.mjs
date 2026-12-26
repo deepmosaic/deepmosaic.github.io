@@ -2,9 +2,9 @@
 //
 //   - ダウンロードの導線は Microsoft Store だけ。公式サイトからインストーラを配る導線は持たない。
 //       `_data/site.yml` の `distribution.store_enabled` は true のまま置く (false はダウンロードの導線が無くなるのでエラー 1 件)。
-//   - 切り替えを読むのは次の部品と動作環境の表だけ。ほかのページに条件を書かない。
+//   - 切り替えを読むのは次の部品だけ。ほかのページ (動作環境の表 `spec/index.html` と英中・`llms-full.txt` も) に条件を書かない。
 //       store_enabled: `_includes/store-button.html`・`_includes/docs/store-edition.html`・`_includes/store-subscribe-note.html`・
-//                      `_includes/faq.html`・`_includes/schema/faq.html`・`_includes/legal-distribution.html`、動作環境の表 (`spec/index.html` と英中・`llms-full.txt`)
+//                      `_includes/faq.html`・`_includes/schema/faq.html`・`_includes/legal-distribution.html`
 //   - Store へ向くリンクの href は Microsoft Store のインストーラを直接ダウンロードする URL (`storeBadgeUrl`。部品 `_includes/store-install-url.html` が
 //       `app_store_product_id` から作る。3 言語で同じ)。応答がファイルの保存なので target を付けない (同じタブで開く)。
 //       クエリの無い掲載ページ (`storeListingUrl`) は JSON-LD の `downloadUrl` だけ。
@@ -16,7 +16,8 @@
 //       JSON-LD の `downloadUrl` はクエリの無い掲載ページ。出力のどのファイル (HTML・txt・xml・JSON) にもインストーラの受け口・配布物 (`INSTALLER_MARKS`) が無い。
 //       Store のインストーラの URL (`STORE_INSTALLER_MARK`) は目印の付いた <a> とドロワーの先頭だけ。
 //   - 申し込みのページ (3 言語) の Store 版の文 (目印 `data-store-note`) と FAQ (`store_only: true` の項目、表示と FAQPage の JSON-LD)、
-//       法務文書の配信ストア版の記述 (`LEGAL_STORE_MARKS`)、動作環境の Windows の表の「Microsoft Store 版」の行 (`SPEC_STORE_KEYS`) が出る。
+//       法務文書の配信ストア版の記述 (`LEGAL_STORE_MARKS`) が出る。動作環境の Windows の表には「Microsoft Store 版」の行 (`SPEC_STORE_KEYS`) を出さない
+//       (入手先は Store だけなので、表で Store 版を分けない)。
 //   - check-site からは、置き場所のページがそろった実際のビルドのときだけ検査する (default export の説明)。
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -82,7 +83,7 @@ export const LEGAL_STORE_MARKS = {
 }
 const stripHtmlComments = (html) => html.replace(/<!--[\s\S]*?-->/g, '')
 
-/** 動作環境の Windows の表の Store 版の行の key (ja は `_data/spec.yml`、英中は `_data/l10n/<lang>/spec.yml` と同じ値) */
+/** 動作環境の Windows の表に出さない Store 版の行の key (表の行は `_includes/kv-table.html` の `<div class="kv-key">` で数える) */
 export const SPEC_STORE_KEYS = {
 	ja: 'Microsoft Store 版',
 	en: 'Microsoft Store edition',
@@ -93,16 +94,16 @@ const SPEC_PAGES = Object.fromEntries(Object.entries(LANG_PREFIX).map(([lang, pr
 const LLMS_FULL = 'llms-full.txt'
 const countOf = (text, word) => text.split(word).length - 1
 
-/** 動作環境 (3 言語) に Store 版の行が 1 つずつある */
-function specEnabledErrors(ctx) {
+/** 動作環境 (3 言語) の表に Store 版の行が無い (コメントの中は数えない。ページが無いときは確かめられないのでエラー) */
+function specNoStoreRowErrors(ctx) {
 	const errors = []
 	for (const [lang, rel] of Object.entries(SPEC_PAGES)) {
 		if (!ctx.exists(rel)) {
-			errors.push(`${rel}: ページが無い (Microsoft Store 版の行を確かめられない)`)
+			errors.push(`${rel}: ページが無い (Microsoft Store 版の行が無いことを確かめられない)`)
 			continue
 		}
-		const n = countOf(stripHtmlComments(ctx.read(rel)), SPEC_STORE_KEYS[lang])
-		if (n !== 1) errors.push(`${rel}: 動作環境の Microsoft Store 版の行 (${SPEC_STORE_KEYS[lang]}) が ${n} 個 (1 個のはず)`)
+		const n = countOf(stripHtmlComments(ctx.read(rel)), `<div class="kv-key">${SPEC_STORE_KEYS[lang]}</div>`)
+		if (n !== 0) errors.push(`${rel}: 動作環境に Microsoft Store 版の行 (${SPEC_STORE_KEYS[lang]}) が ${n} 個ある (出さない)`)
 	}
 	return errors
 }
@@ -225,7 +226,7 @@ function storeContentErrors(ctx) {
 			if (!body.includes(mark)) errors.push(`${rel}: 配信ストア版の記述「${mark}」が無い`)
 		}
 	}
-	errors.push(...specEnabledErrors(ctx))
+	errors.push(...specNoStoreRowErrors(ctx))
 	for (const rel of ctx.listHtml()) {
 		if (!SUBSCRIBE_PAGES.includes(rel) && NOTE_RE.test(ctx.read(rel))) errors.push(`${rel}: 申し込みのページでない所に Store 版の文 (data-store-note) がある`)
 	}

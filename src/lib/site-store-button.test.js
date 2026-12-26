@@ -127,6 +127,10 @@ test('切り替えを読むのは部品だけ (ページ・置き場所の部品
 		'_includes/docs/zh-tw/01-intro.html',
 		'_includes/docs/06-ops.html',
 		'_includes/docs/07-team.html',
+		'spec/index.html',
+		'en/spec/index.html',
+		'zh-tw/spec/index.html',
+		'llms-full.txt',
 	]) {
 		assert.doesNotMatch(stripComments(read(rel)), /store_enabled|installer_enabled/, `${rel} が切り替えを直接読んでいる`)
 	}
@@ -134,7 +138,7 @@ test('切り替えを読むのは部品だけ (ページ・置き場所の部品
 	assert.doesNotMatch(read('.github/workflows/jekyll.yml'), /check-store-toggle|download\/latest\/windows/)
 	// 読む所の一覧を検査の先頭のコメントに書く
 	const head = read('scripts/i18n/checks/store.mjs').split('\nimport ')[0]
-	for (const part of ['store-button.html', 'store-subscribe-note.html', 'faq.html', 'legal-distribution.html', 'spec/index.html']) {
+	for (const part of ['store-button.html', 'store-subscribe-note.html', 'faq.html', 'legal-distribution.html']) {
 		assert.ok(head.includes(part), `store.mjs の先頭のコメントに ${part} が無い`)
 	}
 	assert.doesNotMatch(head, /installer_enabled|巻き戻し/)
@@ -370,7 +374,7 @@ function files() {
 	}
 	for (const p of expectedPlacements()) add(p.file, badge(p.id, p.lang, { tracked: p.tracked }))
 	for (const rel of SUBSCRIBE_PAGES) add(rel, subscribeInner())
-	for (const rel of ['spec/index.html', 'en/spec/index.html', 'zh-tw/spec/index.html']) add(rel, `<div class="kv-key">${SPEC_STORE_KEYS[langOfFile(rel)]}</div>`)
+	for (const rel of ['spec/index.html', 'en/spec/index.html', 'zh-tw/spec/index.html']) add(rel, '<div class="kv-key">OS</div>')
 	// 料金のカード (ダウンロードのカードの文字のボタンと Free の帯のバッジ)
 	for (const rel of ['price/index.html', 'en/price/index.html', 'zh-tw/price/index.html']) add(rel, cardButton('light', langOfFile(rel)) + badge('free', langOfFile(rel)))
 	// JSON-LD の downloadUrl
@@ -464,7 +468,7 @@ test('check: 置き場所のバッジの欠け・URL・画像・alt・寸法・�
 		['privacy の文がコメントの中だけ', (f) => ({ ...f, 'company/privacy.html': f['company/privacy.html'].replace('<p>9-2 配信ストア版について</p>', '<!-- 9-2 配信ストア版について -->') }), /company\/privacy\.html.*9-2/],
 		['cookie が無い', (f) => { const g = { ...f }; delete g['company/cookie.html']; return g }, /company\/cookie\.html/],
 		['法務文書に置き場所のバッジ', (f) => ({ ...f, 'company/cookie.html': f['company/cookie.html'] + badge('cta-store', 'ja') }), /company\/cookie\.html.*cta-store/],
-		['動作環境に Store 版の行が無い', (f) => ({ ...f, 'en/spec/index.html': f['en/spec/index.html'].replace(SPEC_STORE_KEYS.en, '') }), /en\/spec\/index\.html.*Microsoft Store edition/],
+		['動作環境に Store 版の行がある', (f) => ({ ...f, 'en/spec/index.html': f['en/spec/index.html'].replace('<div class="kv-key">OS</div>', `<div class="kv-key">OS</div><div class="kv-key">${SPEC_STORE_KEYS.en}</div>`) }), /en\/spec\/index\.html.*Microsoft Store edition/],
 	])
 })
 

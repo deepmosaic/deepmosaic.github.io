@@ -4,12 +4,12 @@
 # 「・推定」「・実測」の中黒 (U+30FB) は仮名の範囲で lang-text に当たるので「，」で区切る。
 # ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/spec.yml"
-_source_hash: "074b402fbcb0ed72afd50328997fdb10e303811c5bcc7b1a5eefc883e8fabadb"
+_source_hash: "26d525ebcd727e3f6285008f9017e67a88883d7a6c7cca6a087f2018163b55bb"
 windows:
   - key: "OS"
     val: "Microsoft Windows 10 / 11（64 位元）"
   - key: "記憶體"
-    val: "8 GB 以上（建議 16 GB）"
+    val: "16 GB（建議 32 GB 以上）"
   - key: "GPU"
     val: "NVIDIA GeForce RTX 3000 系列以上（支援 CUDA）+ 最新驅動程式<br>低於 RTX 3000 系列的 GPU 尚未確認能否運作。沒有 GPU 時也能以 CPU 模式運作，但處理速度會大幅下降。"
   - key: "驅動程式"
@@ -18,9 +18,6 @@ windows:
     val: "初始設定時，AI 模型等資料約需 10 GB"
   - key: "顯示語言"
     val: "日本語 / English / 繁體中文（首次啟動時會依 Windows 的顯示語言選擇，日文、英文、中文以外的語言會使用英文。可隨時在應用程式中切換）"
-  - key: "Microsoft Store 版本"
-    val: "Windows 10 版本 2004 以上。從 Microsoft Store 取得，更新也由 Microsoft Store 提供。"
-    store_only: true
 performance_note: "以下為偵測 1080p、30 fps 的影片時，「所需時間約為影片長度幾倍」的參考值（從偵測開始到完成，包含沿著物體形狀的馬賽克精細化，不含匯出）。「實測」為正式環境 2026 年 10～11 月的中位數，「推估」為依據配合實測值所訂的計算公式與各 GPU 的標稱效能求得的值，約有 ±30% 的誤差。GPU 的數值是登入時（使用高精度模型與馬賽克精細化時）的參考值。2026 年 12 月起馬賽克精細化的處理變得更快，因此有時會比表中的數值更早完成。60 fps 的影片最多約需 2 倍的時間，也會因臉部數量等素材內容而不同。此外，即使使用 GPU，影片的載入、前置處理與分析仍由 CPU 進行，因此處理時間也取決於 CPU 的效能（GPU 等級越高，CPU 的影響越大）。"
 performance:
   - key: "NVIDIA GeForce RTX 5090"

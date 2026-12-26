@@ -211,7 +211,7 @@ const perfPair = (lang, val) => {
 // ---- 読み取りと検査の部品の陽性対照 ----
 
 test('読み取り: ja の 4 ファイルの件数と値 (陽性対照)', () => {
-	assert.equal(ja.spec.windows.length, 7)
+	assert.equal(ja.spec.windows.length, 6)
 	assert.equal(ja.spec.performance.length, 28)
 	assert.equal(ja.spec.performance[0].key, 'NVIDIA GeForce RTX 5090')
 	assert.equal(ja.spec.network.length, 3)

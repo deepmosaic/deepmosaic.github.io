@@ -5,9 +5,7 @@ sitemap: false
 {%- assign E = site.data.entity -%}
 {%- assign U = site.url -%}
 {%- assign SP = site.data.spec -%}
-{%- comment -%}Windows の Microsoft Store 版の行 (store_only: true) は distribution.store_enabled が true のときだけ (/spec/ と同じ){%- endcomment -%}
 {%- assign SP_WIN = SP.windows -%}
-{%- unless site.data.site.distribution.store_enabled -%}{%- assign SP_WIN = SP.windows | where_exp: "r", "r.store_only != true" -%}{%- endunless -%}
 {%- assign D = site.data.disclosure -%}
 {%- assign M = site.data.mosaic -%}
 # {{ E.name }} — 完全版 / Full reference

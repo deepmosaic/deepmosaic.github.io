@@ -4,7 +4,7 @@ lang: zh-tw
 permalink: /zh-tw/spec/
 ja_url: /spec/
 source: spec/index.html
-source_hash: "7d62ee660333963a39d49568b222d955f012efdc4b2123cbf37f023ee92845b6"
+source_hash: "29db58573429d01b193e7d92ee5050950288a7470bf2cbe2398c90447a3516f3"
 title: 系統需求
 seo_title: 系統需求｜Deepmosaic - 加上馬賽克的 AI 軟體
 description: Deepmosaic 的系統需求：支援的作業系統、記憶體與 GPU，依正式環境實測的處理速度參考值，以及支援的載入與匯出格式。
@@ -15,9 +15,7 @@ schemas:
 
 {%- assign ZH = site.data.l10n['zh-tw'] -%}
 {%- assign SPEC = ZH.spec -%}
-{%- comment -%}Windows の表の Microsoft Store 版の行 (store_only: true) は distribution.store_enabled が true のときだけ出す (_includes/faq.html と同じ扱い){%- endcomment -%}
 {%- assign SPEC_WIN = SPEC.windows -%}
-{%- unless site.data.site.distribution.store_enabled -%}{%- assign SPEC_WIN = SPEC.windows | where_exp: "r", "r.store_only != true" -%}{%- endunless -%}
 
 {% include header.html %}
 

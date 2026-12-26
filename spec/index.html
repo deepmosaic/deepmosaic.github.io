@@ -8,9 +8,7 @@ schemas:
 ---
 
 {%- assign SPEC = site.data.spec -%}
-{%- comment -%}Windows の表の Microsoft Store 版の行 (store_only: true) は distribution.store_enabled が true のときだけ出す (_includes/faq.html と同じ扱い){%- endcomment -%}
 {%- assign SPEC_WIN = SPEC.windows -%}
-{%- unless site.data.site.distribution.store_enabled -%}{%- assign SPEC_WIN = SPEC.windows | where_exp: "r", "r.store_only != true" -%}{%- endunless -%}
 
 {% include header.html %}
 

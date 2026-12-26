@@ -120,7 +120,7 @@ confusion_reasons:
 os: "Windows 10, Windows 11"
 category: "MultimediaApplication"
 subcategory: "Video Editing Software"
-software_requirements: "Windows 10 / 11（64 ビット）、メモリ 8GB 以上（16GB 推奨）、NVIDIA GeForce RTX 3000 シリーズ以上を推奨、ストレージ 10GB程度"
+software_requirements: "Windows 10 / 11（64 ビット）、メモリ 16GB（32GB以上推奨）、NVIDIA GeForce RTX 3000 シリーズ以上を推奨、ストレージ 10GB程度"
 # JSON-LD の keywords。**方向を含む語だけ**で構成する (「モザイク編集ソフト」など方向が曖昧な語は入れない)。
 # 検索の語 (男性の顔・女性の顔・既存のモザイクのかけ直し) を含める。除去・モザイク 検出・解除は入れない。
 keywords: "動画 モザイク 自動, 顔 モザイク 自動, 男性の顔 モザイク, 女性の顔 モザイク, 既存のモザイク かけ直し, モザイク 加工 ソフト, モザイク 焼き込み, Adobe Premiere Pro 連携"

@@ -6,7 +6,7 @@
 # one_liner・not_removal_note・definition・can・name_origin はトップ・料金・動作環境にも出るので除去の語を使わない。
 # ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/entity.yml"
-_source_hash: "6205742eeebccf42faaca6055c246cbfc4c39b6a7db2272d08b41ce0100dd296"
+_source_hash: "d6666163c6b62d312956b6b46f1f1d6d19126ad3bac47cca931c6bf04c596893"
 definition: "Deepmosaic is a Windows desktop application in which AI automatically detects targets in a video (body areas, male faces, and female faces) and applies mosaic to those areas. It has no feature for taking off mosaic or restoring the original footage. It finds the position of mosaic already present in the footage and applies mosaic over it again."
 disambiguation: "Deepmosaic is software that applies (adds) mosaic. It cannot remove or undo mosaic, or restore the original footage."
 one_liner: "Deepmosaic is a desktop app for Windows in which AI detects targets in a video and applies mosaic to them."
@@ -30,5 +30,5 @@ oss_distinction: "Deepmosaic is a separate product from \"DeepMosaics\", which i
 confusion_reasons:
   - "Because the product name contains \"mosaic,\" it is easily taken to be the same kind of software as tools with similar names."
   - "In Japanese, the term for \"mosaic processing\" can mean either adding or removing mosaic."
-software_requirements: "Windows 10 / 11 (64-bit), 8 GB or more of memory (16 GB recommended), NVIDIA GeForce RTX 3000 series or higher recommended, about 10 GB of storage"
+software_requirements: "Windows 10 / 11 (64-bit), 16 GB of memory (32 GB or more recommended), NVIDIA GeForce RTX 3000 series or higher recommended, about 10 GB of storage"
 keywords: "automatic video mosaic, automatic face mosaic, mosaic for male faces, mosaic for female faces, re-apply mosaic over existing mosaic, software for adding mosaic, burned-in mosaic, Adobe Premiere Pro integration"
