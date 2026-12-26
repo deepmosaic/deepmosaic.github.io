@@ -4,7 +4,7 @@ lang: zh-tw
 permalink: /zh-tw/spec/
 ja_url: /spec/
 source: spec/index.html
-source_hash: "29db58573429d01b193e7d92ee5050950288a7470bf2cbe2398c90447a3516f3"
+source_hash: "addbd7cc4b8c471b7c11670145a950c3071a78344675648f9558ea6fc0e8a225"
 title: 系統需求
 seo_title: 系統需求｜Deepmosaic - 加上馬賽克的 AI 軟體
 description: Deepmosaic 的系統需求：支援的作業系統、記憶體與 GPU，依正式環境實測的處理速度參考值，以及支援的載入與匯出格式。
@@ -46,7 +46,12 @@ schemas:
         {% include icon.html name="Activity" class="h-5 w-5 shrink-0 text-accent" %}GPU 與處理速度的參考值
       </h2>
       <p class="mb-4 text-[13.5px] leading-[1.9] text-ink-2">{{ SPEC.performance_note }}</p>
-      {% include kv-table.html rows=SPEC.performance label_width="280px" %}
+      <details class="group rounded-[10px] border border-edge bg-panel-2 open:border-accent">
+        <summary class="flex cursor-pointer list-none items-center gap-3 px-[18px] py-4 text-[15px] font-semibold text-ink"><span class="flex-1">查看各 GPU 的處理時間參考</span>{% include icon.html name="ChevronDown" class="h-4.5 w-4.5 shrink-0 text-ink-4 group-open:hidden" %}{% include icon.html name="ChevronUp" class="hidden h-4.5 w-4.5 shrink-0 text-ink-4 group-open:block" %}</summary>
+        <div class="px-[18px] pb-[18px]">
+          {% include kv-table.html rows=SPEC.performance label_width="280px" %}
+        </div>
+      </details>
       <p class="mt-3 text-[12.5px] leading-[1.9] text-ink-4">{{ SPEC.performance_footnote }}</p>
     </div>
 
