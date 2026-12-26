@@ -2,16 +2,16 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: da1b2506b110731b
+  team: 65bd80df9d62f287
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
 <section id="team" class="scroll-mt-24">
   {% include docs-h2.html kicker="Organization" title="Organization management (Enterprise)" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>On the Enterprise plan, multiple accounts in your organization share one contract. Invite and remove members, check the organization code, and check usage for the whole organization from "Organization management" in the app. We send invoices by email (to change the number of accounts or cancel, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>).</p>
-    <p><strong>"Organization" in the profile menu appears only for accounts that have joined an Enterprise organization.</strong> In the profile menu (top right), "Organization" appears in the same place where "Plan subscription and management" appears on the Free plan and paid plans. For pricing and included hours, see the <a href="/en/price/">pricing page</a> (minimum number of accounts: {{ ent.min_seats }}).</p>
-    <p>Select "Organization" to open the "Organization management" dialog, with a list of items on the left. <strong>Admins see 4 items: Permissions / Billing / Invoices / Usage</strong>, and members see 2: Permissions / Usage. The content of the selected item appears on the right. The top left shows "Joined as Admin" or "Joined as Member". If "Organization management isn't available yet" appears, wait a while and open it again.</p><h3 class="mt-6 text-[16px] font-bold text-ink">Permissions (admins and members)</h3>
+    <p>On the Enterprise plan, multiple accounts in your organization share one contract. Invite and remove members and change their permissions, check the organization code, and check usage for the whole organization from "Organization management" in the app. We send invoices by email (to change the number of accounts or cancel, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>).</p>
+    <p><strong>"Organization" in the profile menu appears only for accounts that have joined an Enterprise organization.</strong> In the profile menu (top right), "Organization" appears in the same place where "Plan subscription and management" appears on the Free plan and paid plans. Accounts that have joined an organization don't see "Plan subscription and management" (the organization's admins handle payment in "Billing"). For pricing and included hours, see the <a href="/en/price/">pricing page</a> (minimum number of accounts: {{ ent.min_seats }}).</p>
+    <p>Select "Organization" to open the "Organization management" dialog (its title shows "Organization management — organization name"), with a list of items on the left. <strong>Admins see 4 items: Permissions / Billing / Invoices / Usage</strong>, and members see 2: Permissions / Usage. The content of the selected item appears on the right. The top left shows "Joined as Admin" or "Joined as Member". If "Organization management isn't available yet" appears, wait a while and open it again. Click outside the dialog to close it.</p><h3 class="mt-6 text-[16px] font-bold text-ink">Permissions (admins and members)</h3>
     <p>Organization members have one of two permissions: "Admin" or "Member".</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
@@ -27,29 +27,49 @@ hash:
         <div class="kv-val">The admin who applied for the contract. Shown as "Billing contact" in the list, and can't be removed or changed to a member. When there is only one admin, that admin can't be removed or changed either</div>
       </div>
     </div>
-    <p>The member list shows each member's name (or email address), permission, and <strong>last sign-in</strong> date (if the last sign-in can't be retrieved, the date they joined is shown instead). Above the list, "N / M seats in use" and the number of accounts still available are shown. Change permissions and remove members from each row of the list.</p>
+    <p>At the top of "Permissions", "N / M seats in use" (the number in use / the number in your contract) and "N available" are shown. If the number in use exceeds the number in your contract, "Not enough seats" appears instead of the number available. Below that is the "Members (N)" list, showing each member's name (or email address), permission, and <strong>last sign-in</strong> date ("Last sign-in X"; if the last sign-in can't be retrieved, "Joined X" is shown instead). Change permissions and remove members from each row of the list (see "Changing permissions and removing members" next).</p>
+
+    <h3 class="mt-6 text-[16px] font-bold text-ink">Changing permissions and removing members</h3>
+    <p>Admins can change permissions and remove members at the right end of each row in the member list.</p>
+    <ol>
+      <li><strong>Change a permission</strong>: Select "Admin" or "Member" in the selector at the right end of the row. The change takes effect as soon as you select it, and "Permission changed" appears</li>
+      <li><strong>Remove a member</strong>: Press the trash can button at the right end of the row, and the "Remove this member?" confirmation appears. Press "Remove" to remove the person from the organization, and "Member removed" appears. A removed person can no longer use the organization's allowance, but their account itself remains. Removing a member frees up one account</li>
+    </ol>
+    <p><strong>The row of the "Billing contact" and, when there is only one admin, that admin's row don't show the selector or the trash can button.</strong> To reduce the number of admins, first make someone else an admin. If an operation isn't accepted, "You can't do this because the organization would have no admins." or "The billing contact can't be removed or have their permission changed." appears.</p>
 
     <h3 class="mt-6 text-[16px] font-bold text-ink">Inviting members</h3>
-    <p><strong>Only admins can invite members and resend invitation emails.</strong> With the Member permission, "Permissions" doesn't show the invite section, and a message saying so appears instead. To invite someone new, ask your organization's admin.</p>
+    <p><strong>Only admins can invite members and resend invitation emails.</strong> With the Member permission, "Permissions" doesn't show the invite section, and "Admins can invite members and resend invitation emails." appears instead. To invite someone new, ask your organization's admin.</p>
     <ol>
-      <li>The admin enters the email address of the person to invite and selects the permission (Admin / Member) in "Permissions", then sends the invite</li>
+      <li>In the field at the top of "Permissions", the admin enters the email address of the person to invite (for example, <code>taro@example.com</code>), selects the permission (Member / Admin), and presses "Invite". When the invite is sent, "Sent an invitation email to X" appears</li>
       <li>The person receives an invitation email. When they sign in <strong>with the email address that received the invitation email</strong> (first-time users can also start right away from "Sign in" on the sign-in screen), they are automatically joined to the organization and can start using the app. To use a different email address, use "Joining with an organization code" below</li>
-      <li>Invites that haven't been accepted yet remain in the "Pending invites" list with their expiration date ("Valid until X"). Select "Resend" to send the invitation email again, or "Revoke" to invalidate it</li>
+      <li>Invites that haven't been accepted yet remain in the "Pending invites (N)" list with their expiration date ("Valid until X"). Select "Resend" to send the invitation email again ("Resent the invitation email to X"), or "Revoke" to invalidate it. When you press "Revoke", the "Revoke this invite?" confirmation appears. Press "Revoke" again, and the invite link already sent stops working and one more account becomes available</li>
     </ol>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Each invite also uses one account</div>
-        <div class="kv-val">Accounts are counted as "joined members + pending invites". You can't invite anyone when no accounts are available, so revoke invites you don't need, or contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to add accounts</div>
+        <div class="kv-val">Accounts are counted as "joined members + pending invites". When no accounts are available, "No seats are available. Add seats on the Billing tab to send invites." appears and you can't invite anyone. Revoke invites you don't need, or increase the number of accounts. The screen points you to the Billing tab, but for contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to increase or decrease the number of accounts (organizations that previously subscribed by credit card can do it in "Billing"; see "Billing (contract, number of accounts, organization code)" below)</div>
       </div>
       <div class="kv-row kv-alt">
-        <div class="kv-key">Resend interval</div>
-        <div class="kv-val">You can't resend repeatedly at short intervals. Wait about 1 minute, then try again</div>
+        <div class="kv-key">When a reduction is scheduled</div>
+        <div class="kv-val">For organizations contracted through a quote (bank transfer), while a reduction in the number of accounts is scheduled, "You can't send new invites because a reduction to N seats is scheduled. Cancel the scheduled reduction or add seats." appears and you can't invite anyone. Cancel the scheduled reduction on its line in "Billing" (see "Lines shown for organizations contracted through a quote (bank transfer)" under "Billing (contract, number of accounts, organization code)" below)</div>
       </div>
       <div class="kv-row">
-        <div class="kv-key">Invite expiration</div>
-        <div class="kv-val">Invites past their expiration date remain in the list as expired. Press "Resend" to extend the expiration and invite the same email address again</div>
+        <div class="kv-key">If the email couldn't be sent</div>
+        <div class="kv-val">If the invite was created but the invitation email couldn't be sent, "Invited X (sending the email failed, so share the organization code)" appears. Have the person join with the steps in "Joining with an organization code" below</div>
       </div>
       <div class="kv-row kv-alt">
+        <div class="kv-key">If you can't invite someone</div>
+        <div class="kv-val">For someone who has already joined, "This person is already a member of the organization." appears; for someone with a pending invite, "An invite has already been sent to this person." appears (use "Resend" in the pending invites list); if the email address isn't in a valid form, "Check the email address." appears; and if there aren't enough accounts available, "There are not enough seats. Add seats before sending an invite." appears</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Resend interval</div>
+        <div class="kv-val">You can't resend repeatedly at short intervals. If "Wait 60 seconds before resending the invitation email." appears, wait about 1 minute, then try again</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Invite expiration</div>
+        <div class="kv-val">Invites past their expiration date remain at the end of the list as "Expired". Press "Resend" to extend the expiration and invite the same email address again</div>
+      </div>
+      <div class="kv-row">
         <div class="kv-key">If the email doesn't arrive</div>
         <div class="kv-val">Check your spam folder. If the address is correct, ask your admin to select "Resend". If it still doesn't arrive, you can use "Joining with an organization code" below</div>
       </div>
@@ -60,7 +80,7 @@ hash:
       <li>The person joining selects "Have an organization code? (business)" on the sign-in screen, enters the code in the "Organization code" field and their own email address in the "Email address" field, and then selects "Sign in". When they enter the 6-digit confirmation code from the email and sign in, they're joined to the organization</li>
     </ol>
     <p><strong>The only way to join is the "Organization code" field on the sign-in screen.</strong> You can't join from the menu after signing in. If you're already signed in, sign out first, then enter the code in the "Organization code" field on the sign-in screen and sign in again.</p>
-    <p>Even if the organization code is wrong or there aren't enough accounts, the sign-in itself succeeds; you just aren't added to the organization. If "Organization" doesn't appear in the profile menu, check the code and the number of available accounts with your admin, then sign in again using the steps above. <strong>Anyone who knows the organization code can join. Don't share it with anyone who isn't involved.</strong> An account can belong to only one organization. If you already belong to another organization, "You already belong to another organization." appears and you can't join.</p>
+    <p>Even if the organization code is wrong or there aren't enough accounts, the sign-in itself succeeds; you just aren't added to the organization (the reason you couldn't join is shown; see "If you can't join" below). If "Organization" doesn't appear in the profile menu, check the code and the number of available accounts with your admin, then sign in again using the steps above. <strong>Anyone who knows the organization code can join. Don't share it with anyone who isn't involved.</strong> An account can belong to only one organization. If you already belong to another organization, "You already belong to another organization." appears and you can't join.</p>
 
     <h3 class="mt-6 text-[16px] font-bold text-ink">Joining from the link in the welcome email</h3>
     <p>Starting with 2.13, you can open the app from the link in the welcome email and join. You don't need to type the organization code.</p>
@@ -70,6 +90,32 @@ hash:
       <li>Select "Sign in" and sign in to join the organization</li>
     </ol>
     <p><strong>Admins don't enter an organization code.</strong> When you open the link for admins, no organization code is entered, so just sign in with the email address that received the welcome email. If the app doesn't open, copy the organization code from the page, select "Have an organization code? (business)" on the app's sign-in screen, and paste it into the "Organization code" field.</p>
+
+    <h3 class="mt-6 text-[16px] font-bold text-ink">If you're asked to verify your email address</h3>
+    <p>If an invited person's email address hasn't been verified yet, they can't join the organization even after signing in, and a notice appears at the top of the home screen: "To join the organization, you need to verify your email address. Open the link in the verification email sent to X, then click "I've verified"." (If they have already joined an organization and another invite remains, the notice starts with "To apply the invite, you need to verify your email address.")</p>
+    <ol>
+      <li>Open the link in the verification email you received</li>
+      <li>Press "I've verified" in the notice. When you join the organization, "Joined the organization" appears ("Joined as an admin" if you were invited as an admin). If "It hasn't been verified yet. Open the link in the email, then try again." appears, open the link, then press it again</li>
+      <li>If you can't find the verification email, press "Resend verification email". "Sent a verification email. Check the inbox for X." appears. To send again, wait until the seconds shown on the button ("Resent (N seconds left)") have passed</li>
+    </ol>
+    <p>If "It's verified. Sign out, then sign in again." appears, sign in again to join. If "Couldn't find an organization invite you can join. Check with the person who invited you." appears, the invite has been revoked or has expired. Ask your admin to resend it. You can close the notice with "×" at the right end.</p>
+
+    <h3 class="mt-6 text-[16px] font-bold text-ink">If you can't join</h3>
+    <p>If joining with an organization code fails, after you sign in, the reason appears followed by "To try again, sign out, then enter the organization code from "Have an organization code? (business)" on the sign-in screen."</p>
+    <div class="kv my-3.5" style="--kv-label-w: 200px">
+      <div class="kv-row">
+        <div class="kv-key">Wrong organization code</div>
+        <div class="kv-val">"The organization code is incorrect." appears. Check the organization code with your admin, then sign out and enter it again</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Account limit reached</div>
+        <div class="kv-val">"This organization has reached its seat limit. Contact the admin." appears. Try again after an admin increases the number of accounts or revokes invites that aren't needed</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Already in another organization</div>
+        <div class="kv-val">"You already belong to another organization." appears. An account can belong to only one organization. Ask the admin of your current organization to remove you, then join again, or sign in with a different email address</div>
+      </div>
+    </div>
 
     <h3 class="mt-6 text-[16px] font-bold text-ink">What the Enterprise plan includes</h3>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
@@ -130,14 +176,64 @@ hash:
         <div class="kv-val">If payment remains unconfirmed, <strong>Enterprise features stop for the whole organization</strong> (this applies to all members, not just admins). They resume as soon as we confirm your payment</div>
       </div>
     </div>
-    <p>Organizations that previously subscribed by credit card can change the number of accounts and use the payment portal (change the payment method, view receipts, cancel) from "Billing", and check past charges from "Invoices".</p><h3 class="mt-6 text-[16px] font-bold text-ink">Invoices (past charges)</h3>
+    <p>Organizations that previously subscribed by credit card can change the number of accounts and use the payment portal (change the payment method, view receipts, cancel) from "Billing", and check past charges from "Invoices".</p>
+
+    <h3 class="mt-6 text-[16px] font-bold text-ink">Billing (contract, number of accounts, organization code)</h3>
+    <p><strong>Only admins can open</strong> "Organization management" &gt; "Billing". It has 4 sections, from top to bottom: "Subscription", "Seats", "Organization code", and "Payment".</p>
+    <div class="kv my-3.5" style="--kv-label-w: 200px">
+      <div class="kv-row">
+        <div class="kv-key">Subscription</div>
+        <div class="kv-val">Shows "Status", "Payment method", and "Next renewal". The status is one of "Active", "Confirming payment", "Suspended (payment not confirmed)", "Subscription canceled", or "Quote in progress (before contract)". The payment method is "Invoice (bank transfer)" or "Credit card", and "Not set" appears when the next renewal hasn't been decided</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Notices at the top</div>
+        <div class="kv-val">While payment is being confirmed, "Confirming payment. You can continue to use the service." appears above the sections; while suspended, "Your organization's access is suspended (payment has not been confirmed). …"; and before the contract procedure, "Your organization is at the quote stage (before the contract is completed). …"</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Seats</div>
+        <div class="kv-val">"Detection time per seat: N h / month (shared across the organization)" or "Detection time: unlimited" appears first. Below it, the field for the number of accounts and the number in use are shown (see "To change the number of accounts" below)</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Organization code</div>
+        <div class="kv-val">The organization code is shown and can be copied with the button next to it ("Copied." appears). If the code can't be shown on this screen, "Already issued (the code cannot be viewed on this screen)." appears, and if there is no code yet, "Not issued yet." appears</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Payment</div>
+        <div class="kv-val">For organizations that pay by invoice (bank transfer), a message asks you to contact us to change the payment method or discuss a quote. For organizations that previously subscribed by credit card, the button in this section opens the payment portal (change the payment method, view receipts, cancel)</div>
+      </div>
+    </div>
+    <p><strong>To change the number of accounts</strong>: For contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to increase or decrease the number of accounts, as described in "Changing the number of accounts" above. Organizations that previously subscribed by credit card can change it in "Billing" with the following steps. To keep billing from changing by mistake, the change is made only after you confirm it.</p>
+    <ol>
+      <li>Enter the new number in the "Seats" field. Next to the field, "seats (N in use)" appears, and below it, "Organization's shared allowance after the change: X" and how the change takes effect appear</li>
+      <li>Press "Change seats", and the "Change the number of seats?" confirmation appears. Press "Change" to make the change</li>
+      <li>After the change, "Changed the number of seats to X" appears. Both increases and reductions take effect immediately, and this month's charges are prorated</li>
+    </ol>
+    <div class="kv my-3.5" style="--kv-label-w: 200px">
+      <div class="kv-row">
+        <div class="kv-key">Lower limit and allowed range</div>
+        <div class="kv-val">As "You cannot set it below the number of seats in use." below the field says, you can't go below the number in use. If you enter a number outside the range, "Enter a whole number from N to M." appears and you can't make the change. Remove members or revoke invites you don't need first</div>
+      </div>
+    </div>
+    <p><strong>Lines shown for organizations contracted through a quote (bank transfer)</strong>: The following lines may appear in the "Seats" section. For contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to increase or decrease the number of accounts, as described above.</p>
+    <div class="kv my-3.5" style="--kv-label-w: 200px">
+      <div class="kv-row">
+        <div class="kv-key">When a reduction is scheduled</div>
+        <div class="kv-val">When a reduction in the number of accounts is scheduled, the line "From the next renewal on X, you will have N seats (currently N)" appears in the section. Press "Cancel scheduled reduction" on that line, then press "Cancel reduction" in the "Cancel the scheduled reduction?" confirmation to keep the current number of accounts ("Canceled the scheduled seat reduction")</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Before the contract procedure</div>
+        <div class="kv-val">While the status is "Quote in progress (before contract)", the field isn't shown, and "The quoted number of seats is N. You can change it on this screen once the contract is active." appears</div>
+      </div>
+    </div>
+    <p>The organization code is the key to joining. <strong>Anyone who knows the organization code can join. Don't share it with anyone who isn't involved.</strong></p>
+    <h3 class="mt-6 text-[16px] font-bold text-ink">Invoices (past charges)</h3>
     <p><strong>For contracts paid by bank transfer, we send invoices as PDFs by email.</strong> They don't appear in "Invoices" in the app ("No invoices yet." appears there). The following applies to organizations that previously subscribed by credit card.</p>
     <p>"Organization management" &gt; "Invoices" lists all past charges, newest first. <strong>Only admins can open "Invoices".</strong></p>
-    <p>After payment, it may take a little while for the status to change to "Paid". Select "Refresh" to get the latest status. Bank transfers are reflected after the payment is confirmed.</p>
+    <p>After payment, it may take a little while for the status to change to "Paid". Select "Refresh" to get the latest status ("Last updated X" above the list shows when it was last retrieved). The list is also retrieved again automatically when you return to the app from the payment page, and when payment is confirmed, "Payment confirmed for invoice X" appears. Bank transfers are reflected after the payment is confirmed. If the list can't be retrieved, "Couldn't get the invoices." appears; press "Reload".</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Columns</div>
-        <div class="kv-val">Billing date, invoice number, period (the period covered as stated on the invoice), amount, and status. If the amount paid differs from the amount billed, the amount paid is also shown</div>
+        <div class="kv-val">Billing date, invoice number, period (the period covered as stated on the invoice), amount, and status, with "View" and "PDF" buttons. If the amount paid differs from the amount billed, the amount paid is also shown</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Status</div>
@@ -154,11 +250,33 @@ hash:
     </div><h3 class="mt-6 text-[16px] font-bold text-ink">Usage (pool and breakdown)</h3>
     <p>Enterprise included hours are not allotted to each member individually; they are a <strong>pool shared by the whole organization</strong>.</p>
     <ul>
-      <li><strong>Pool size</strong>: The number of accounts multiplied by the detection time per account. The detection time per account is set in the quote for each contract (standard: {{ ent.included_hours }} hours / month). <strong>Contracts with unlimited detection time</strong> are also available. Admins can check "Detection time per seat: N hours / month (shared across the organization)" or "Detection time: unlimited" in "Billing"</li>
-      <li><strong>Breakdown by member</strong>: A list shows how much each person has used. Because the pool is shared, when one person uses a lot, the time remaining for the other members goes down too</li>
-      <li><strong>Reset date</strong>: The start and end dates of the current period are shown. After the end date, the next period starts and usage returns to 0. <strong>Unused time does not carry over to the next period</strong></li>
+      <li><strong>Pool size</strong>: The number of accounts multiplied by the detection time per account. The detection time per account is set in the quote for each contract (standard: {{ ent.included_hours }} hours / month). <strong>Contracts with unlimited detection time</strong> are also available. Admins can check "Detection time per seat: N h / month (shared across the organization)" or "Detection time: unlimited" in "Billing"</li>
+      <li><strong>Breakdown by member</strong>: "By member" lists how much each person has used (your own row is marked "You"). Because the pool is shared, when one person uses a lot, the time remaining for the other members goes down too</li>
+      <li><strong>Reset date</strong>: The start and end dates of the current period and "Resets on X" are shown. After the end date, the next period starts and usage returns to 0. <strong>Unused time does not carry over to the next period</strong></li>
       <li><strong>How it's counted</strong>: The running time of each video whose detection has completed is added. For details, see <a href="#usage">How usage time is measured</a></li>
-      <li><strong>Display</strong>: "Usage" shows the usage time for the current period, the limit, and the time remaining (under 1 hour, down to minutes and seconds). On unlimited contracts, "N used (unlimited)" appears. Before the contract procedure is completed, "This period's allowance has not started yet (before contract)" appears</li>
+      <li><strong>Display</strong>: "Usage this period" in "Usage" shows the usage time for the current period, the limit, and the time remaining ("N% used · X remaining"; under 1 hour, down to minutes and seconds). On unlimited contracts, "N used (unlimited)" appears. Before the contract procedure is completed, "This period's allowance has not started yet (before contract)" appears</li>
     </ul>
-    <p>Both admins and members can check usage.</p></div>
+    <p>Both admins and members can check usage.</p>
+
+    <h3 class="mt-6 text-[16px] font-bold text-ink">What you can't do in the app</h3>
+    <p>The following operations aren't available in the app.</p>
+    <div class="kv my-3.5" style="--kv-label-w: 200px">
+      <div class="kv-row">
+        <div class="kv-key">Creating an organization</div>
+        <div class="kv-val">Organizations are created through a contract based on a quote. Contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> (see "How to sign up" above)</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Switching or leaving organizations</div>
+        <div class="kv-val">An account can belong to only one organization, and there is no way to leave on your own. To leave an organization, ask its admin to remove you. To join a different organization, join with its organization code after you've been removed</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">Single sign-on (SSO)</div>
+        <div class="kv-val">You sign in with a confirmation code sent to your email address. Signing in with your company's accounts isn't supported</div>
+      </div>
+      <div class="kv-row kv-alt">
+        <div class="kv-key">Device management</div>
+        <div class="kv-val">There is no screen for the organization to register or restrict the devices members use. One account can run the app on only one device at a time (see <a href="#license">Sign-in and license</a>)</div>
+      </div>
+    </div>
+    <p>If you have any questions, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> (or our contact form).</p></div>
 </section>
