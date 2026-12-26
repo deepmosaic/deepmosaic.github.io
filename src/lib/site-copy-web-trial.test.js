@@ -4,8 +4,8 @@
 //
 //   - 分数は `_data/site.yml` の `web_app.trial_minutes` が唯一の出所。テンプレートに数字を直書きしない
 //     (Web 版のお試しの上限と同じ値)。
-//   - トップ hero と DL CTA の Web 版への文字のリンクは「ブラウザでお試し →」(分数は DL CTA の説明行で案内する)。
-//   - DL CTA の説明行 (リンクを含まない) に「お試し用（1 本 N 分まで）」。
+//   - トップ hero と DL CTA の Web 版への文字のリンクは「ブラウザでお試し →」。
+//   - DL CTA には Web 版の説明行 (「インストール不要の Web 版…お試し用（1 本 N 分まで）…」) を出さない。Web 版へのリンクはバッジの下の 1 本だけ。
 //   - GA4: `data-dl` が `-webapp` で終わるリンクは `web_app_open`、それ以外は `file_download`
 //     (純関数 `ga4EventNameFor` は attribution.test.js が固定。ここでは main.js の配線を見る)。
 //   - docs/web: リードに「Web 版はお試し用です」、要件表に「動画の長さ」、Desktop 版との違いに「動画の長さ」。
@@ -114,15 +114,13 @@ test('CTA: Web 版へのリンクは「ブラウザでお試し →」で、分�
 	assert.equal(textOf(link.replace(/\{%[\s\S]*?%\}/g, '').replace(/\{\{[^}]*\}\}/g, '')), 'ブラウザでお試し →')
 })
 
-test('CTA: 説明行に「お試し用（1 本 N 分まで）」があり、N は site.yml から読む', () => {
-	// Act
-	const line = cta.match(/<p[^>]*>[^\n]*お試し用（1 本[^\n]*<\/p>/)?.[0]
-
+test('CTA: Web 版の説明行 (「インストール不要の Web 版…お試し用（1 本 N 分まで）…」) を出さない', () => {
 	// Assert
-	assert.ok(line, 'Web 版の説明行が無い')
-	assert.match(line, /お試し用（1 本 \{\{\s*site\.data\.site\.web_app\.trial_minutes\s*\}\} 分まで）/)
-	assert.doesNotMatch(line, HARDCODED_MINUTES)
-	assert.doesNotMatch(line, /<a\b/, '説明行に Web 版へのリンクがある (リンクはバッジの下の 1 つだけ)')
+	assert.doesNotMatch(cta, /インストール不要の Web 版/)
+	assert.doesNotMatch(cta, /お試し用（1 本/)
+	assert.doesNotMatch(cta, /web_app\.trial_minutes/)
+	// Web 版へのリンクはバッジの下の 1 つだけ
+	assert.equal((cta.match(/data-dl="cta-webapp"/g) ?? []).length, 1)
 })
 
 test('Web 版リンクの href に utm を焼き込まない (装飾は実行時)', () => {

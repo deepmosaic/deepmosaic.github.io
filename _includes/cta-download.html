@@ -16,7 +16,7 @@
     </p>
     {%- comment -%}
       ダウンロードの並びはトップの冒頭 (ヒーロー) と同じ形: 中央に大きな Microsoft Store のバッジ、その下に Web 版への文字のリンク。
-      Web 版のリンクと説明の行は _data/site.yml の web_app.enabled が false の間は描画しない。
+      Web 版のリンクは _data/site.yml の web_app.enabled が false の間は描画しない。
       この include はトップ末尾 / /price/ / /spec/ の 3 箇所で展開されるので、ここ 1 箇所で 3 ページに出る。
       `data-dl` は DL ボタンと同じ計測配管 (utm_*/ref の載せ直し + GA4) に乗せる目印 (ヒーローの hero-webapp と別の値)。
     {%- endcomment -%}
@@ -27,8 +27,6 @@
       {%- endif %}
     </div>
     <p class="mt-4 text-[13px] text-ink-4">{% if cd_P %}{{ cd_P.cta_os_line }}{% else %}Windows 10 / 11（64bit）{% endif %}</p>
-    {%- if site.data.site.web_app.enabled %}
-    <p class="mt-2 text-[13px] text-ink-4">{% if cd_P %}{{ cd_P.cta_webapp_line | replace: '%MINUTES%', site.data.site.web_app.trial_minutes }}{% else %}インストール不要の Web 版（Chrome / Edge 対応）もご利用いただけます。お試し用（1 本 {{ site.data.site.web_app.trial_minutes }} 分まで）です。動画はサーバーに送信されず、お使いのブラウザ内で処理します。{% endif %}</p>
-    {%- endif %}<p class="mx-auto mt-1.5 max-w-[560px] text-[12.5px] leading-[1.8] text-ink-4"{% if cd_P %} data-i18n-allow="mosaic_removal"{% endif %}>{% if cd_P %}{{ cd_X.entity.not_removal_note }}{% else %}{{ site.data.entity.not_removal_note }}{% endif %}</p>
+    <p class="mx-auto mt-1.5 max-w-[560px] text-[12.5px] leading-[1.8] text-ink-4"{% if cd_P %} data-i18n-allow="mosaic_removal"{% endif %}>{% if cd_P %}{{ cd_X.entity.not_removal_note }}{% else %}{{ site.data.entity.not_removal_note }}{% endif %}</p>
   </div>
 </section>

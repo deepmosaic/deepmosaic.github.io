@@ -6,7 +6,7 @@
 //   - 並びの <div> の class はヒーローの並びと同じ。中身はバッジ (size="hero") → Web 版への文字のリンクの 2 つだけで、枠つきのボタンを置かない。
 //   - Web 版へのリンクの class・属性・矢印 (読み上げない) はヒーローのリンクと同じ。文は 3 言語ともヒーローと同じ「ブラウザでお試し →」。
 //     計測の目印は cta-webapp (ヒーローの hero-webapp と区別する)。
-//   - Web 版の説明の行 (対応ブラウザ・お試しの上限) はリンクを持たない文として残す。
+//   - Web 版の説明の行 (対応ブラウザ・お試しの上限) は出さない。動作環境の行の直後に not_removal_note の行が続き、空の <p> を残さない。英中の parts.yml に cta_webapp_line を置かない。
 //   - 呼び出し側 (9 ページ) は副ボタンの引数を渡さない。英中の parts.yml の cta_ のキーは全部 include が使う。
 //   - バッジの描いた大きさ (幅ごと) は e2e/store-badge.spec.ts が見る。
 
@@ -104,14 +104,20 @@ test('Web 版へのリンクの英中の文はヒーローの文と同じ', () =
 	}
 })
 
-test('説明の行: 対応ブラウザとお試しの上限の文を残し、リンクを持たない', () => {
-	// Act
-	const line = CTA.match(/<p[^>]*>[^\n]*cta_webapp_line[^\n]*<\/p>/)?.[0]
-
-	// Assert
-	assert.ok(line, 'Web 版の説明の行が無い')
-	assert.doesNotMatch(line, /<a\b/)
-	assert.match(line, /インストール不要の Web 版（Chrome \/ Edge 対応）もご利用いただけます。/)
+test('Web 版の説明の行を出さない (リンクと動作環境の行・not_removal_note の行は残す)', () => {
+	// Assert: 説明の文もキーも include に無い
+	assert.doesNotMatch(CTA, /cta_webapp_line/)
+	assert.doesNotMatch(CTA, /インストール不要の Web 版/)
+	assert.doesNotMatch(CTA, /お試し用（1 本/)
+	// 空の <p> を残さない
+	assert.doesNotMatch(CTA, /<p[^>]*>\s*<\/p>/)
+	// 残す物
+	assert.ok(linkOf(CTA, 'cta-webapp'), 'cta-webapp のリンクが無い')
+	assert.match(CTA, /<p [^\n]*cta_os_line[^\n]*Windows 10 \/ 11（64bit）[^\n]*<\/p>/)
+	assert.match(CTA, /<p [^\n]*not_removal_note[^\n]*<\/p>/)
+	for (const lang of ['en', 'zh-tw']) {
+		assert.ok(!('cta_webapp_line' in parseFlatYaml(read(`_data/l10n/${lang}/parts.yml`))), `${lang}: cta_webapp_line が残っている`)
+	}
 })
 
 test('呼び出し側は副ボタンの引数を渡さず、英中の parts.yml の cta_ のキーは全部 include が使う', () => {
