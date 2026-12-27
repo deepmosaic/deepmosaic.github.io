@@ -5,7 +5,7 @@
 //
 //   - 見える文 (コメントを除く) に古い語・アプリに無いボタン名が残っていない。「サインイン中」「再サインイン」は使わない。
 //   - パスワードに関する案内をサイトに書かない。
-//   - 法務 3 ページ (privacy / cookie / asct) の最終更新日と legal.yml の版を確かめる (版は語の言い換えでは動かさない)。
+//   - 法務のページ (privacy / cookie / asct / terms / eula) の最終更新日と legal.yml の版を確かめる (版は語の言い換えでは動かさない)。
 //   - 英中のページはボタン名の引用だけを新しい名前の訳にする。
 //
 // 読み取りはこのファイル内で完結させる (site-copy-sign-in-docs.test.js と同じ流儀)。_site は読まない。
@@ -159,8 +159,8 @@ test('パスワードに関する案内をサイトに書かない', () => {
 	assert.ok(targets[0][1].includes('パスワードは要りません'), '陽性対照: #license に「パスワードは要りません」が無い')
 })
 
-test('法務: privacy / cookie / asct は最終更新日 2026-11-23、legal.yml の版と eula は据え置き (terms はサイトの掲載だけで 2026-12-11)', () => {
-	assert.ok(read('company/privacy.html').includes('最終更新日: 2026-11-23（制定: 2019-06-01）'))
+test('法務: cookie / asct は最終更新日 2026-11-23、legal.yml の版と eula は据え置き (terms と privacy はサイトの掲載だけで 2026-12-11・2026-12-27)', () => {
+	assert.ok(read('company/privacy.html').includes('最終更新日: 2026-12-27（制定: 2019-06-01）'))
 	assert.ok(read('company/cookie.html').includes('最終更新日: 2026-11-23'))
 	assert.ok(read('company/asct.html').includes('最終更新日: 2026-11-23'))
 	assert.match(read('_data/legal.yml'), /version: "2026-11-08"/)
