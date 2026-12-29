@@ -1,24 +1,24 @@
 {
   "desktop_ref": {
     "branch": null,
-    "commit": "aab18fd2897735f32e8bffd55cb4ad9dae9124ee"
+    "commit": "9566e0325b038dfa38ab45b200382265fec7d17d"
   },
   "tool": {
     "path": "scripts/build-local-api-docs.mjs",
     "args": [
       "--without-guide"
     ],
-    "sha256": "0909b05e252252d39394bc4a41dffe96097c54721aa3a4df1cf459160d823737"
+    "sha256": "4d5cb2c6e0d731b26aa596ea48431a2febc41f93a8278e0222804b46085e25a9"
   },
   "generator_version": "2.88.0",
   "openapi": {
     "path": "docs/local-api/openapi.json",
-    "sha256": "9b60fc213a104ecb1533f27f04a8beff265f79f2ec315af200e6a58fdae63b3f",
+    "sha256": "c23766f9f128b6fbfd1ca0a28301bb1cd499c190f6f7834a230e146040d6cef6",
     "info_version": "1.0.0"
   },
   "template": {
     "path": "docs/local-api/docs-template.hbs",
-    "sha256": "7f2e25f7562b9b7616a4967aa2190f98e3686fa4ba7cce17448820821eccb854"
+    "sha256": "f2be5757c90958c60ed448108a6b2e2f6e550928e6819ffba8adc638cb3fee0c"
   },
   "options": {
     "path": "docs/local-api/redoc-options.json",
@@ -26,7 +26,7 @@
   },
   "output": {
     "path": "docs/api/reference/index.html",
-    "sha256": "2527a07b226d151ed00333b72109e457d8f8327d7b4dabc2af8ce87d32e162b1"
+    "sha256": "68d62d6a5f0a4fa962d57005562538f8cfc3214073764be2597de7a6bbeefa8d"
   },
   "guides": [
     {

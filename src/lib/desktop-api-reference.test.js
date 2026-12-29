@@ -891,9 +891,9 @@ test('R4 案内の写し: 記録の行が決めた置き場と同じで、sha256
 	assert.deepEqual(guides, expected)
 })
 
-test('R6 CSP: meta は 1 つで、ハッシュは写しの inline のスクリプト 2 つと過不足なく一致する', () => {
+test('R6 CSP: meta は 1 つで、ハッシュは写しの inline のスクリプト 3 つと過不足なく一致する', () => {
 	const scripts = [...COPY_HTML.matchAll(INLINE)]
-	assert.equal(scripts.length, 2)
+	assert.equal(scripts.length, 3)
 	assert.deepEqual(hashesIn(COPY_HTML), scripts.map(([, , body]) => hashOf(body)).sort())
 })
 
