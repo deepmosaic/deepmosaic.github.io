@@ -453,8 +453,8 @@ function completeSite() {
 	return files
 }
 
-test('checks/complete: 台帳の鍵は 11 本 (アプリの 8 本 + 会社概要 + docs の 2 本) で、join を含む (テストの前提)', () => {
-	assert.equal(LEDGER_KEYS.length, 11)
+test('checks/complete: 台帳の鍵は 12 本 (アプリの 8 本 + 会社概要 + docs の 3 本) で、join を含む (テストの前提)', () => {
+	assert.equal(LEDGER_KEYS.length, 12)
 	assert.ok(LEDGER_KEYS.includes('/join/') && LEDGER_KEYS.includes('/company/about'))
 	assert.ok(LEDGER_KEYS.includes('/docs/') && LEDGER_KEYS.includes('/docs/web/'))
 })

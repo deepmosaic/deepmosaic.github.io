@@ -34,6 +34,18 @@
       "path": "docs/local-api/guide/ja.md",
       "output": "_includes/desktop-api/guide/ja.md",
       "sha256": "d108162ff5047990910f9046fc6d2ade98e4c84685c4dc7a70cd6117720b272a"
+    },
+    {
+      "lang": "en",
+      "path": "docs/local-api/guide/en.md",
+      "output": "_includes/desktop-api/guide/en.md",
+      "sha256": "5c8623a7090cfe75bd804bbc47e0e9d9c6d2674a68faddc35428694fdd04606c"
+    },
+    {
+      "lang": "zh-tw",
+      "path": "docs/local-api/guide/zh-TW.md",
+      "output": "_includes/desktop-api/guide/zh-tw.md",
+      "sha256": "84e514bdcb8f0ccd44f028aa6f0dfe06c174adaf6b4800427cfe4ad3b57a60ec"
     }
   ],
   "check_mode": "output"

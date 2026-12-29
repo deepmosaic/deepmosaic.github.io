@@ -1,6 +1,6 @@
 # 訳のあるページの台帳。鍵は ja のページのパス (page.url。index.html は除いた形)、値は訳のある言語。
 #
-#   - 鍵の 11 本 = アプリの訳のあるサイトのページの一覧 (8 本) + /company/about (会社概要) + docs の 2 本 (/docs/・/docs/web/)。
+#   - 鍵の 12 本 = アプリの訳のあるサイトのページの一覧 (8 本) + /company/about (会社概要) + docs の 3 本 (/docs/・/docs/web/・/docs/api/)。
 #     404 は載せない (noindex。英中の 404 は別に置く)。法務は訳さないので載せない。
 #   - `_layouts/default.html` は、ここに載っているページ (ja・en・zh-tw の 3 版) にだけ hreflang (ja・en・zh-Hant-TW・x-default = en) と
 #     og:locale:alternate を出す。英中のページは front matter の `ja_url` でここの鍵を引く。
@@ -16,3 +16,4 @@
 "/company/about": [en, zh-tw]
 "/docs/": [en, zh-tw]
 "/docs/web/": [en, zh-tw]
+"/docs/api/": [en, zh-tw]

@@ -16,13 +16,43 @@ import { fileURLToPath } from 'node:url'
 import { GUIDE_SECTION_IDS, readGuide, RECORD_REL, TOKEN_VALUE } from '../../scripts/desktop-api/sync-reference.mjs'
 import { makeContext } from '../../scripts/i18n/check-site.mjs'
 import check, { GUIDE_PAGES, guidePageProblems } from '../../scripts/i18n/checks/desktop-api.mjs'
+import { compareStructure } from '../../scripts/i18n/parity.mjs'
 import { findApiNames, findNames, TECH_NAMES } from './name-guard.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const readSource = (rel) => readFileSync(join(ROOT, rel), 'utf8').replaceAll('\r\n', '\n')
 
 const PAGES = [
-	{ lang: 'ja', file: 'docs/api/index.html', guide: '_includes/desktop-api/guide/ja.md', name: 'デスクトップ API' },
+	{
+		lang: 'ja',
+		file: 'docs/api/index.html',
+		guide: '_includes/desktop-api/guide/ja.md',
+		prefix: '',
+		name: 'デスクトップ API',
+		otherProduct: 'API 利用',
+		visibleSample: 'Microsoft Store 版',
+		sinceText: ' 以降の機能です',
+	},
+	{
+		lang: 'en',
+		file: 'en/docs/api/index.html',
+		guide: '_includes/desktop-api/guide/en.md',
+		prefix: '/en',
+		name: 'Desktop API',
+		otherProduct: 'API use',
+		visibleSample: 'Microsoft Store version',
+		sinceText: ' or later.',
+	},
+	{
+		lang: 'zh-tw',
+		file: 'zh-tw/docs/api/index.html',
+		guide: '_includes/desktop-api/guide/zh-tw.md',
+		prefix: '/zh-tw',
+		name: '桌面 API',
+		otherProduct: 'API 使用與系統整合',
+		visibleSample: 'Microsoft Store 版',
+		sinceText: ' 或更新版本的功能',
+	},
 ].map((page) => {
 	const source = readSource(page.file)
 	const [, head, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
@@ -50,8 +80,8 @@ onPages('P1 front matter: 必須の欄が在り、h1 は原稿の題と同じ', 
 	assert.equal(`# ${body.match(/<h1[^>]*>([^<]*)<\/h1>/)[1]}`, text.split('\n')[0])
 })
 
-onPages('P2 呼び分け: 別の製品の呼び名を使わない', ({ source, text }) => {
-	for (const content of [source, text]) assert.ok(!content.includes('API 利用'))
+onPages('P2 呼び分け: 別の製品の呼び名を使わない', ({ source, text, otherProduct }) => {
+	for (const content of [source, text]) assert.ok(!content.toLowerCase().includes(otherProduct.toLowerCase()))
 })
 
 /** 手元の URL の決まりから外れた物の文。 */
@@ -100,20 +130,20 @@ onPages('P5 返さない物: コードの例に、API が返さない項目が�
 
 const hiddenNames = (text) => [...findNames(text, TECH_NAMES), ...findApiNames(text)]
 
-onPages('P6 出さない名前: 写しの全文とページの見える文に無い', ({ body, field, text }) => {
+onPages('P6 出さない名前: 写しの全文とページの見える文に無い', ({ body, field, text, visibleSample }) => {
 	const visible = body.replace(/\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}|<[^>]+>/g, ' ')
-	assert.ok(visible.includes('Microsoft Store 版'), '陽性対照: 見える文が読めている')
+	assert.ok(visible.includes(visibleSample), '陽性対照: 見える文が読めている')
 	for (const content of [text, visible, field('title'), field('seo_title'), field('description')]) {
 		assert.deepEqual(hiddenNames(content), [])
 	}
 	assert.ok(hiddenNames(`${text}\nFFmpeg\n`).includes('FFmpeg'), '陽性対照: 名前を足すと当たる')
 })
 
-onPages('P7 版と URL: ページと写しに直書きせず、データから引く', ({ source, body, text }) => {
+onPages('P7 版と URL: ページと写しに直書きせず、データから引く', ({ source, body, text, sinceText }) => {
 	for (const content of [source, text]) assert.doesNotMatch(content, /\b2\.\d{2}\b/)
 	const used = [...body.matchAll(/\{\{ *(?:API|site\.data\.desktop_api)\.(\w+) *\}\}/g)].map(([, key]) => key)
 	assert.deepEqual([...new Set(used)].sort(), ['base_url', 'min_version', 'reference_path'])
-	assert.match(body, /\.min_version *\}\} 以降の機能です/)
+	assert.ok(body.split(/\.min_version *\}\}/)[1].startsWith(sinceText))
 	assert.ok(!body.includes('127.0.0.1'))
 })
 
@@ -125,11 +155,34 @@ test('P7 データ: 版・URL・仕様書のパスは決めた値', () => {
 	})
 })
 
-onPages('P8 導線: 仕様書と相談のリンク・仕様書の節・本文の部品が在る', ({ body }) => {
+onPages('P8 導線: 仕様書と相談のリンク・仕様書の節・本文の部品が在る', ({ body, prefix }) => {
 	assert.match(body, /<a href="\{\{ *(?:API|site\.data\.desktop_api)\.reference_path *\}\}"/)
-	assert.ok(body.includes('<a href="/enterprise/inquiry/"'))
+	assert.ok(body.includes(`<a href="${prefix}/enterprise/inquiry/"`))
 	assert.ok(body.includes('<section id="reference"'))
 	assert.match(body, /\{% include desktop-api\/guide\.html toc_label="[^"]+" %\}/)
+})
+
+/** 英中の本文に書いたサイトの中へのリンクのうち、同じ言語を向いていない物。 */
+const foreignLinks = (body, prefix) =>
+	[...body.matchAll(/href="(\/[^"]*)"/g)].map(([, href]) => href).filter((href) => !href.startsWith(`${prefix}/`))
+
+onPages('P8 導線: 本文のリンクは同じ言語のページを向く', ({ body, text, prefix }) => {
+	assert.deepEqual(foreignLinks(body, prefix), [])
+	assert.doesNotMatch(text, /\]\(\//)
+	if (prefix) assert.deepEqual(foreignLinks(`${body}<a href="/docs/web/">`, prefix), ['/docs/web/'], '陰性対照')
+})
+
+const [JA, ...TRANSLATED] = PAGES
+for (const { lang, source, field } of TRANSLATED) {
+	test(`P9 訳: front matter の元が ja のページで、構造が ja と同じ (${lang})`, () => {
+		assert.deepEqual(['lang', 'permalink', 'ja_url', 'source'].map(field), [lang, `/${lang}/docs/api/`, '/docs/api/', JA.file])
+		assert.deepEqual(compareStructure(JA.source, source), [])
+	})
+}
+
+onPages('P10 更新日: データ・部品・その言語の写しの更新も、sitemap の更新日に数える', ({ file, guide }) => {
+	const line = readSource('_config.yml').split('\n').find((row) => row.startsWith(`  ${file}: `))
+	assert.equal(line, `  ${file}: [_data/desktop_api.yml, _includes/desktop-api/guide.html, ${guide}]`)
 })
 
 test('P8 部品: 3 言語で使うので仮名と漢字を持たず、節の id は決めた並び', () => {

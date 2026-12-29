@@ -5,7 +5,7 @@
 //
 // ## 何を見るのか
 //
-// 訳の台帳 `_data/i18n_pages.yml` の鍵 (ja のパス 11 本) の英中のページ (`/en` + ja のパス、`/zh-tw` + ja のパス) を、
+// 訳の台帳 `_data/i18n_pages.yml` の鍵 (ja のパス 12 本) の英中のページ (`/en` + ja のパス、`/zh-tw` + ja のパス) を、
 // 2 つの幅 (desktop = 1280×800、mobile = Pixel 7) で開いて、
 //   (1) 横スクロールが無い
 //   (2) ja の対応ページの採取と比べて、はみ出しのエラーが 0 (規則は `src/lib/i18n-overflow.js` の diffOverflow)

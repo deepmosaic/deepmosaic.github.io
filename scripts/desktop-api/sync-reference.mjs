@@ -44,7 +44,11 @@ export const OUT_REL = 'docs/api/reference/index.html'
 export const RECORD_REL = 'scripts/desktop-api/reference.source.json'
 
 // 案内の原稿 (アプリのリポ) と写し (このリポ)。写しの名前はサイトの言語の名前 (page.lang)
-export const GUIDES = [{ lang: 'ja', from: 'docs/local-api/guide/ja.md', to: '_includes/desktop-api/guide/ja.md' }]
+export const GUIDES = [
+	{ lang: 'ja', from: 'docs/local-api/guide/ja.md', to: '_includes/desktop-api/guide/ja.md' },
+	{ lang: 'en', from: 'docs/local-api/guide/en.md', to: '_includes/desktop-api/guide/en.md' },
+	{ lang: 'zh-tw', from: 'docs/local-api/guide/zh-TW.md', to: '_includes/desktop-api/guide/zh-tw.md' },
+]
 // 案内の節の id。原稿の `## ` の順で、_includes/desktop-api/guide.html と同じ。外から指されるので変えない
 export const GUIDE_SECTION_IDS = [
 	'about',

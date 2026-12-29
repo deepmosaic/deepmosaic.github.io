@@ -121,6 +121,8 @@ const API = { words: WORDS.words.map(nameHash), parts: WORDS.parts.map(nameHash)
 const guideText = (ids = GUIDE_SECTION_IDS) =>
 	['# Guide', ...ids.map((id, i) => `## ${i + 1}. ${id}\n\n本文\n\n\`\`\`powershell\n# comment\nGet-Item\n\`\`\``)].join('\n\n') + '\n'
 const GUIDE = guideText()
+// 言語ごとに中身を変える (写しの取り違えを見つけるため)
+const GUIDE_FILES = Object.fromEntries(GUIDES.map(({ lang, from }, i) => [from, i === 0 ? GUIDE : GUIDE.replace('# Guide', `# Guide ${lang}`)]))
 const [{ from: GUIDE_FROM, to: GUIDE_TO }] = GUIDES
 
 const specText = (spec) => `${JSON.stringify(spec, null, 2)}\n`
@@ -131,7 +133,7 @@ const FILES = {
 	[OPTIONS_REL]: '{\n  "hideDownloadButtons": true\n}\n',
 	[INTERNAL_WORDS_REL]: JSON.stringify(WORDS),
 	[REDOCLY_PKG_REL]: '{"version":"2.88.0"}',
-	[GUIDE_FROM]: GUIDE,
+	...GUIDE_FILES,
 	[EXTRA_REL]: 'Plain English text.',
 	[MODE_REL]: 'ok',
 }
@@ -278,7 +280,7 @@ test('G1 アプリのリポのフォルダ・入力・git の commit が無け�
 		fails(join(base, 'missing'), /フォルダがありません/)
 		assert.equal(generateReference({ desktopDir: join(base, 'missing'), outFile: join(base, 'o.html') }).ok, false)
 
-		for (const rel of [TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL, INTERNAL_WORDS_REL, GUIDE_FROM]) {
+		for (const rel of [TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL, INTERNAL_WORDS_REL, ...Object.keys(GUIDE_FILES)]) {
 			rmSync(join(desktop, rel))
 			fails(desktop, new RegExp(rel.replaceAll('.', '\\.')))
 			write(desktop, rel, FILES[rel])
@@ -413,7 +415,11 @@ test('R1 置き場: 公開の URL になるパスと、アプリのリポの中�
 			'node_modules/@redocly/cli/package.json',
 		],
 	)
-	assert.deepEqual(GUIDES, [{ lang: 'ja', from: 'docs/local-api/guide/ja.md', to: '_includes/desktop-api/guide/ja.md' }])
+	assert.deepEqual(GUIDES, [
+		{ lang: 'ja', from: 'docs/local-api/guide/ja.md', to: '_includes/desktop-api/guide/ja.md' },
+		{ lang: 'en', from: 'docs/local-api/guide/en.md', to: '_includes/desktop-api/guide/en.md' },
+		{ lang: 'zh-tw', from: 'docs/local-api/guide/zh-TW.md', to: '_includes/desktop-api/guide/zh-tw.md' },
+	])
 })
 
 test('R1 作って置く: 写しは道具の出力の目次のリンクを直して meta を差し込んだ物で、記録に全部の欄が在る', () => {
@@ -421,7 +427,7 @@ test('R1 作って置く: 写しは道具の出力の目次のリンクを直し
 		synced(target)
 		const copy = readFileSync(join(site, OUT_REL))
 		assert.equal(copy.toString('utf8'), placed(render()))
-		assert.equal(read(site, GUIDE_TO), GUIDE)
+		for (const { from, to } of GUIDES) assert.equal(read(site, to), GUIDE_FILES[from])
 
 		const text = read(site, RECORD_REL)
 		const commit = git(desktop, 'rev-parse', 'HEAD')
@@ -434,7 +440,7 @@ test('R1 作って置く: 写しは道具の出力の目次のリンクを直し
 			template: { path: TEMPLATE_REL, sha256: sha256(TEMPLATE) },
 			options: { path: OPTIONS_REL, sha256: sha256(FILES[OPTIONS_REL]) },
 			output: { path: OUT_REL, sha256: sha256(copy) },
-			guides: [{ lang: 'ja', path: GUIDE_FROM, output: GUIDE_TO, sha256: sha256(GUIDE) }],
+			guides: GUIDES.map(({ lang, from, to }) => ({ lang, path: from, output: to, sha256: sha256(GUIDE_FILES[from]) })),
 			check_mode: 'output',
 		}
 		assert.equal(text, `${JSON.stringify(record, null, 2)}\n`)
@@ -501,13 +507,14 @@ const HOLES = [
 	['案内のトークンの値', 'guide-token', { [GUIDE_FROM]: `${GUIDE}dmd_${'a-_1'.repeat(2)}\n` }],
 	['案内の PC のパス (\\)', 'guide-local-path', { [GUIDE_FROM]: `${GUIDE}${'C:'}\\Users\\x\n` }],
 	['案内の PC のパス (/)', 'guide-local-path', { [GUIDE_FROM]: `${GUIDE}${'d:'}/x\n` }],
+	['最後の言語の案内の出さない名前', 'guide-name', { [GUIDES.at(-1).from]: `${GUIDE}FFmpeg\n` }],
 	...['10.0.0.1', '172.16.0.1', '192.168.0.1'].map((host) => [`案内の社内の宛先 ${host}`, 'guide-private-host', { [GUIDE_FROM]: `${GUIDE}http://${host}/\n` }]),
 ]
 
 test('R2 止める: 穴が 1 つでも在れば、写しも記録も前のまま', () => {
 	withFixture(({ desktop, site, target }) => {
 		write(site, OUT_REL, 'previous copy')
-		write(site, GUIDE_TO, 'previous guide')
+		for (const { to } of GUIDES) write(site, to, 'previous guide')
 		write(site, RECORD_REL, 'previous record')
 		const before = snapshot(site)
 		for (const [name, rule, files] of HOLES) {
@@ -542,7 +549,7 @@ test('R2 文字: UTF-8 として壊れた出力は止め、先頭の BOM は落�
 
 test('R2 CLI: 当たりを 1 行ずつ出して終了コード 1、サイトの写しと記録は変わらない', () => {
 	withFixture(({ desktop, work }) => {
-		const bytes = () => [OUT_REL, GUIDE_TO, RECORD_REL].map((rel) => (existsSync(join(ROOT, rel)) ? sha256(readFileSync(join(ROOT, rel))) : null))
+		const bytes = () => [OUT_REL, ...GUIDES.map(({ to }) => to), RECORD_REL].map((rel) => (existsSync(join(ROOT, rel)) ? sha256(readFileSync(join(ROOT, rel))) : null))
 		const before = bytes()
 		write(desktop, EXTRA_REL, 'あ')
 		const r = runCli(['--from', desktop, '--work-dir', work])
@@ -578,8 +585,10 @@ test('R3 写しか入力のどれが変わっても不合格で、外れた物�
 				[desktop, TEMPLATE_REL, TEMPLATE.replace('Sample API', 'Changed')],
 				[desktop, OPTIONS_REL, '{}\n'],
 				[desktop, REDOCLY_PKG_REL, '{"version":"2.89.0"}'],
-				[site, GUIDE_TO, `${GUIDE} `],
-				[desktop, GUIDE_FROM, `${GUIDE} `],
+				...GUIDES.flatMap(({ from, to }) => [
+					[site, to, `${GUIDE_FILES[from]} `],
+					[desktop, from, `${GUIDE_FILES[from]} `],
+				]),
 			]
 			for (const [root, rel, changed] of cases) {
 				const original = read(root, rel)
@@ -649,7 +658,7 @@ test('R3 案内: 写しが無い・記録に案内の行が無いときも不合
 		rmSync(join(site, GUIDE_TO))
 		assert.deepEqual(checkReference(target).problems, [`${GUIDE_TO} がありません`])
 		write(site, GUIDE_TO, GUIDE)
-		for (const guides of [undefined, [], [{ ...record.guides[0], lang: 'xx' }]]) {
+		for (const guides of [undefined, [], record.guides.slice(0, -1), [{ ...record.guides[0], lang: 'xx' }]]) {
 			write(site, RECORD_REL, JSON.stringify({ ...record, guides }))
 			const { ok, problems } = checkReference(target)
 			assert.equal(ok, false)

@@ -6,6 +6,10 @@
 
 import { visibleTexts, lintText } from '../site-lint.mjs'
 
+/** 英語のデスクトップ API の案内の <code> の中だけで許す、API の値 (つづりは API の仕様のまま) */
+const API_VALUES = { page: 'en/docs/api/index.html', where: 'text <code>', words: ['cancelled'] }
+const isApiValue = (rel, where, word) => rel === API_VALUES.page && where === API_VALUES.where && API_VALUES.words.includes(word)
+
 const LANGS = [
 	{ prefix: 'en/', lang: 'en' },
 	{ prefix: 'zh-tw/', lang: 'zh-tw' },
@@ -19,6 +23,7 @@ export default function check(ctx) {
 			for (const item of visibleTexts(ctx.read(rel))) {
 				const allowRemoval = pageRemoval || item.allowRemoval === true
 				for (const v of lintText(lang, item.text, { allowRemoval })) {
+					if (isApiValue(rel, item.where, v.word)) continue
 					errors.push(`${rel}: ${item.where}: ${v.word} → ${v.use}`)
 				}
 			}

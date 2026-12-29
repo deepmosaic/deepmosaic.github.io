@@ -344,6 +344,15 @@ test('checks/lang-text: 英中のページの違反を「ファイル: 場所: �
 	assert.ok(!errors.some((e) => e.startsWith('index.html') || e.includes('mosaic-removal')), errors.join('\n'))
 })
 
+test('checks/lang-text: API の値のつづりは、英語のデスクトップ API の案内の <code> の中だけで許す', () => {
+	const run = (rel, body) => check({ listHtml: (prefix = '') => [rel].filter((f) => f.startsWith(prefix)), read: () => `<html><body>${body}</body></html>` })
+	const guide = 'en/docs/api/index.html'
+	assert.deepEqual(run(guide, "<p><code>cancelled</code></p><pre><code>'failed', 'cancelled'</code></pre>"), [])
+	assert.equal(run(guide, '<p>The job was cancelled.</p>').length, 1)
+	assert.equal(run(guide, '<p><code>login</code></p>').length, 1)
+	assert.equal(run('en/docs/index.html', '<p><code>cancelled</code></p>').length, 1)
+})
+
 test('checks/lang-text: 英中のページが無ければ 0 件', () => {
 	const ctx = { listHtml: () => [], read: () => '', exists: () => false }
 	assert.deepEqual(check(ctx), [])

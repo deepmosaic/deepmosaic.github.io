@@ -65,7 +65,7 @@ npm run build && bundle exec jekyll build
 | `price/` | 価格ページ |
 | `index.html` / `404.html` | トップページ / 404 |
 | `mosaic-removal.html` | `/mosaic-removal/`。「モザイク除去」誤認の封じ込めページ |
-| `en/` / `zh-tw/` | 英語 / 繁体字中国語のページ (`/en/…`・`/zh-tw/…`。各 12 ファイル (404 と docs の 2 本を含む) を公開。front matter に `lang`・`source`・`source_hash` が必須) |
+| `en/` / `zh-tw/` | 英語 / 繁体字中国語のページ (`/en/…`・`/zh-tw/…`。各 13 ファイル (404 と docs の 3 本を含む) を公開。front matter に `lang`・`source`・`source_hash` が必須) |
 | `scripts/i18n/` | 多言語化の検査の道具 (ja-identity・check-site・parity・source_hash・docs-diff・用語集の写し)。公開しない |
 | `CNAME` | カスタムドメイン |
 | `BingSiteAuth.xml` / `sitemap.xml` / `robots.txt` | SEO |
@@ -75,7 +75,7 @@ npm run build && bundle exec jekyll build
 
 多言語化 (英中のページは公開済み。ヘッダー・フッター・ドロワーの言語の切り替えから行ける。ブラウザの言語による案内・自動のリダイレクト・選んだ言語の記憶は持たない)。**日本語が正本**で、英語と繁体字中国語 (台湾向け) の写しを置く。**ja のページの出力は 1 バイトも変えない** (ja-identity で検査。ja を意図して変える変更では基点を作り直す)。画面の文の規則の正はアプリのリポの文書。
 
-- **URL**: ja は今のまま (`/`・`/price/` …)。英語は `/en/…`、繁体字は `/zh-tw/…`。対象は `/`・`/price/`・`/spec/`・`/subscribe/`・`/mosaic-removal/`・`/contact/`・`/enterprise/inquiry/`・`/join/`・`/company/about`・`/docs/`・`/docs/web/`・`/404.html` (英中の 404 は `/en/404.html`・`/zh-tw/404.html`)。自動のリダイレクトはしない。
+- **URL**: ja は今のまま (`/`・`/price/` …)。英語は `/en/…`、繁体字は `/zh-tw/…`。対象は `/`・`/price/`・`/spec/`・`/subscribe/`・`/mosaic-removal/`・`/contact/`・`/enterprise/inquiry/`・`/join/`・`/company/about`・`/docs/`・`/docs/web/`・`/docs/api/`・`/404.html` (英中の 404 は `/en/404.html`・`/zh-tw/404.html`)。自動のリダイレクトはしない。
 - **対象外 (日本語のページだけ)**: 法務 (`/company/{terms,privacy,cookie,eula,asct}`、`_data/legal.yml`)、`llms.txt` / `llms-full.txt` / `robots.txt`、`feed.xml`。英中のページからこれらへのリンクは日本語のページへ向け、`{% include ja-link.html … %}` で「日本語のページ」の印を付ける。docs は訳があるので、英中のページ (ヘッダー・フッター・本文) からは同じ言語の docs (`/en/docs/…`・`/zh-tw/docs/…`) へ普通のリンクで向ける (`checks/nav.mjs` が ja の `/docs` へのリンクを止める)。
 - **`page.lang`**: ja は `_config.yml` の defaults (`path: ""` の `values` の `lang: ja`) で決まる。**英中のページは front matter に `lang: en` / `lang: zh-tw` を必ず書く**。`scope: { path: "en" }` の defaults は置かない (Jekyll の前方一致で `enterprise/` にも当たる)。英中のページの front matter は `lang`・`permalink` (`/en/` / `/zh-tw/` で始まる)・`ja_url`・`source` (元の ja のファイル)・`source_hash`・`title`・`seo_title`・`description` ほか ja と同じ値。
 - **辞書**: `_data/lang/ja.json` は**変えない**。`_data/lang/{en,zh-tw}.json` は ja.json の全キーの訳 + 英中だけのキー (`url_prefix`・`json_ld_lang` など。ja では nil になるので `| default:` か ja の分岐で今の出力を保つ)。Liquid では `site.data.lang[page.lang]`・`site.data.l10n[page.lang].<name>` (ハイフンがあるので添字で引く)。
@@ -106,7 +106,7 @@ npm run build && bundle exec jekyll build
     英中の docs の骨組み (`en/docs/index.html`・`en/docs/web/index.html`・`zh-tw/…`) は公開していて、台帳に載る (`src/lib/i18n-site-docs-skeleton.test.js`)。目次の訳は `_data/l10n/<lang>/docs_toc.yml` (id と並びは日本語と同じ)。
     **日本語の docs を直したら、英中の訳も同じ変更で直す** (節ごとの hash が合わないと `npm test` が落ちる)。手順: `node scripts/i18n/docs-diff.mjs` で直しが要る節を見る → 英中の同じ節を直す (画面の語はアプリの画面の文のとおり) → `node scripts/i18n/accept-site.mjs <訳の include> --section <節>` → `npm test`・ビルド・`node scripts/check-docs.mjs`・`node scripts/i18n/check-site.mjs _site`。sitemap の lastmod は日本語の docs と英中の docs で別々 (`_config.yml` の `last_modified_at_extra_paths`。日本語の docs は言語のフォルダを除く)。
     訳の中の画面の語は、アプリの画面の文をそのまま使う。英中の docs のページの出力は `checks/pages-docs.mjs` が日本語のページと構造 (id・目次・ページ内リンク・data-dl・画像・kv-row・`<details>`) を比べ、Web 版のリンクの言語・法務のリンクの `ja-link.html`・訳のあるページへのリンクの接頭辞を見る。
-  - `checks/ja-lang.mjs`: `<html lang>` と `og:locale` (ja `ja`/`ja_JP`、en `en`/`en_US`、zh-tw `zh-Hant-TW`/`zh_TW`)。`/docs/api/reference/` だけは `en` (仕様書は英語だけ)。`checks/lang-text.mjs`: 英中のページの見える文に仮名・簡体字・禁止語が無いこと (本体は `scripts/i18n/site-lint.mjs`、用語集の写しを読む)。`checks/store.mjs`: Store のボタンの出し分け (下の項)。
+  - `checks/ja-lang.mjs`: `<html lang>` と `og:locale` (ja `ja`/`ja_JP`、en `en`/`en_US`、zh-tw `zh-Hant-TW`/`zh_TW`)。`/docs/api/reference/` だけは `en` (仕様書は英語だけ)。`checks/lang-text.mjs`: 英中のページの見える文に仮名・簡体字・禁止語が無いこと (本体は `scripts/i18n/site-lint.mjs`、用語集の写しを読む)。英語のデスクトップ API の案内の `<code>` の中だけは、API の値 `cancelled` を通す (つづりは API の仕様のまま。例外を広げない)。`checks/store.mjs`: Store のボタンの出し分け (下の項)。
   - `checks/seo.mjs`: 内部リンクはディレクトリのページなら末尾スラッシュ (`/price/`・`/docs/#plan`)、`/company/*` だけはスラッシュ無し (permalink がスラッシュ無し)。`.html` の URL へリンクしない。`?checkout=` のリンクは `rel="nofollow"`。Organization の `sameAs` の正は `_data/site.yml` の `seo.same_as` で、`twitter:site` のアカウントを含む。
   - sitemap の `<lastmod>` は `_plugins/last_modified_at.rb` (ページのソースの最後のコミットの日時。部品・データに本文を持つページは `_config.yml` の `last_modified_at_extra_paths` に足す。浅いクローンでは出さないので CI の Checkout は `fetch-depth: 0`)。
     - 履歴の最初のコミット (親の無いコミット) しか当たらないページは、控え `_data/lastmod.yml` (ソースのパス → 日時) の日時を使う。控えは `bundle exec ruby scripts/write-lastmod.rb` が今の値で書き直す。回すのは控えを作り直すときだけ (書き直したらコミットする)。普段は回さなくてよく、手で直さない。テストは `src/lib/sitemap-lastmod.test.js` (一時の git リポで jekyll build する。Bundler が無ければ skip)。
@@ -125,7 +125,7 @@ npm run build && bundle exec jekyll build
 - 写しは `docs/api/reference/index.html`、記録 (入力と出力の sha256) は `scripts/desktop-api/reference.source.json`。**どちらも手で直さない。** 文を直すときはアプリのリポの仕様を直してから作り直す。
 - 作る: `node scripts/desktop-api/sync-reference.mjs --from <アプリのリポ> [--work-dir <フォルダ>]`。アプリのリポは切り離された HEAD にする (枝の名前を記録に残さない)。
 - 古さの検査: 同じ命令に `--check`。公開の前に回し、落ちたら作り直す。
-- 案内 (`/docs/api/`) の本文は `_includes/desktop-api/guide/<言語>.md` (アプリのリポの原稿の写し)。**手で直さない。** 原稿を直してから、同じ道具で写しと記録を作り直す。
+- 案内 (`/docs/api/`・`/en/docs/api/`・`/zh-tw/docs/api/`) の本文は `_includes/desktop-api/guide/<言語>.md` (アプリのリポの原稿の写し)。**手で直さない。** 原稿を直してから、同じ道具で写しと記録を作り直す。日本語の `docs/api/index.html` (冒頭と末尾の文) を直したら、英中の 2 枚も同じ変更で直し、`node scripts/i18n/accept-site.mjs en/docs/api/index.html zh-tw/docs/api/index.html` を回す。
 - 案内を描くのは `_includes/desktop-api/guide.html` (文字を持たない。節の id は外から指されるので変えない)。版と URL は `_data/desktop_api.yml` だけに書く。
 - HTML コメントと inline の script の検査 (`checks/public.mjs`・`public-repo.test.js`・`i18n-site-csp.test.js`) は、記録とパス・sha256 が一致する写し 1 本だけを外す。例外を広げない。`_data/csp.yml` に写しのハッシュを足さない。
 - `.gitattributes` の `-text` を外さない (改行が変わると sha256 が合わなくなる)。`src/app.css` の `@source not` も外さない (写しの語が class として拾われる)。

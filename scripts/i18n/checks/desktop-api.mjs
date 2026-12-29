@@ -12,7 +12,11 @@ import { GUIDE_SECTION_IDS, OUT_REL, readGuide, TOKEN_VALUE } from '../../deskto
 import { isVerifiedGeneratedCopy, readCopyRecord } from './public.mjs'
 
 /** 案内のページ (出力) と、描いている原稿の写し (ソース)。 */
-export const GUIDE_PAGES = [{ page: 'docs/api/index.html', guide: '_includes/desktop-api/guide/ja.md' }]
+export const GUIDE_PAGES = [
+	{ page: 'docs/api/index.html', guide: '_includes/desktop-api/guide/ja.md' },
+	{ page: 'en/docs/api/index.html', guide: '_includes/desktop-api/guide/en.md' },
+	{ page: 'zh-tw/docs/api/index.html', guide: '_includes/desktop-api/guide/zh-tw.md' },
+]
 
 const SECTION_IDS = [...GUIDE_SECTION_IDS, 'reference']
 const LEFTOVERS = ['**', '```', '](http', '{{', '{%']
