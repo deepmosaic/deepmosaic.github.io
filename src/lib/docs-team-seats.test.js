@@ -121,3 +121,16 @@ test(`「${SEAT_CHANGE_KEY}」は導入相談への連絡を案内し、アプ�
 	assert.match(text, /導入相談/, `連絡先が書かれていない: ${text}`)
 	assert.doesNotMatch(text, /即時|すぐに|アプリ|「請求」/, `銀行振込の組織でできない約束が残っている: ${text}`)
 })
+
+test('銀行振込の組織は、アプリの画面からアカウント数の変更と予約の取り消しができないと書いてある (3 言語)', () => {
+	const cases = [
+		[TEAM_DOC, /この画面からは変更できません/, /この画面から予約を取り消せません/],
+		[TEAM_DOC.replace(/07-team\.html$/, 'en/07-team.html'), /you can't make the change on this screen/, /you can't cancel the scheduled reduction on this screen/],
+		[TEAM_DOC.replace(/07-team\.html$/, 'zh-tw/07-team.html'), /無法在此畫面變更/, /無法在此畫面取消預約/],
+	]
+	for (const [file, change, cancel] of cases) {
+		const text = textOf(readFileSync(file, 'utf8'))
+		assert.match(text, change, file)
+		assert.match(text, cancel, file)
+	}
+})

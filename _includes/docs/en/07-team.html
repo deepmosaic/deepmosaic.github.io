@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 9410fed8808474d3
+  team: 7598a237d4c3f429
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -51,7 +51,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">When a reduction is scheduled</div>
-        <div class="kv-val">For organizations contracted through a quote (bank transfer), while a reduction in the number of accounts is scheduled, "You can't send new invites because a reduction to N seats is scheduled. Cancel the scheduled reduction or add seats." appears and you can't invite anyone. Cancel the scheduled reduction on its line in "Billing" (see "Lines shown for organizations contracted through a quote (bank transfer)" under "Billing (contract, number of accounts, organization code)" below)</div>
+        <div class="kv-val">For organizations contracted through a quote, while a reduction in the number of accounts is scheduled, "You can't send new invites because a reduction to N seats is scheduled. Cancel the scheduled reduction or add seats." appears and you can't invite anyone. For contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to cancel the scheduled reduction (see "Lines shown for organizations contracted through a quote" under "Billing (contract, number of accounts, organization code)" below)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">If the email couldn't be sent</div>
@@ -183,7 +183,7 @@ hash:
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Subscription</div>
-        <div class="kv-val">Shows "Status", "Payment method", and "Next renewal". The status is one of "Active", "Confirming payment", "Suspended (payment not confirmed)", "Subscription canceled", or "Quote in progress (before contract)". The payment method is "Invoice (bank transfer)" or "Credit card", and "Not set" appears when the next renewal hasn't been decided</div>
+        <div class="kv-val">Shows "Status", "Payment method", and "Next renewal". The status is one of "Active", "Confirming payment", "Suspended (payment not confirmed)", "Subscription canceled", or "Quote in progress (before contract)". The payment method is "Invoice (bank transfer)" or "Credit card", and "Not set" appears when the next renewal hasn't been decided. For contracts paid by bank transfer, you pay by bank transfer against an invoice issued by us, regardless of what this section shows</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Notices at the top</div>
@@ -199,10 +199,10 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Payment</div>
-        <div class="kv-val">For organizations that pay by invoice (bank transfer), a message asks you to contact us to change the payment method or discuss a quote. For organizations that previously subscribed by credit card, the button in this section opens the payment portal (change the payment method, view receipts, cancel)</div>
+        <div class="kv-val">For organizations that pay by invoice (bank transfer), a message asks you to contact us to change the payment method or discuss a quote. For organizations that previously subscribed by credit card, the button in this section opens the payment portal (change the payment method, view receipts, cancel). For contracts paid by bank transfer, you don't use this button even if it appears</div>
       </div>
     </div>
-    <p><strong>To change the number of accounts</strong>: For contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to increase or decrease the number of accounts, as described in "Changing the number of accounts" above. Organizations that previously subscribed by credit card can change it in "Billing" with the following steps. To keep billing from changing by mistake, the change is made only after you confirm it.</p>
+    <p><strong>To change the number of accounts</strong>: For contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to increase or decrease the number of accounts, as described in "Changing the number of accounts" above. The field and button appear, but you can't make the change on this screen ("Couldn't change the number of seats" appears). Organizations that previously subscribed by credit card can change it in "Billing" with the following steps. To keep billing from changing by mistake, the change is made only after you confirm it.</p>
     <ol>
       <li>Enter the new number in the "Seats" field. Next to the field, "seats (N in use)" appears, and below it, "Organization's shared allowance after the change: X" and how the change takes effect appear</li>
       <li>Press "Change seats", and the "Change the number of seats?" confirmation appears. Press "Change" to make the change</li>
@@ -214,11 +214,11 @@ hash:
         <div class="kv-val">As "You cannot set it below the number of seats in use." below the field says, you can't go below the number in use. If you enter a number outside the range, "Enter a whole number from N to M." appears and you can't make the change. Remove members or revoke invites you don't need first</div>
       </div>
     </div>
-    <p><strong>Lines shown for organizations contracted through a quote (bank transfer)</strong>: The following lines may appear in the "Seats" section. For contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to increase or decrease the number of accounts, as described above.</p>
+    <p><strong>Lines shown for organizations contracted through a quote</strong>: The following lines may appear in the "Seats" section. For contracts paid by bank transfer, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to increase or decrease the number of accounts, as described above.</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">When a reduction is scheduled</div>
-        <div class="kv-val">When a reduction in the number of accounts is scheduled, the line "From the next renewal on X, you will have N seats (currently N)" appears in the section. Press "Cancel scheduled reduction" on that line, then press "Cancel reduction" in the "Cancel the scheduled reduction?" confirmation to keep the current number of accounts ("Canceled the scheduled seat reduction")</div>
+        <div class="kv-val">When a reduction in the number of accounts is scheduled, the line "From the next renewal on X, you will have N seats (currently N)" appears in the section. For contracts paid by bank transfer, you can't cancel the scheduled reduction on this screen; contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> to cancel it. Organizations that previously subscribed by credit card can press "Cancel scheduled reduction" on that line, then press "Cancel reduction" in the "Cancel the scheduled reduction?" confirmation to keep the current number of accounts ("Canceled the scheduled seat reduction")</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Before the contract procedure</div>
@@ -227,7 +227,7 @@ hash:
     </div>
     <p>The organization code is the key to joining. <strong>Anyone who knows the organization code can join. Don't share it with anyone who isn't involved.</strong></p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Invoices (past charges)</h3>
-    <p><strong>For contracts paid by bank transfer, we send invoices as PDFs by email.</strong> They don't appear in "Invoices" in the app ("No invoices yet." appears there). The following applies to organizations that previously subscribed by credit card.</p>
+    <p><strong>For contracts paid by bank transfer, we send invoices as PDFs by email.</strong> You can't open them or save the PDFs from "Invoices" in the app (either "No invoices yet." appears there, or only the billing date, invoice number, amount, and status are listed). The following applies to organizations that previously subscribed by credit card.</p>
     <p>"Organization management" &gt; "Invoices" lists all past charges, newest first. <strong>Only admins can open "Invoices".</strong></p>
     <p>After payment, it may take a little while for the status to change to "Paid". Select "Refresh" to get the latest status ("Last updated X" above the list shows when it was last retrieved). The list is also retrieved again automatically when you return to the app from the payment page, and when payment is confirmed, "Payment confirmed for invoice X" appears. Bank transfers are reflected after the payment is confirmed. If the list can't be retrieved, "Couldn't get the invoices." appears; press "Reload".</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
