@@ -3,7 +3,7 @@
 //   node --test src/lib/desktop-api-reference.test.js
 //
 //   - 一時フォルダに、作り物のアプリのリポ (生成の道具・仕様・雛形。git で 1 コミット) と、作り物のサイトの根を作る
-//   - 引数・生成の呼び方・公開の前の検査・語の一覧の比べ・写しと記録・古さの検査・目次のリンクの直し・CSP の meta の差し込みを見る
+//   - 引数・生成の呼び方・公開の前の検査・語の一覧の比べ・仕様書と案内の写しと記録・古さの検査・目次のリンクの直し・CSP の meta の差し込みを見る
 //   - リポに置いた本物の写しと記録、写しに関わるビルド出力の検査 (scripts/i18n/checks/) も見る
 //   - CLI の根は本物のサイトなので、CLI は止まる入力だけで起動する
 
@@ -29,6 +29,8 @@ import { fileURLToPath } from 'node:url'
 import {
 	checkReference,
 	generateReference,
+	GUIDE_SECTION_IDS,
+	GUIDES,
 	injectCsp,
 	INTERNAL_WORDS_REL,
 	namesListProblem,
@@ -115,6 +117,12 @@ const TEMPLATE = `<!DOCTYPE html>
 const WORDS = { words: ['zorp', 'quib lam'], parts: ['frobnix'] }
 const API = { words: WORDS.words.map(nameHash), parts: WORDS.parts.map(nameHash), lengths: [7], ignoreCase: true }
 
+// 作り物の案内の原稿。コードの塊の中の `# ` の行は見出しと数えない
+const guideText = (ids = GUIDE_SECTION_IDS) =>
+	['# Guide', ...ids.map((id, i) => `## ${i + 1}. ${id}\n\n本文\n\n\`\`\`powershell\n# comment\nGet-Item\n\`\`\``)].join('\n\n') + '\n'
+const GUIDE = guideText()
+const [{ from: GUIDE_FROM, to: GUIDE_TO }] = GUIDES
+
 const specText = (spec) => `${JSON.stringify(spec, null, 2)}\n`
 const FILES = {
 	[TOOL_REL]: TOOL,
@@ -123,6 +131,7 @@ const FILES = {
 	[OPTIONS_REL]: '{\n  "hideDownloadButtons": true\n}\n',
 	[INTERNAL_WORDS_REL]: JSON.stringify(WORDS),
 	[REDOCLY_PKG_REL]: '{"version":"2.88.0"}',
+	[GUIDE_FROM]: GUIDE,
 	[EXTRA_REL]: 'Plain English text.',
 	[MODE_REL]: 'ok',
 }
@@ -269,7 +278,7 @@ test('G1 アプリのリポのフォルダ・入力・git の commit が無け�
 		fails(join(base, 'missing'), /フォルダがありません/)
 		assert.equal(generateReference({ desktopDir: join(base, 'missing'), outFile: join(base, 'o.html') }).ok, false)
 
-		for (const rel of [TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL, INTERNAL_WORDS_REL]) {
+		for (const rel of [TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL, INTERNAL_WORDS_REL, GUIDE_FROM]) {
 			rmSync(join(desktop, rel))
 			fails(desktop, new RegExp(rel.replaceAll('.', '\\.')))
 			write(desktop, rel, FILES[rel])
@@ -404,6 +413,7 @@ test('R1 置き場: 公開の URL になるパスと、アプリのリポの中�
 			'node_modules/@redocly/cli/package.json',
 		],
 	)
+	assert.deepEqual(GUIDES, [{ lang: 'ja', from: 'docs/local-api/guide/ja.md', to: '_includes/desktop-api/guide/ja.md' }])
 })
 
 test('R1 作って置く: 写しは道具の出力の目次のリンクを直して meta を差し込んだ物で、記録に全部の欄が在る', () => {
@@ -411,6 +421,7 @@ test('R1 作って置く: 写しは道具の出力の目次のリンクを直し
 		synced(target)
 		const copy = readFileSync(join(site, OUT_REL))
 		assert.equal(copy.toString('utf8'), placed(render()))
+		assert.equal(read(site, GUIDE_TO), GUIDE)
 
 		const text = read(site, RECORD_REL)
 		const commit = git(desktop, 'rev-parse', 'HEAD')
@@ -423,6 +434,7 @@ test('R1 作って置く: 写しは道具の出力の目次のリンクを直し
 			template: { path: TEMPLATE_REL, sha256: sha256(TEMPLATE) },
 			options: { path: OPTIONS_REL, sha256: sha256(FILES[OPTIONS_REL]) },
 			output: { path: OUT_REL, sha256: sha256(copy) },
+			guides: [{ lang: 'ja', path: GUIDE_FROM, output: GUIDE_TO, sha256: sha256(GUIDE) }],
 			check_mode: 'output',
 		}
 		assert.equal(text, `${JSON.stringify(record, null, 2)}\n`)
@@ -476,11 +488,26 @@ const HOLES = [
 		{ [OPENAPI_REL]: specText({ ...SPEC, components: { schemas: { Kind: { properties: { use_quib_lam: { type: 'string' } } } } } }) },
 	],
 	['説明文の漢字', 'spec-cjk',{ [OPENAPI_REL]: specText(withDescription('漢')) }],
+	['案内の CRLF', 'guide-newline', { [GUIDE_FROM]: GUIDE.replace('本文\n', '本文\r\n') }],
+	['案内の Liquid', 'guide-liquid', { [GUIDE_FROM]: `${GUIDE}{{ x }}\n` }],
+	['案内の HTML コメント', 'guide-html', { [GUIDE_FROM]: `${GUIDE}<!-- x -->\n` }],
+	['案内の未記入の印', 'guide-unfinished', { [GUIDE_FROM]: `${GUIDE}（この節は準備中です）\n` }],
+	['案内の内部の文書の名前', 'internal-doc', { [GUIDE_FROM]: `${GUIDE}design.md\n` }],
+	['案内のチケットの番号の形', 'ticket-id', { [GUIDE_FROM]: `${GUIDE}${'T-'}4151\n` }],
+	['案内の節が 10 個', 'guide-sections', { [GUIDE_FROM]: guideText(GUIDE_SECTION_IDS.slice(1)) }],
+	['案内のコードの塊の中の節の見出しの形', 'guide-sections', { [GUIDE_FROM]: GUIDE.replace('# comment', '## comment') }],
+	['案内の出さない名前', 'guide-name', { [GUIDE_FROM]: `${GUIDE}FFmpeg\n` }],
+	['案内の、語の一覧だけに在る名前', 'guide-name', { [GUIDE_FROM]: `${GUIDE}zorp\n` }],
+	['案内のトークンの値', 'guide-token', { [GUIDE_FROM]: `${GUIDE}dmd_${'a-_1'.repeat(2)}\n` }],
+	['案内の PC のパス (\\)', 'guide-local-path', { [GUIDE_FROM]: `${GUIDE}${'C:'}\\Users\\x\n` }],
+	['案内の PC のパス (/)', 'guide-local-path', { [GUIDE_FROM]: `${GUIDE}${'d:'}/x\n` }],
+	...['10.0.0.1', '172.16.0.1', '192.168.0.1'].map((host) => [`案内の社内の宛先 ${host}`, 'guide-private-host', { [GUIDE_FROM]: `${GUIDE}http://${host}/\n` }]),
 ]
 
 test('R2 止める: 穴が 1 つでも在れば、写しも記録も前のまま', () => {
 	withFixture(({ desktop, site, target }) => {
 		write(site, OUT_REL, 'previous copy')
+		write(site, GUIDE_TO, 'previous guide')
 		write(site, RECORD_REL, 'previous record')
 		const before = snapshot(site)
 		for (const [name, rule, files] of HOLES) {
@@ -515,7 +542,7 @@ test('R2 文字: UTF-8 として壊れた出力は止め、先頭の BOM は落�
 
 test('R2 CLI: 当たりを 1 行ずつ出して終了コード 1、サイトの写しと記録は変わらない', () => {
 	withFixture(({ desktop, work }) => {
-		const bytes = () => [OUT_REL, RECORD_REL].map((rel) => (existsSync(join(ROOT, rel)) ? sha256(readFileSync(join(ROOT, rel))) : null))
+		const bytes = () => [OUT_REL, GUIDE_TO, RECORD_REL].map((rel) => (existsSync(join(ROOT, rel)) ? sha256(readFileSync(join(ROOT, rel))) : null))
 		const before = bytes()
 		write(desktop, EXTRA_REL, 'あ')
 		const r = runCli(['--from', desktop, '--work-dir', work])
@@ -551,6 +578,8 @@ test('R3 写しか入力のどれが変わっても不合格で、外れた物�
 				[desktop, TEMPLATE_REL, TEMPLATE.replace('Sample API', 'Changed')],
 				[desktop, OPTIONS_REL, '{}\n'],
 				[desktop, REDOCLY_PKG_REL, '{"version":"2.89.0"}'],
+				[site, GUIDE_TO, `${GUIDE} `],
+				[desktop, GUIDE_FROM, `${GUIDE} `],
 			]
 			for (const [root, rel, changed] of cases) {
 				const original = read(root, rel)
@@ -611,6 +640,21 @@ test('R3 写しか記録が無い・記録が読めない・アプリのリポ�
 		write(site, RECORD_REL, record)
 		rmSync(join(site, OUT_REL))
 		fails(/index\.html がありません/)
+	})
+})
+
+test('R3 案内: 写しが無い・記録に案内の行が無いときも不合格', () => {
+	withFixture(({ site, target }) => {
+		const { record } = synced(target)
+		rmSync(join(site, GUIDE_TO))
+		assert.deepEqual(checkReference(target).problems, [`${GUIDE_TO} がありません`])
+		write(site, GUIDE_TO, GUIDE)
+		for (const guides of [undefined, [], [{ ...record.guides[0], lang: 'xx' }]]) {
+			write(site, RECORD_REL, JSON.stringify({ ...record, guides }))
+			const { ok, problems } = checkReference(target)
+			assert.equal(ok, false)
+			assert.match(problems.join('\n'), /記録 なし/)
+		}
 	})
 })
 
@@ -825,6 +869,17 @@ test('R4 記録と実物: sha256 と置き場が一致し、枝の名前・絶�
 	assert.deepEqual(record.output, { path: OUT_REL, sha256: sha256(COPY) })
 	assert.equal(record.desktop_ref.branch, null)
 	assert.doesNotMatch(text, /[a-z]:[\\/]|"[\\/]|\bT-\d/i)
+})
+
+test('R4 案内の写し: 記録の行が決めた置き場と同じで、sha256 が写しの生のバイトと一致する', () => {
+	const { guides } = JSON.parse(read(ROOT, RECORD_REL))
+	const expected = GUIDES.map(({ lang, from, to }) => ({
+		lang,
+		path: from,
+		output: to,
+		sha256: sha256(readFileSync(join(ROOT, to))),
+	}))
+	assert.deepEqual(guides, expected)
 })
 
 test('R6 CSP: meta は 1 つで、ハッシュは写しの inline のスクリプト 2 つと過不足なく一致する', () => {

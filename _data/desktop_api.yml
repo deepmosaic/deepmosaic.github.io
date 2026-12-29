@@ -1,0 +1,4 @@
+# デスクトップ API の案内 (/docs/api/) の版と URL。書くのはここだけ
+min_version: "2.32"
+base_url: "http://127.0.0.1:33376"
+reference_path: /docs/api/reference/

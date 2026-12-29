@@ -1,0 +1,44 @@
+---
+layout: default
+title: デスクトップ API
+seo_title: デスクトップ API・MCP のはじめかた｜Deepmosaic
+description: 起動中の Deepmosaic を、同じ PC のスクリプトや AI のクライアントから操作するデスクトップ API・MCP の案内。Enterprise プランの組織向けに、準備、トークンの置き場、つなぎ方、検出から書き出しまでの流れ、エラーの見方を説明します。
+schemas:
+  - breadcrumb
+---
+
+{%- assign API = site.data.desktop_api -%}
+
+{% include header.html %}
+
+<section class="pt-16 pb-24">
+  <div class="mx-auto w-[92%] max-w-[880px]">
+    <nav aria-label="パンくず" class="mb-5 text-[13px] text-ink-4">
+      <a href="/" class="hover:text-accent-soft">ホーム</a>
+      <span class="mx-1.5">/</span>
+      <a href="/docs/" class="hover:text-accent-soft">ドキュメント</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-ink-3">デスクトップ API</span>
+    </nav>
+    <h1 class="text-[clamp(26px,4vw,38px)] font-bold tracking-[-0.02em] text-ink">Deepmosaic デスクトップ API のはじめかた</h1>
+    <div class="my-6 rounded-[10px] border border-edge bg-panel-2 px-5 py-4 text-[14.5px] leading-[1.95] text-ink-2">
+      <p>デスクトップ API と MCP は、Microsoft Store 版の Deepmosaic {{ API.min_version }} 以降の機能です。Enterprise プランの組織でだけ使えます。つながるのは同じ PC からだけです。</p>
+      <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+        <a href="{{ API.reference_path }}" class="text-accent-soft hover:underline">仕様書 (英語)</a>
+        <a href="/enterprise/inquiry/" class="text-accent-soft hover:underline">Enterprise 導入について相談する</a>
+      </p>
+    </div>
+
+    {% include desktop-api/guide.html toc_label="目次" %}
+
+    <section id="reference" class="scroll-mt-24">
+      {% include docs-h2.html title="仕様書" %}
+      <div class="rich-prose guide-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
+        <p>すべての操作と項目を載せた<a href="{{ API.reference_path }}">仕様書 (英語)</a>です。</p>
+        <p>お使いの版の仕様書は、API が動いている間、その PC の <code>{{ API.base_url }}/docs</code> で開けます。</p>
+      </div>
+    </section>
+  </div>
+</section>
+
+{% include footer.html %}

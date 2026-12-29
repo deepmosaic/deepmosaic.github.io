@@ -28,5 +28,13 @@
     "path": "docs/api/reference/index.html",
     "sha256": "2527a07b226d151ed00333b72109e457d8f8327d7b4dabc2af8ce87d32e162b1"
   },
+  "guides": [
+    {
+      "lang": "ja",
+      "path": "docs/local-api/guide/ja.md",
+      "output": "_includes/desktop-api/guide/ja.md",
+      "sha256": "d108162ff5047990910f9046fc6d2ade98e4c84685c4dc7a70cd6117720b272a"
+    }
+  ],
   "check_mode": "output"
 }

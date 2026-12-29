@@ -1,0 +1,33 @@
+{%- comment -%}
+デスクトップ API の案内の本文。原稿の写し `desktop-api/guide/<page.lang>.md` を、目次と、節ごとの `<section id>` にして描く。
+`toc_label` は目次の読み上げの名前。節の id は外から指されるので変えない。
+`section_mark` と `line_break` は改行の位置に意味がある (字下げを付けない)。
+
+  {% include desktop-api/guide.html toc_label="目次" %}
+{%- endcomment -%}
+{%- assign guide_file = "desktop-api/guide/" | append: page.lang | append: ".md" -%}
+{%- capture guide %}{% include {{ guide_file }} %}{% endcapture -%}
+{%- capture section_mark %}
+## {% endcapture -%}
+{%- capture line_break %}
+{% endcapture -%}
+{%- assign ids = "about,setup,token-storage,connect,basic-flow,long-jobs,with-people,errors,unattended,data,troubleshooting" | split: "," -%}
+{%- assign parts = guide | split: section_mark -%}
+<nav aria-label="{{ include.toc_label }}" class="mb-4 rounded-[10px] border border-edge bg-panel-2 px-5 py-4">
+  <ul class="flex flex-col gap-1.5 text-[14px]">
+    {%- for id in ids %}
+    <li><a href="#{{ id }}" class="text-accent-soft hover:underline">{{ parts[forloop.index] | split: line_break | first }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+{% for id in ids %}
+{%- assign part = parts[forloop.index] -%}
+{%- assign heading = part | split: line_break | first -%}
+{%- assign heading_size = heading | size -%}
+{%- assign part_size = part | size -%}
+<section id="{{ id }}" class="scroll-mt-24">
+  {% include docs-h2.html title=heading %}
+  <div class="rich-prose guide-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
+{{ part | slice: heading_size, part_size | markdownify | replace: "<h3>", '<h3 class="mt-6 text-[16px] font-bold text-ink">' | replace: "<table>", '<div class="scroll-x"><table>' | replace: "</table>", "</table></div>" | replace: '<a href="https://', '<a target="_blank" rel="noopener noreferrer" href="https://' }}  </div>
+</section>
+{% endfor %}

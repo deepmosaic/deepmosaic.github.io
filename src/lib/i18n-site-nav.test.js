@@ -609,9 +609,9 @@ function jaCssBody(css) {
 }
 const sha256 = (text) => createHash('sha256').update(text).digest('hex')
 
-// 基点の src/app.css の jaCssBody の sha256 (ja の規則。base 層の button の cursor: pointer と、本文の img の規則から Store のバッジを外すこと・バッジのリンクの外側の縁とポインタを載せたときの動き (載せている間の押せる範囲の延長を含む) .store-badge-link を含む)。
+// 基点の src/app.css の jaCssBody の sha256 (ja の規則。base 層の button の cursor: pointer と、本文の img の規則から Store のバッジを外すこと・バッジのリンクの外側の縁とポインタを載せたときの動き (載せている間の押せる範囲の延長を含む) .store-badge-link・デスクトップ API の案内の .guide-prose を含む)。
 // ja の見た目を意図して変えるときは、この値を新しい app.css から取り直す。
-const BASE_JA_CSS_SHA256 = '8b45c66a15e2f24cae5bf03c6190473078985815ef3c9fd56386f09d4a547827'
+const BASE_JA_CSS_SHA256 = '6a9849142b3483927eaa7e8e68ab54de3bbc8384dd8aa9d8655b2584d048bb8f'
 
 test('app.css: 言語の規則を除いた本文は基点と同じ (ja の CSS を変えていない)', () => {
 	const css = read('src/app.css')

@@ -9,6 +9,12 @@ lang: ja
 
 # Build settings
 markdown: kramdown
+# Markdown を通すのはデスクトップ API の案内だけ。原稿の記号とコードを変えず、見出しの自動の id と色付けを付けない
+kramdown:
+  auto_ids: false
+  smart_quotes: apos,apos,quot,quot
+  typographic_symbols: { hellip: "...", mdash: "---", ndash: "--" }
+  syntax_highlighter_opts: { disable: true }
 
 # Plugins
 plugins:
@@ -54,6 +60,7 @@ defaults:
 last_modified_at_extra_paths:
   docs/index.html: [_includes/docs, ":(exclude)_includes/docs/en", ":(exclude)_includes/docs/zh-tw"]
   docs/web/index.html: [_includes/docs/web.html]
+  docs/api/index.html: [_data/desktop_api.yml, _includes/desktop-api/guide.html, _includes/desktop-api/guide/ja.md]
   en/docs/index.html: [_includes/docs/en, _data/l10n/en/docs_toc.yml]
   en/docs/web/index.html: [_includes/docs/en/web.html, _data/l10n/en/docs_toc.yml]
   zh-tw/docs/index.html: [_includes/docs/zh-tw, _data/l10n/zh-tw/docs_toc.yml]

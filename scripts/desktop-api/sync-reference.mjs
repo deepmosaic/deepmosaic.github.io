@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // デスクトップ API の英語の仕様書 (docs/api/reference/index.html) を、アプリのリポの生成の道具で作って置く。
+// 案内の原稿 (GUIDES) も、同じアプリのリポからバイトのまま写す。
 //
 //   node scripts/desktop-api/sync-reference.mjs --from <アプリのリポ> [--work-dir <フォルダ>] [--check-mode output|inputs]
 //   node scripts/desktop-api/sync-reference.mjs --from <アプリのリポ> --check [--work-dir <フォルダ>]
 //
-//   - 作る: 生成 → 公開の前の検査 → 目次のリンクの直し → CSP の meta の差し込み、が全部通ったときだけ、写しと記録 (reference.source.json) を書く
+//   - 作る: 生成 → 公開の前の検査 → 目次のリンクの直し → CSP の meta の差し込みと、案内の原稿の検査が全部通ったときだけ、写しと記録 (reference.source.json) を書く
 //   - --check: 写しと記録が、アプリのリポの今の入力と合うかを見る。サイトの中には何も書かない
 //   - --check-mode: 記録に残す、古さの検査のしかた。output = 作り直した出力のバイトも比べる / inputs = 入力だけを比べる。
 //     --check のときは記録の値を使う
@@ -41,6 +42,23 @@ export const REDOCLY_PKG_REL = 'node_modules/@redocly/cli/package.json'
 // このリポの中のパス
 export const OUT_REL = 'docs/api/reference/index.html'
 export const RECORD_REL = 'scripts/desktop-api/reference.source.json'
+
+// 案内の原稿 (アプリのリポ) と写し (このリポ)。写しの名前はサイトの言語の名前 (page.lang)
+export const GUIDES = [{ lang: 'ja', from: 'docs/local-api/guide/ja.md', to: '_includes/desktop-api/guide/ja.md' }]
+// 案内の節の id。原稿の `## ` の順で、_includes/desktop-api/guide.html と同じ。外から指されるので変えない
+export const GUIDE_SECTION_IDS = [
+	'about',
+	'setup',
+	'token-storage',
+	'connect',
+	'basic-flow',
+	'long-jobs',
+	'with-people',
+	'errors',
+	'unattended',
+	'data',
+	'troubleshooting',
+]
 
 const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CHECK_MODES = ['output', 'inputs']
@@ -231,6 +249,73 @@ export function scanReference({ html, openapi, techNames, apiNames }) {
 	return findings
 }
 
+// ── 案内の原稿 ──────────────────────────────────────────────────────────────
+
+/**
+ * 案内の Markdown を読む。
+ * @param {string} text
+ * @returns {{ headings: string[], subheadings: string[], blocks: string[], headingsInCode: number, tables: number }}
+ *   コードの塊の外の `## ` の見出し・`### ` の見出し・塊の中身・塊の中の行頭の `## ` の数・表の数
+ */
+export function readGuide(text) {
+	const guide = { headings: [], subheadings: [], blocks: [], headingsInCode: 0, tables: 0 }
+	let block = null
+	let inTable = false
+	for (const line of text.split('\n')) {
+		if (/^\s*```/.test(line)) {
+			if (block) guide.blocks.push(block.join('\n'))
+			block = block ? null : []
+			inTable = false
+		} else if (block) {
+			block.push(line)
+			if (line.startsWith('## ')) guide.headingsInCode += 1
+		} else {
+			if (line.startsWith('## ')) guide.headings.push(line.slice(3))
+			if (line.startsWith('### ')) guide.subheadings.push(line.slice(4))
+			const isRow = line.startsWith('|')
+			if (isRow && !inTable) guide.tables += 1
+			inTable = isRow
+		}
+	}
+	return guide
+}
+
+/** トークンの値の形。値は base64url なので、記号の - と _ も含む。 */
+export const TOKEN_VALUE = /dmd_[A-Za-z0-9_-]{8}/
+
+const GUIDE_RULES = [
+	['guide-newline', /\r/g],
+	['guide-liquid', /\{\{|\{%/g],
+	['guide-html', /<!--|<script/gi],
+	['guide-unfinished', /（この節は/g],
+	['internal-doc', /design\.md/g],
+	['ticket-id', /\bT-\d{3,}/g],
+	['guide-token', new RegExp(TOKEN_VALUE, 'g')],
+	['guide-local-path', /(?<![A-Za-z])[A-Za-z]:[\\/]/g],
+	['guide-private-host', /(?<![\d.])(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?![\d.]*\d)/g],
+]
+
+/**
+ * 案内の原稿を公開してよいかの検査。返し方は scanReference と同じ。
+ * @returns {{ rule: string, where: string, excerpt: string }[]}
+ */
+export function scanGuide({ text, where, techNames, apiNames }) {
+	const findings = []
+	const add = (rule, excerpt) => findings.push({ rule, where, excerpt: oneLine(excerpt).slice(0, EXCERPT_MAX) })
+	for (const [rule, pattern] of GUIDE_RULES) {
+		const hits = text.match(pattern)
+		if (hits) add(rule, `${JSON.stringify(hits[0])} (${hits.length} か所)`)
+	}
+	const { headings, headingsInCode } = readGuide(text)
+	if (headings.length !== GUIDE_SECTION_IDS.length) {
+		add('guide-sections', `節が ${headings.length} 個 (正しくは ${GUIDE_SECTION_IDS.length} 個)`)
+	}
+	// 描く部品は、コードの塊の中かを見ずに節を切る
+	if (headingsInCode > 0) add('guide-sections', `コードの塊の中に、行頭が ## の行が ${headingsInCode} 行`)
+	for (const name of new Set([...findNames(text, techNames), ...findApiNames(text, apiNames)])) add('guide-name', name)
+	return findings
+}
+
 // ── 目次のリンク ────────────────────────────────────────────────────────────
 
 /**
@@ -313,7 +398,7 @@ export function generateReference({ desktopDir, outFile }) {
 }
 
 /** UTF-8 として読む。壊れたバイトを黙って置き換えると、スクリプトのハッシュが合わなくなる。 */
-const readHtml = (file) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(readFileSync(file))
+const decodeUtf8 = (bytes) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
 
 /** workDir の下の、呼ぶたびに新しいフォルダに作る。失敗は例外。 */
 function buildHtml(desktopDir, workDir) {
@@ -322,7 +407,7 @@ function buildHtml(desktopDir, workDir) {
 	const outFile = join(mkdtempSync(join(base, 'desktop-api-')), 'reference.html')
 	const made = generateReference({ desktopDir, outFile })
 	if (!made.ok) throw new Error(made.reason)
-	return readHtml(outFile)
+	return decodeUtf8(readFileSync(outFile))
 }
 
 function readInput(desktopDir, rel) {
@@ -402,9 +487,13 @@ export function syncReference({ from, siteRoot, workDir, checkMode = 'output', a
 	try {
 		if (!CHECK_MODES.includes(checkMode)) throw new Error(`知らない check-mode です: ${checkMode}`)
 		const inputs = readInputs(from)
+		const guides = GUIDES.map((guide) => ({ ...guide, bytes: readInput(from, guide.from) }))
 		const desktopRef = readDesktopRef(from)
 		const html = buildHtml(from, workDir)
 		const findings = scanReference({ html, openapi: inputs.openapi, techNames: TECH_NAMES, apiNames })
+		for (const guide of guides) {
+			findings.push(...scanGuide({ text: decodeUtf8(guide.bytes), where: guide.from, techNames: TECH_NAMES, apiNames }))
+		}
 		const listProblem = namesListProblem(inputs.internalWords, apiNames)
 		if (listProblem) findings.push({ rule: 'names-list', where: INTERNAL_WORDS_REL, excerpt: listProblem })
 		if (findings.length > 0) return { ok: false, findings }
@@ -422,14 +511,22 @@ export function syncReference({ from, siteRoot, workDir, checkMode = 'output', a
 			template: { path: TEMPLATE_REL, sha256: inputs.sha256.template },
 			options: { path: OPTIONS_REL, sha256: inputs.sha256.options },
 			output: { path: OUT_REL, sha256: sha256(bytes) },
+			guides: guides.map((guide) => ({
+				lang: guide.lang,
+				path: guide.from,
+				output: guide.to,
+				sha256: sha256(guide.bytes),
+			})),
 			check_mode: checkMode,
 		}
-		const outFile = join(siteRoot, OUT_REL)
-		const recordFile = join(siteRoot, RECORD_REL)
-		mkdirSync(dirname(outFile), { recursive: true })
-		mkdirSync(dirname(recordFile), { recursive: true })
-		writeFileSync(outFile, bytes)
-		writeFileSync(recordFile, `${JSON.stringify(record, null, 2)}\n`)
+		const put = (rel, content) => {
+			const file = join(siteRoot, rel)
+			mkdirSync(dirname(file), { recursive: true })
+			writeFileSync(file, content)
+		}
+		put(OUT_REL, bytes)
+		for (const guide of guides) put(guide.to, guide.bytes)
+		put(RECORD_REL, `${JSON.stringify(record, null, 2)}\n`)
 		return { ok: true, record }
 	} catch (error) {
 		return { ok: false, findings: [], reason: oneLine(error.message) }
@@ -472,6 +569,14 @@ export function checkReference({ from, siteRoot, workDir, apiNames = API_NAMES }
 		if (actual !== expected) problems.push(`${label} が記録と違います (今 ${actual} / 記録 ${expected ?? 'なし'})`)
 	}
 	if (copy) compare(`写し ${OUT_REL} の sha256`, sha256(copy), record.output?.sha256)
+	const recordedGuides = Array.isArray(record.guides) ? record.guides : []
+	for (const { lang, from: path, to } of GUIDES) {
+		const recorded = recordedGuides.find((row) => row?.lang === lang && row.path === path && row.output === to)?.sha256
+		const guideCopy = attempt(() => readSite(to))
+		if (guideCopy) compare(`写し ${to} の sha256`, sha256(guideCopy), recorded)
+		const original = attempt(() => readInput(from, path))
+		if (original) compare(`原稿 ${path} の sha256`, sha256(original), recorded)
+	}
 
 	const inputs = attempt(() => readInputs(from))
 	if (inputs) {
@@ -527,7 +632,7 @@ function main(argv) {
 	if (args.check) {
 		const { ok, problems } = checkReference(target)
 		for (const problem of problems) console.error(`NG: ${problem}`)
-		if (ok) console.log(`OK: ${OUT_REL} は今の入力と合っています`)
+		if (ok) console.log(`OK: ${OUT_REL} と案内の写し ${GUIDES.length} 本は今の入力と合っています`)
 		return ok ? 0 : 1
 	}
 
@@ -537,7 +642,9 @@ function main(argv) {
 		for (const { rule, where, excerpt } of result.findings) console.error(`NG: [${rule}] ${where}: ${excerpt}`)
 		return 1
 	}
-	console.log(`OK: ${OUT_REL} と ${RECORD_REL} を書きました (sha256 ${result.record.output.sha256})`)
+	console.log(
+		`OK: ${OUT_REL} と案内の写し ${GUIDES.length} 本と ${RECORD_REL} を書きました (仕様書の sha256 ${result.record.output.sha256})`,
+	)
 	return 0
 }
 

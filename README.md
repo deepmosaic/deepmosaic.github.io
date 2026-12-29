@@ -182,6 +182,9 @@ bundle exec jekyll build --strict_front_matter   # 出力: _site/
 | `_layouts/` `_includes/` | Jekyll テンプレート / 共通パーツ |
 | `index.html` `docs/` `price/` `company/` `404.html` | 各ページ |
 | `docs/index.html` `docs/web/index.html` | ドキュメント (Desktop 版 / Web 版)。骨組みだけを持ち、本文は `_includes/docs/*.html`、目次は `_data/docs_toc.yml` |
+| `docs/api/index.html` `_includes/desktop-api/` | デスクトップ API の案内。本文はアプリのリポの原稿の写し (`_includes/desktop-api/guide/`。手で直さない) |
+| `docs/api/reference/` | デスクトップ API の英語の仕様書の写し (手で直さない) |
+| `scripts/desktop-api/` | 仕様書と案内の写しを作る道具と記録。`--check` で写しの古さを見る |
 | `scripts/check-docs.mjs` | docs の回帰ガード (契約 ID / 目次 / リンク / 画像)。`npm run build && bundle exec jekyll build` の後に `node scripts/check-docs.mjs`。CI でも実行 |
 | `en/docs/` `zh-tw/docs/` | 英中のドキュメント (`/en/docs/`・`/en/docs/web/`・`/zh-tw/…`)。骨組みだけを持ち、本文は `_includes/docs/<en\|zh-tw>/*.html`、目次は `_data/l10n/<lang>/docs_toc.yml` |
 | `scripts/i18n/docs-diff.mjs` | docs の訳の include (`_includes/docs/<en\|zh-tw>/`) のうち、日本語の節が変わって訳の直しが要る節と日本語の今のソースを出す (`node scripts/i18n/docs-diff.mjs [en\|zh-tw]`)。直したら `node scripts/i18n/accept-site.mjs <訳の include> --section <節の id>` |

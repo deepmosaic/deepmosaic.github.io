@@ -477,4 +477,35 @@
     color: var(--color-ink);
     white-space: nowrap;
   }
+  /* デスクトップ API の案内。コードの塊は折り返さずに枠の中で横に動かし、文の中のコードは折り返す。
+     :where は強さが 0 なので後の規則が勝つ (順を変えない) */
+  .guide-prose :where(pre) {
+    overflow-x: auto;
+    margin: 1rem 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 10px;
+    background: var(--color-panel-2);
+    line-height: 1.7;
+  }
+  .guide-prose :where(code) {
+    display: inline;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .guide-prose :where(pre code) {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+  .guide-prose :where(table) {
+    min-width: 560px;
+  }
+  .guide-prose :where(td code) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
 }

@@ -14,7 +14,7 @@ DeepMosaic 公式サイト。Jekyll ベースの静的サイト (GitHub Pages �
 - このリポに置くのはサイトのソース・検査・道具だけ。作業の記録は置かない (`docs_draft/` を作らない。`src/lib/public-repo.test.js` が追跡しているファイルを見る)。
 - `public: false` のプランは、金額の欄 (`price`・`price_display`・`price_incl_display`・`price_unit`) を `_data/plans.yml` に持たない。データは `npm test` の `src/lib/plan-visibility.test.js` が、出力の `data-plans` に公開でないプランが載らないことは `checks/plan-visibility.mjs` が止める。
 - Enterprise (お見積りで契約するプラン、`quote_label` あり) は料金カードにアカウント単価 (`price` ほかの金額の欄) と維持管理費用の注記 (`price_note`) を出す。試算 (ROI 計算機) は金額を出さずにお見積りの案内を出し、JSON-LD の AggregateOffer には含めない。
-- 公開ページに出さない名前 (使っている部品・サービス・モデルの名前) の一覧は `src/lib/name-guard.js` に名前のハッシュで持つ (名前そのものをソースに書かない。足すときは `nameHash('<名前>')` の値を足す)。デスクトップ API の仕様書の写しには `API_NAMES` も当てる (正はアプリのリポの `docs/local-api/internal-words.json` で、足すときは両方を直す)。
+- 公開ページに出さない名前 (使っている部品・サービス・モデルの名前) の一覧は `src/lib/name-guard.js` に名前のハッシュで持つ (名前そのものをソースに書かない。足すときは `nameHash('<名前>')` の値を足す)。デスクトップ API の仕様書と案内の写しには `API_NAMES` も当てる (正はアプリのリポの `docs/local-api/internal-words.json` で、足すときは両方を直す)。
 - コミットの文は何を変えたかだけを書く。
 - テストのコメントは何を確かめるかだけを書く。
 
@@ -118,16 +118,18 @@ npm run build && bundle exec jekyll build
   - `_data/site.yml` の `distribution.store_enabled` は true のまま置く (false はダウンロードの導線が無くなるので検査がエラーにする)。読むのは部品 (`store-button.html` と Store 版だけの説明の部品) だけ。ほかのページに条件を書かない (一覧は `scripts/i18n/checks/store.mjs` の先頭)。動作環境の表には Store 版の行を置かない (入手先は Store だけ。検査が行の無いことを見る)。
   - 検査: `node scripts/i18n/check-site.mjs _site` (`checks/store.mjs`。バッジの画像・alt・寸法・行き先・target が無いこと・料金のカードのボタンの文・計測の目印と、出力のどこにもインストーラの受け口・配布物 (`download/latest`・`latest.json`・`setup.exe` など) が無いこと、Store のインストーラの URL (`STORE_INSTALLER_MARK`) は目印の付いた <a> とドロワーの先頭だけにあることを見る)。
 
-### デスクトップ API の仕様書の写し
+### デスクトップ API の仕様書と案内の写し
 
 `/docs/api/reference/` は、アプリのリポの生成の道具が作った英語の仕様書の写し (layout を通らず、自分の CSP の meta を持つ)。
 
 - 写しは `docs/api/reference/index.html`、記録 (入力と出力の sha256) は `scripts/desktop-api/reference.source.json`。**どちらも手で直さない。** 文を直すときはアプリのリポの仕様を直してから作り直す。
 - 作る: `node scripts/desktop-api/sync-reference.mjs --from <アプリのリポ> [--work-dir <フォルダ>]`。アプリのリポは切り離された HEAD にする (枝の名前を記録に残さない)。
 - 古さの検査: 同じ命令に `--check`。公開の前に回し、落ちたら作り直す。
+- 案内 (`/docs/api/`) の本文は `_includes/desktop-api/guide/<言語>.md` (アプリのリポの原稿の写し)。**手で直さない。** 原稿を直してから、同じ道具で写しと記録を作り直す。
+- 案内を描くのは `_includes/desktop-api/guide.html` (文字を持たない。節の id は外から指されるので変えない)。版と URL は `_data/desktop_api.yml` だけに書く。
 - HTML コメントと inline の script の検査 (`checks/public.mjs`・`public-repo.test.js`・`i18n-site-csp.test.js`) は、記録とパス・sha256 が一致する写し 1 本だけを外す。例外を広げない。`_data/csp.yml` に写しのハッシュを足さない。
 - `.gitattributes` の `-text` を外さない (改行が変わると sha256 が合わなくなる)。`src/app.css` の `@source not` も外さない (写しの語が class として拾われる)。
-- ビルドの出力は `checks/desktop-api.mjs` が、写しが在ることと sha256 を見る。
+- ビルドの出力は `checks/desktop-api.mjs` が、仕様書の写しが在ることと sha256、案内のページが写しの節・見出し・コード・表をそのまま描いていることを見る。
 
 ## Conventions
 
