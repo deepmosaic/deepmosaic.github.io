@@ -19,7 +19,15 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 
-import { findNames, TECH_NAMES } from '../../src/lib/name-guard.js'
+import {
+	API_NAMES,
+	findApiNames,
+	findNames,
+	MAX_LEN,
+	nameHash,
+	spacedName,
+	TECH_NAMES,
+} from '../../src/lib/name-guard.js'
 import { isMain } from '../i18n/is-main.mjs'
 
 // アプリのリポの中のパス
@@ -28,6 +36,7 @@ export const TOOL_FLAGS = ['--without-guide']
 export const OPENAPI_REL = 'docs/local-api/openapi.json'
 export const TEMPLATE_REL = 'docs/local-api/docs-template.hbs'
 export const OPTIONS_REL = 'docs/local-api/redoc-options.json'
+export const INTERNAL_WORDS_REL = 'docs/local-api/internal-words.json'
 export const REDOCLY_PKG_REL = 'node_modules/@redocly/cli/package.json'
 // このリポの中のパス
 export const OUT_REL = 'docs/api/reference/index.html'
@@ -37,6 +46,8 @@ const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..'
 const CHECK_MODES = ['output', 'inputs']
 const API_PORT = '33376'
 const API_ORIGIN = `http://127.0.0.1:${API_PORT}`
+// 生成の道具が入れ、アプリの側が見えなくしたリンクの行き先
+const HIDDEN_LINK = 'https://redocly.com/redoc/'
 const EXCERPT_MAX = 40
 const MAX_BUFFER = 64 * 1024 * 1024
 const USAGE =
@@ -56,6 +67,9 @@ const SCRIPT = /<script((?:[\s/](?:[^>"']|"[^"]*"|'[^']*')*)?)>([\s\S]*?)<\/scri
 const HEAD = /<head(?:\s[^>]*)?>/i
 const RESOURCE_TAG = /<(script|img|link)((?:[\s/](?:[^>"']|"[^"]*"|'[^']*')*)?)>/gi
 const META_TAG = /<meta((?:[\s/](?:[^>"']|"[^"]*"|'[^']*')*)?)>/gi
+// コメント・<style> と中身 (閉じのタグは含まない)・ほかの開きのタグ
+const MARKUP_PIECE =
+	/<!--[\s\S]*?-->|(<style(?:[\s/](?:[^>"']|"[^"]*"|'[^']*')*)?>)[\s\S]*?(?=<\/style[\s/>])|<[a-z][^\s>/]*(?:[\s/](?:[^>"']|"[^"]*"|'[^']*')*)?>/gi
 const ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g
 
 /** 属性の名前 (小文字) → 値。値の無い属性は空の文字列。 */
@@ -82,6 +96,21 @@ function splitScripts(html) {
 	return { scripts, markup }
 }
 
+/**
+ * API の名前の一覧を当てる範囲。部品が作るスタイルと class・id・style の値は、一覧の普通の語に当たるので除く。
+ * 属性はタグの中だけで外す (見える文とコメントはそのまま残る)。
+ */
+const apiNameScope = (markup) =>
+	markup.replace(MARKUP_PIECE, (piece, styleOpen) =>
+		piece.startsWith('<!--')
+			? piece
+			: (styleOpen ?? piece).replace(ATTRIBUTE, (all, name, dq, sq, bare) => {
+					const key = name.toLowerCase()
+					const hidden = ['class', 'id', 'style'].includes(key) || (key === 'href' && (dq ?? sq ?? bare) === HIDDEN_LINK)
+					return hidden ? '' : all
+				}),
+	)
+
 const hasCspMeta = (markup) =>
 	[...markup.matchAll(META_TAG)].some(
 		([, attrs]) => attributesOf(attrs).get('http-equiv')?.toLowerCase() === 'content-security-policy',
@@ -106,14 +135,40 @@ function embedsSpec(scripts, openapi) {
 	}
 }
 
-/** 仕様の全部の文字列の値を [値, JSON のパス, enum の配列の要素か] で辿る。 */
-function* stringsOf(node, path = '', inEnum = false) {
+/** 仕様の全部の鍵 (項目・型・経路・拡張の名前) と文字列の値を [文字列, JSON のパス, 鍵か] で辿る。 */
+function* stringsOf(node, path = '') {
 	if (typeof node === 'string') {
-		yield [node, path || '/', inEnum]
+		yield [node, path || '/', false]
 	} else if (node && typeof node === 'object') {
-		const isEnum = Array.isArray(node) && path.endsWith('/enum')
-		for (const [key, value] of Object.entries(node)) yield* stringsOf(value, `${path}/${key}`, isEnum)
+		for (const [key, value] of Object.entries(node)) {
+			const at = `${path}/${key}`
+			if (!Array.isArray(node)) yield [key, at, true]
+			yield* stringsOf(value, at)
+		}
 	}
+}
+
+const lengthsOf = (words) => [...new Set(words.map((word) => word.length))].sort((a, b) => a - b)
+
+/**
+ * アプリのリポの語の一覧 (names) と、このリポのハッシュの一覧 (apiNames) の違い。同じなら null。
+ * 文には件数だけを出す (語そのものは出さない)。
+ * @param {{ words: string[], parts: string[] }} names
+ * @param {{ words: string[], parts: string[], lengths: number[] }} apiNames
+ * @returns {string | null}
+ */
+export function namesListProblem(names, apiNames) {
+	let missing = 0
+	let extra = 0
+	for (const kind of ['words', 'parts']) {
+		const wanted = new Set(names[kind].map(nameHash))
+		const held = new Set(apiNames[kind])
+		missing += [...wanted].filter((hash) => !held.has(hash)).length
+		extra += [...held].filter((hash) => !wanted.has(hash)).length
+	}
+	const sameLengths = isDeepStrictEqual(lengthsOf(names.parts), apiNames.lengths)
+	if (missing === 0 && extra === 0 && sameLengths) return null
+	return `足りない ${missing} 件・余り ${extra} 件${sameLengths ? '' : '・長さの違い'}`
 }
 
 /**
@@ -121,10 +176,11 @@ function* stringsOf(node, path = '', inEnum = false) {
  *
  * 範囲は 3 つ: HTML の全体・スクリプトの中身を除いた HTML・仕様の文字列。描画の部品の本体のコードが、漢字や
  * localhost の字面を文字列として持つので、読者の目に入る所 (先に描いた部分と仕様の文字列) だけで文を見る。
+ * 出さない名前は、仕様の鍵 (項目・型・経路・拡張の名前) も見る。
  * 仕様は openapi で見るので、HTML に埋め込まれた仕様がそれと同じ中身である事も確かめる。
  * @returns {{ rule: string, where: string, excerpt: string }[]}
  */
-export function scanReference({ html, openapi, techNames }) {
+export function scanReference({ html, openapi, techNames, apiNames }) {
 	const findings = []
 	const add = (rule, where, excerpt) =>
 		findings.push({ rule, where, excerpt: oneLine(excerpt).slice(0, EXCERPT_MAX) })
@@ -142,7 +198,8 @@ export function scanReference({ html, openapi, techNames }) {
 	const outside = 'スクリプトの外の HTML'
 	forbid('html-cjk', outside, markup, CJK)
 	forbid('html-localhost', outside, markup, LOCALHOST)
-	for (const name of findNames(markup, techNames)) add('html-name', outside, name)
+	const htmlNames = new Set([...findNames(markup, techNames), ...findApiNames(apiNameScope(markup), apiNames)])
+	for (const name of htmlNames) add('html-name', outside, name)
 	for (const [tag, name, attrs] of markup.matchAll(RESOURCE_TAG)) {
 		const url = attributesOf(attrs).get(name.toLowerCase() === 'link' ? 'href' : 'src') ?? ''
 		if (REMOTE_URL.test(url)) add('external', outside, tag)
@@ -154,13 +211,23 @@ export function scanReference({ html, openapi, techNames }) {
 	if (!Array.isArray(servers) || JSON.stringify(servers) !== JSON.stringify([{ url: API_ORIGIN }])) {
 		add('spec-servers', '/servers', JSON.stringify(servers) ?? 'servers が無い')
 	}
-	for (const [text, path, inEnum] of stringsOf(openapi)) {
+	const namesByText = new Map()
+	const namesIn = (text) => {
+		if (!namesByText.has(text)) namesByText.set(text, [...findNames(text, techNames), ...findApiNames(text, apiNames)])
+		return namesByText.get(text)
+	}
+	const namesByPath = new Map()
+	for (const [text, path, isKey] of stringsOf(openapi)) {
+		for (const name of namesIn(text)) {
+			if (!namesByPath.has(path)) namesByPath.set(path, new Set())
+			namesByPath.get(path).add(name)
+		}
+		if (isKey) continue
 		forbid('spec-cjk', path, text, CJK)
 		forbid('spec-host', path, text, /localhost|\[::1\]|0\.0\.0\.0/gi)
 		forbid('spec-port', path, text, new RegExp(`127\\.0\\.0\\.1:(?!${API_PORT}(?!\\d))\\S*`, 'g'))
-		// enum の値は呼び手が送る値そのもの
-		if (!inEnum) for (const name of findNames(text, techNames)) add('spec-name', path, name)
 	}
+	for (const [path, names] of namesByPath) for (const name of names) add('spec-name', path, name)
 	return findings
 }
 
@@ -245,7 +312,31 @@ function readInput(desktopDir, rel) {
 	}
 }
 
-/** 入力の sha256 と redocly の版。入力が欠けていれば例外。 */
+/** 語の一覧を読む。入れても当たらない形の語が在れば例外 (文に語そのものを出さない)。 */
+function readInternalWords(desktopDir) {
+	const bytes = readInput(desktopDir, INTERNAL_WORDS_REL)
+	let names
+	try {
+		names = JSON.parse(bytes.toString('utf8'))
+	} catch {
+		throw new Error(`${INTERNAL_WORDS_REL} を JSON として読めません`)
+	}
+	const usable = {
+		words: (word) => word !== '' && word.length <= MAX_LEN && word === spacedName(word).toLowerCase(),
+		parts: (part) => /^[\x21-\x7e]+$/.test(part) && part === part.toLowerCase(),
+	}
+	for (const [kind, isUsable] of Object.entries(usable)) {
+		const list = names?.[kind]
+		if (!Array.isArray(list) || list.length === 0 || !list.every((name) => typeof name === 'string')) {
+			throw new Error(`${INTERNAL_WORDS_REL} の ${kind} が、空でない文字列の配列ではありません`)
+		}
+		const unusable = list.filter((name) => !isUsable(name)).length
+		if (unusable > 0) throw new Error(`${INTERNAL_WORDS_REL} の ${kind} に、使えない形の語が ${unusable} 件あります`)
+	}
+	return { words: names.words, parts: names.parts }
+}
+
+/** 入力の中身と sha256、生成の道具の版。入力が欠けていれば例外。 */
 function readInputs(desktopDir) {
 	if (!existsSync(desktopDir)) throw new Error(`アプリのリポのフォルダがありません: ${desktopDir}`)
 	const openapiBytes = readInput(desktopDir, OPENAPI_REL)
@@ -258,7 +349,8 @@ function readInputs(desktopDir) {
 	const pkgFile = join(desktopDir, REDOCLY_PKG_REL)
 	return {
 		openapi,
-		redoclyVersion: existsSync(pkgFile) ? (JSON.parse(readFileSync(pkgFile, 'utf8')).version ?? null) : null,
+		internalWords: readInternalWords(desktopDir),
+		generatorVersion: existsSync(pkgFile) ? (JSON.parse(readFileSync(pkgFile, 'utf8')).version ?? null) : null,
 		sha256: {
 			tool: sha256Lf(readInput(desktopDir, TOOL_REL)),
 			openapi: sha256Lf(openapiBytes),
@@ -285,20 +377,22 @@ function readDesktopRef(desktopDir) {
  * 作って、検査に通ったときだけ写しと記録を置く。通らなければサイトには何も書かない。
  * @returns {{ ok: true, record: object } | { ok: false, findings: object[], reason?: string }}
  */
-export function syncReference({ from, siteRoot, workDir, checkMode = 'output' }) {
+export function syncReference({ from, siteRoot, workDir, checkMode = 'output', apiNames = API_NAMES }) {
 	try {
 		if (!CHECK_MODES.includes(checkMode)) throw new Error(`知らない check-mode です: ${checkMode}`)
 		const inputs = readInputs(from)
 		const desktopRef = readDesktopRef(from)
 		const html = buildHtml(from, workDir)
-		const findings = scanReference({ html, openapi: inputs.openapi, techNames: TECH_NAMES })
+		const findings = scanReference({ html, openapi: inputs.openapi, techNames: TECH_NAMES, apiNames })
+		const listProblem = namesListProblem(inputs.internalWords, apiNames)
+		if (listProblem) findings.push({ rule: 'names-list', where: INTERNAL_WORDS_REL, excerpt: listProblem })
 		if (findings.length > 0) return { ok: false, findings }
 
 		const bytes = Buffer.from(injectCsp(html), 'utf8')
 		const record = {
 			desktop_ref: desktopRef,
 			tool: { path: TOOL_REL, args: TOOL_FLAGS, sha256: inputs.sha256.tool },
-			redocly_version: inputs.redoclyVersion,
+			generator_version: inputs.generatorVersion,
 			openapi: {
 				path: OPENAPI_REL,
 				sha256: inputs.sha256.openapi,
@@ -325,7 +419,7 @@ export function syncReference({ from, siteRoot, workDir, checkMode = 'output' })
  * 写しと記録が、アプリのリポの今の入力と合うかを見る。サイトの中には何も書かない。
  * @returns {{ ok: boolean, problems: string[] }} problems は外れた物の全部 (1 つ 1 行)
  */
-export function checkReference({ from, siteRoot, workDir }) {
+export function checkReference({ from, siteRoot, workDir, apiNames = API_NAMES }) {
 	const problems = []
 	/** 読めない物は理由を残して null。ほかの検査は続ける。 */
 	const attempt = (read) => {
@@ -364,7 +458,9 @@ export function checkReference({ from, siteRoot, workDir }) {
 		compare(`${OPENAPI_REL} の sha256`, inputs.sha256.openapi, record.openapi?.sha256)
 		compare(`${TEMPLATE_REL} の sha256`, inputs.sha256.template, record.template?.sha256)
 		compare(`${OPTIONS_REL} の sha256`, inputs.sha256.options, record.options?.sha256)
-		compare('redocly の版', inputs.redoclyVersion, record.redocly_version)
+		compare('生成の道具の版', inputs.generatorVersion, record.generator_version)
+		const listProblem = namesListProblem(inputs.internalWords, apiNames)
+		if (listProblem) problems.push(`${INTERNAL_WORDS_REL} が、このリポの一覧と違います: ${listProblem}`)
 	}
 
 	if (!CHECK_MODES.includes(record.check_mode)) {

@@ -3,7 +3,7 @@
 //   node --test src/lib/desktop-api-reference.test.js
 //
 //   - 一時フォルダに、作り物のアプリのリポ (生成の道具・仕様・雛形。git で 1 コミット) と、作り物のサイトの根を作る
-//   - 引数・生成の呼び方・公開の前の検査・写しと記録・古さの検査・CSP の meta の差し込みを見る
+//   - 引数・生成の呼び方・公開の前の検査・語の一覧の比べ・写しと記録・古さの検査・CSP の meta の差し込みを見る
 //   - CLI の根は本物のサイトなので、CLI は止まる入力だけで起動する
 
 import { test } from 'node:test'
@@ -29,6 +29,8 @@ import {
 	checkReference,
 	generateReference,
 	injectCsp,
+	INTERNAL_WORDS_REL,
+	namesListProblem,
 	OPENAPI_REL,
 	OPTIONS_REL,
 	OUT_REL,
@@ -40,7 +42,7 @@ import {
 	TOOL_FLAGS,
 	TOOL_REL,
 } from '../../scripts/desktop-api/sync-reference.mjs'
-import { TECH_NAMES } from './name-guard.js'
+import { API_NAMES, nameHash, TECH_NAMES } from './name-guard.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CLI = join(ROOT, 'scripts', 'desktop-api', 'sync-reference.mjs')
@@ -102,12 +104,17 @@ const TEMPLATE = `<!DOCTYPE html>
 </html>
 `
 
+// 作り物の出さない語と、同じ語のハッシュの一覧
+const WORDS = { words: ['zorp', 'quib lam'], parts: ['frobnix'] }
+const API = { words: WORDS.words.map(nameHash), parts: WORDS.parts.map(nameHash), lengths: [7], ignoreCase: true }
+
 const specText = (spec) => `${JSON.stringify(spec, null, 2)}\n`
 const FILES = {
 	[TOOL_REL]: TOOL,
 	[OPENAPI_REL]: specText(SPEC),
 	[TEMPLATE_REL]: TEMPLATE,
 	[OPTIONS_REL]: '{\n  "hideDownloadButtons": true\n}\n',
+	[INTERNAL_WORDS_REL]: JSON.stringify(WORDS),
 	[REDOCLY_PKG_REL]: '{"version":"2.88.0"}',
 	[EXTRA_REL]: 'Plain English text.',
 	[MODE_REL]: 'ok',
@@ -139,7 +146,7 @@ function withFixture(fn) {
 		git(desktop, 'config', 'core.autocrlf', 'false')
 		git(desktop, 'add', '-A')
 		git(desktop, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'app')
-		return fn({ base, desktop, site, work, target: { from: desktop, siteRoot: site, workDir: work } })
+		return fn({ base, desktop, site, work, target: { from: desktop, siteRoot: site, workDir: work, apiNames: API } })
 	} finally {
 		rmSync(base, { recursive: true, force: true })
 	}
@@ -164,7 +171,7 @@ const synced = (target) => {
 }
 const render = (template = TEMPLATE, extra = FILES[EXTRA_REL], spec = FILES[OPENAPI_REL]) =>
 	template.replace('{{SPEC}}', () => JSON.stringify(JSON.parse(spec))).replace('{{EXTRA}}', () => extra)
-const scan = (html, openapi = SPEC) => scanReference({ html, openapi, techNames: TECH_NAMES })
+const scan = (html, openapi = SPEC, apiNames = API) => scanReference({ html, openapi, techNames: TECH_NAMES, apiNames })
 const scanSpec = (spec) => scan(render(TEMPLATE, FILES[EXTRA_REL], specText(spec)), spec)
 const rulesOf = (findings) => [...new Set(findings.map((f) => f.rule))].sort()
 const withDescription = (description) => ({ ...SPEC, info: { ...SPEC.info, description } })
@@ -253,7 +260,7 @@ test('G1 アプリのリポのフォルダ・入力・git の commit が無け�
 		fails(join(base, 'missing'), /フォルダがありません/)
 		assert.equal(generateReference({ desktopDir: join(base, 'missing'), outFile: join(base, 'o.html') }).ok, false)
 
-		for (const rel of [TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL]) {
+		for (const rel of [TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL, INTERNAL_WORDS_REL]) {
 			rmSync(join(desktop, rel))
 			fails(desktop, new RegExp(rel.replaceAll('.', '\\.')))
 			write(desktop, rel, FILES[rel])
@@ -274,10 +281,10 @@ test('S1 範囲: スクリプトの中身の漢字と localhost は数えず、�
 	assert.deepEqual(rulesOf(scan(render(TEMPLATE, 'http://localhost'))), ['html-localhost'])
 })
 
-test('S1 範囲: 出さない名前は仕様の説明なら当たり、enum の値だけなら当たらない', () => {
+test('S1 範囲: 出さない名前は、仕様の説明でも enum の値でも当たる', () => {
 	const inEnum = structuredClone(SPEC)
 	inEnum.components.schemas.Kind.enum.push('FFmpeg')
-	assert.deepEqual(scanSpec(inEnum), [])
+	assert.deepEqual(scanSpec(inEnum), [{ rule: 'spec-name', where: '/components/schemas/Kind/enum/2', excerpt: 'FFmpeg' }])
 	const hits = scanSpec(withDescription('Runs FFmpeg.'))
 	assert.deepEqual(hits, [{ rule: 'spec-name', where: '/info/description', excerpt: 'FFmpeg' }])
 })
@@ -285,6 +292,72 @@ test('S1 範囲: 出さない名前は仕様の説明なら当たり、enum の�
 test('S1 範囲: 出さない名前は、本文・属性・コメントに在っても当たる', () => {
 	for (const extra of ['Runs FFmpeg.', '<b title="FFmpeg">x</b>', '<!-- FFmpeg -->']) {
 		assert.deepEqual(rulesOf(scan(render(TEMPLATE, extra))), ['html-name'], extra)
+	}
+})
+
+/** SPEC の写しを change で変えて検査する。 */
+const scanChanged = (change) => {
+	const spec = structuredClone(SPEC)
+	change(spec, spec.components.schemas)
+	return scanSpec(spec)
+}
+
+test('S2 仕様の名前: 項目・enum・型・経路・拡張・required・説明のどこに在っても、位置を出して当たる', () => {
+	const cases = [
+		['/components/schemas/Kind/properties/use_quib_lam', (_, s) => (s.Kind.properties = { use_quib_lam: { type: 'string' } })],
+		['/components/schemas/Kind/enum/2', (_, s) => s.Kind.enum.push('zorp')],
+		['/components/schemas/QuibLamName', (_, s) => (s.QuibLamName = { type: 'string' })],
+		['/paths//v1/zorp/start', (spec) => (spec.paths['/v1/zorp/start'] = {})],
+		['/x-dm-zorp', (spec) => (spec['x-dm-zorp'] = true)],
+		['/components/schemas/Kind/required/0', (_, s) => (s.Kind.required = ['a_frobnix'])],
+		['/info/description', (spec) => (spec.info.description = 'Runs Zorp.')],
+	]
+	for (const [where, change] of cases) {
+		const findings = scanChanged(change)
+		assert.deepEqual(findings.map((f) => [f.rule, f.where]), [['spec-name', where]], where)
+	}
+})
+
+test('S2 仕様の名前: 同じ位置の鍵と値の同じ名前は 1 件にまとめ、仮名・ホスト・ポートは鍵では見ない', () => {
+	assert.equal(scanChanged((spec) => (spec.info.zorp = 'zorp')).length, 1)
+	assert.deepEqual(scanChanged((spec) => (spec.info['x-あ-localhost-127.0.0.1:1'] = true)), [])
+})
+
+test('S2 本物の一覧でも、作り物の元の仕様には当たらない', () => {
+	assert.deepEqual(scan(render(), SPEC, API_NAMES), [])
+})
+
+test('S2 HTML の名前: 見える文・属性・meta・コメントは当たり、スタイルと class・id・style の値は当たらない', () => {
+	for (const extra of [
+		'Runs zorp.',
+		'Set id=zorp here',
+		'<b title="zorp">x</b>',
+		'<b title="a id=zorp">x</b>',
+		'<b data-id="zorp">x</b>',
+		'<meta name="dm-zorp" content="1">',
+		'<!-- zorp -->',
+		'<!-- <style> --> zorp <style></style>',
+		'<style>.a{}</style> zorp <style>.b{}</style>',
+	]) {
+		assert.deepEqual(rulesOf(scan(render(TEMPLATE, extra))), ['html-name'], extra)
+	}
+	for (const extra of [
+		'<style>.zorp{}</style>',
+		'<STYLE data-a="1 > 0">.zorp{}</STYLE>',
+		'<b class="zorp" id="zorp" style="--zorp:1">x</b>',
+		"<b class='zorp' id='zorp' style='--zorp:1'>x</b>",
+		'<b CLASS = zorp id=zorp style=zorp>x</b>',
+	]) {
+		assert.deepEqual(scan(render(TEMPLATE, extra)), [], extra)
+	}
+})
+
+test('S2 HTML の名前: 除くリンクは、行き先が完全に一致する物だけ', () => {
+	const names = { words: [], parts: [nameHash('redocly')], lengths: [7], ignoreCase: true }
+	const rules = (href) => rulesOf(scan(render(TEMPLATE, `<a href="${href}">x</a>`), SPEC, names))
+	assert.deepEqual(rules('https://redocly.com/redoc/'), [])
+	for (const href of ['https://redocly.com/redoc', 'https://redocly.com/redoc/x', 'http://redocly.com/redoc/']) {
+		assert.deepEqual(rules(href), ['html-name'], href)
 	}
 })
 
@@ -312,12 +385,13 @@ test('R1 置き場: 公開の URL になるパスと、アプリのリポの中�
 	assert.equal(RECORD_REL, 'scripts/desktop-api/reference.source.json')
 	assert.deepEqual(TOOL_FLAGS, ['--without-guide'])
 	assert.deepEqual(
-		[TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL, REDOCLY_PKG_REL],
+		[TOOL_REL, OPENAPI_REL, TEMPLATE_REL, OPTIONS_REL, INTERNAL_WORDS_REL, REDOCLY_PKG_REL],
 		[
 			'scripts/build-local-api-docs.mjs',
 			'docs/local-api/openapi.json',
 			'docs/local-api/docs-template.hbs',
 			'docs/local-api/redoc-options.json',
+			'docs/local-api/internal-words.json',
 			'node_modules/@redocly/cli/package.json',
 		],
 	)
@@ -335,7 +409,7 @@ test('R1 作って置く: 写しは道具の出力に meta を差し込んだ物
 		const record = {
 			desktop_ref: { branch: 'main', commit },
 			tool: { path: TOOL_REL, args: ['--without-guide'], sha256: sha256(TOOL) },
-			redocly_version: '2.88.0',
+			generator_version: '2.88.0',
 			openapi: { path: OPENAPI_REL, sha256: sha256(FILES[OPENAPI_REL]), info_version: '1.2.3' },
 			template: { path: TEMPLATE_REL, sha256: sha256(TEMPLATE) },
 			options: { path: OPTIONS_REL, sha256: sha256(FILES[OPTIONS_REL]) },
@@ -349,13 +423,13 @@ test('R1 作って置く: 写しは道具の出力に meta を差し込んだ物
 	})
 })
 
-test('R1 切り離された HEAD では branch が null、redocly の版が読めなければ null', () => {
+test('R1 切り離された HEAD では branch が null、生成の道具の版が読めなければ null', () => {
 	withFixture(({ desktop, target }) => {
 		git(desktop, 'checkout', '-q', '--detach')
 		rmSync(join(desktop, REDOCLY_PKG_REL))
 		const { record } = synced(target)
 		assert.equal(record.desktop_ref.branch, null)
-		assert.equal(record.redocly_version, null)
+		assert.equal(record.generator_version, null)
 		assert.equal(checkReference(target).ok, true)
 	})
 })
@@ -387,7 +461,12 @@ const HOLES = [
 	['説明文の [::1]', 'spec-host', { [OPENAPI_REL]: specText(withDescription('Use [::1].')) }],
 	['説明文の 0.0.0.0', 'spec-host', { [OPENAPI_REL]: specText(withDescription('Use 0.0.0.0.')) }],
 	['説明文の出さない名前', 'spec-name', { [OPENAPI_REL]: specText(withDescription('Runs FFmpeg.')) }],
-	['説明文の漢字', 'spec-cjk', { [OPENAPI_REL]: specText(withDescription('漢')) }],
+	[
+		'語の一覧だけに在る項目の名前',
+		'spec-name',
+		{ [OPENAPI_REL]: specText({ ...SPEC, components: { schemas: { Kind: { properties: { use_quib_lam: { type: 'string' } } } } } }) },
+	],
+	['説明文の漢字', 'spec-cjk',{ [OPENAPI_REL]: specText(withDescription('漢')) }],
 ]
 
 test('R2 止める: 穴が 1 つでも在れば、写しも記録も前のまま', () => {
@@ -433,8 +512,10 @@ test('R2 CLI: 当たりを 1 行ずつ出して終了コード 1、サイトの�
 		const r = runCli(['--from', desktop, '--work-dir', work])
 		assert.equal(r.status, 1, r.stdout + r.stderr)
 		const lines = r.stderr.trim().split('\n')
-		assert.equal(lines.length, 1, r.stderr)
-		assert.match(lines[0], /html-cjk.*あ/)
+		// CLI は本物の一覧を使うので、作り物の一覧とは必ず違う
+		assert.equal(lines.length, 2, r.stderr)
+		assert.match(r.stderr, /\[html-cjk\].*あ/)
+		assert.match(r.stderr, /\[names-list\] docs\/local-api\/internal-words\.json: 足りない 3 件/)
 		assert.deepEqual(bytes(), before)
 	})
 })
@@ -467,7 +548,7 @@ test('R3 写しか入力のどれが変わっても不合格で、外れた物�
 				write(root, rel, changed)
 				const { ok, problems } = checkReference(target)
 				assert.equal(ok, false, rel)
-				const label = rel === REDOCLY_PKG_REL ? 'redocly の版' : rel
+				const label = rel === REDOCLY_PKG_REL ? '生成の道具の版' : rel
 				assert.ok(problems.some((p) => p.includes(label)), `${rel}: ${problems.join('\n')}`)
 				write(root, rel, original)
 			}
@@ -521,6 +602,69 @@ test('R3 写しか記録が無い・記録が読めない・アプリのリポ�
 		write(site, RECORD_REL, record)
 		rmSync(join(site, OUT_REL))
 		fails(/index\.html がありません/)
+	})
+})
+
+// ── 語の一覧 ────────────────────────────────────────────────────────────────
+
+test('N1 一覧の比べ: 同じなら null、違えば件数と長さの違いを返す', () => {
+	assert.equal(namesListProblem(WORDS, API), null)
+	assert.equal(namesListProblem({ words: [...WORDS.words].reverse(), parts: WORDS.parts }, API), null)
+	assert.equal(namesListProblem({ ...WORDS, words: ['zorp', 'plimsy'] }, API), '足りない 1 件・余り 1 件')
+	assert.equal(namesListProblem({ words: WORDS.parts, parts: WORDS.words }, API), '足りない 3 件・余り 3 件・長さの違い')
+	assert.equal(namesListProblem(WORDS, { ...API, lengths: [6, 7] }), '足りない 0 件・余り 0 件・長さの違い')
+})
+
+test('N1 一覧が違う・使えないときは、作る時も --check も不合格で、語そのものを出さない', () => {
+	withFixture(({ desktop, site, target }) => {
+		synced(target)
+		const before = snapshot(site)
+		const withWord = (word) => ({ ...WORDS, words: [...WORDS.words, word] })
+		const withPart = (part) => ({ ...WORDS, parts: [...WORDS.parts, part] })
+		const cases = [
+			['1 語足す', withWord('plimsy'), /足りない 1 件・余り 0 件$/],
+			['1 語減らす', { ...WORDS, words: ['zorp'] }, /足りない 0 件・余り 1 件$/],
+			['長さの違う語', withPart('plimsyplim'), /足りない 1 件・余り 0 件・長さの違い$/],
+			['語に大文字', withWord('Plimsy'), /使えない形/],
+			['語に記号', withWord('plim_sy'), /使えない形/],
+			['語の前に空白', withWord(' plimsy'), /使えない形/],
+			['長すぎる語', withWord('plimsy'.repeat(6)), /使えない形/],
+			['空の語', withWord(''), /使えない形/],
+			['部分に大文字', withPart('Plimsy'), /使えない形/],
+			['部分に空白', withPart('plim sy'), /使えない形/],
+			['部分に ASCII でない文字', withPart('plimsyé'), /使えない形/],
+			['空の部分', withPart(''), /使えない形/],
+			['文字列でない', withWord(1), /文字列の配列/],
+			['空の一覧', { ...WORDS, parts: [] }, /文字列の配列/],
+			['欄が無い', { words: WORDS.words }, /文字列の配列/],
+			['null', null, /文字列の配列/],
+			['壊れた JSON', '{"words":["plimsy"', /JSON/],
+			['ファイルが無い', undefined, /がありません/],
+		]
+		for (const [name, content, reason] of cases) {
+			if (content === undefined) rmSync(join(desktop, INTERNAL_WORDS_REL))
+			else write(desktop, INTERNAL_WORDS_REL, typeof content === 'string' ? content : JSON.stringify(content))
+
+			const made = syncReference(target)
+			assert.equal(made.ok, false, name)
+			assert.match(made.reason ?? made.findings.map((f) => f.excerpt).join('\n'), reason, name)
+			const checked = checkReference(target)
+			assert.equal(checked.ok, false, name)
+			assert.equal(checked.problems.length, 1, name)
+			assert.match(checked.problems[0], reason, name)
+			assert.ok(checked.problems[0].includes(INTERNAL_WORDS_REL), name)
+			assert.doesNotMatch(JSON.stringify([made, checked]), /plim|zorp|quib|frobnix/i, name)
+			assert.deepEqual(snapshot(site), before, name)
+		}
+	})
+})
+
+test('N1 一覧の違いは、ほかの当たりと一緒に出る', () => {
+	withFixture(({ desktop, site, target }) => {
+		write(desktop, INTERNAL_WORDS_REL, JSON.stringify({ ...WORDS, words: ['zorp'] }))
+		write(desktop, EXTRA_REL, 'あ')
+		assert.deepEqual(rulesOf(syncReference(target).findings), ['html-cjk', 'names-list'])
+		assert.deepEqual(snapshot(site), {})
 	})
 })
 

@@ -3,6 +3,7 @@
 //   node --test src/lib/name-guard.test.js
 //
 //   - findNames の 3 つの当たり方 (words・starts・parts) と ignoreCase・lengths・ascii の陽性対照と陰性対照
+//   - findApiNames: つないだ名前の切り方と、本物の一覧の陽性対照と陰性対照
 //   - 規則の一覧の件数 (一覧を空にして検査がすり抜けないこと)
 //   - 公開している名前 (docs の同梱ソフトの名前) は TECH_NAMES に当たる
 
@@ -10,7 +11,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
+	API_NAMES,
 	assetModelHits,
+	findApiNames,
 	findNames,
 	LOG_SERVICE_NAMES,
 	MODEL_ABBR,
@@ -18,6 +21,7 @@ import {
 	nameHash,
 	PART_NAMES,
 	SERVICE_NAMES,
+	spacedName,
 	STORE_NAMES,
 	TECH_NAMES,
 } from './name-guard.js'
@@ -73,6 +77,13 @@ test('規則の一覧の件数 (空にして検査がすり抜けないこと)',
 	assert.equal(MODEL_NAMES.words.length + MODEL_NAMES.starts.length, 4)
 	assert.equal(MODEL_ABBR.parts.length, 1)
 	assert.equal(PART_NAMES.parts.length, 1)
+	assert.equal(API_NAMES.words.length, 73)
+	assert.equal(API_NAMES.parts.length, 51)
+	assert.deepEqual(API_NAMES.lengths, [4, 5, 6, 7, 8, 9, 10, 11, 12, 17])
+	for (const list of [API_NAMES.words, API_NAMES.parts]) {
+		assert.equal(new Set(list).size, list.length)
+		for (const h of list) assert.match(h, /^[0-9a-f]{16}$/)
+	}
 	for (const rule of [TECH_NAMES, SERVICE_NAMES, LOG_SERVICE_NAMES, STORE_NAMES, MODEL_NAMES, MODEL_ABBR, PART_NAMES]) {
 		for (const h of [...(rule.words ?? []), ...(rule.starts ?? []), ...(rule.parts ?? [])]) assert.match(h, /^[0-9a-f]{16}$/)
 	}
@@ -81,4 +92,39 @@ test('規則の一覧の件数 (空にして検査がすり抜けないこと)',
 test('TECH_NAMES: docs の同梱ソフトの名前 (公開している名前) に当たる', () => {
 	assert.deepEqual(findNames('CUDA と FFmpeg と ONNX', TECH_NAMES), ['CUDA', 'FFmpeg', 'ONNX'])
 	assert.deepEqual(findNames('GPU で動く', TECH_NAMES), [])
+})
+
+test('spacedName: 小文字か数字の後の大文字の前と、英数字以外の連なりで切る', () => {
+	assert.equal(spacedName('useSample'), 'use Sample')
+	assert.equal(spacedName('use_sample--x2Name'), 'use sample x2 Name')
+	assert.equal(spacedName('/v1/{sample}'), 'v1 sample')
+	assert.equal(spacedName('例'), '')
+})
+
+test('findApiNames: つないで書いた名前にも、途中に大文字の在る 1 語にも当たる', () => {
+	const rule = { words: [nameHash('zorp'), nameHash('quib lam'), nameHash('plimsy')], parts: [nameHash('fro.b')], lengths: [5], ignoreCase: true }
+	assert.deepEqual(findApiNames('useZorp', rule), ['Zorp'])
+	assert.deepEqual(findApiNames('use_zorp と ZORP', rule), ['zorp', 'ZORP'])
+	for (const text of ['a_quib_lam_b', 'QuibLamName', 'x-quib-lam', '/v1/quib/lam', 'Quib Lam']) {
+		assert.equal(findApiNames(text, rule).length, 1, text)
+	}
+	assert.deepEqual(findApiNames('PlimSy', rule), ['PlimSy'])
+	assert.deepEqual(findApiNames('xFRO.By', rule), ['FRO.B'])
+	assert.deepEqual(findApiNames('zorps と quiblam と fro b', rule), [])
+})
+
+test('API_NAMES: 公開している名前を、小文字・_ つなぎ・大文字つなぎで書いても当たる', () => {
+	for (const text of ['ffmpeg', 'use_ffmpeg', 'useFFmpeg', 'FfmpegPath', 'cuda', 'cuda_device', 'useCuda', 'CudaDevice']) {
+		assert.ok(findApiNames(text).length > 0, text)
+	}
+})
+
+test('API_NAMES: 似た普通の語・今の API の名前・出してよい名前には当たらない', () => {
+	for (const text of [
+		...['gain_db', 'schema', 'export', 'report', 'engineering', 'detect', 'segment_count', 'device_path'],
+		...['use_gpu_encoding', 'gpu_driver_version', 'detection_quality', 'ui_timeout', 'regroup', 'cannot_open', 'network_path'],
+		...['mp4_h264', 'GPU', 'MCP', 'OpenAPI', 'Premiere Pro', 'mcp-remote', 'Node.js'],
+	]) {
+		assert.deepEqual(findApiNames(text), [], text)
+	}
 })
