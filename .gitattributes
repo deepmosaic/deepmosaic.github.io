@@ -3,3 +3,6 @@
 
 # Microsoft Store のバッジは配布元のバイトのまま置く (改行を変換しない。README の「Microsoft Store のバッジ」)
 assets/img/store-badge/*.svg -text
+
+# デスクトップ API の仕様書の写しは、道具が書いたバイトのまま置く (改行が変わると記録の sha256 と合わなくなる)
+docs/api/reference/index.html -text -diff

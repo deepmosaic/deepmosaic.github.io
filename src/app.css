@@ -26,6 +26,7 @@
 @source not "./lib/*.test.js";
 @source not "./lib/i18n-overflow.js";
 @source not "../_site";
+@source not "../docs/api/reference";
 /* サイトの部品でないファイルの語を class として拾わないようにする。テスト (*.test.js)・e2e の道具 (i18n-overflow.js)・ビルド用の道具 (scripts/) を走査から外し、
    語 'table' (.table{display:table}) と英語のページの本文の語 shrink (.shrink{flex-shrink:1}) を class として拾わない。 */
 @source not "../scripts";

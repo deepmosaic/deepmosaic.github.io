@@ -4,6 +4,7 @@
 //
 //   - ソース: layout が CSP の meta を最初の script / link より前に include する。方針の正は `_data/csp.yml`。
 //   - ソース: 実行される inline の <script> は 1 行で、その sha256 が `_data/csp.yml` にある。使われていない hash を残さない。
+//     道具が作った写し 1 本 (記録と sha256 が一致する物) だけは見ない。手で直せば例外が外れる。
 //   - ソース: 計測の送り先 (googletagmanager・google-analytics・cloudflareinsights) は `tracking:` の側にだけある (no_tracking のページに出さない)。
 //   - ソース: 版を固定した外部の script / stylesheet は integrity (sha384) と crossorigin="anonymous" を持つ。
 //   - check-site のモジュール `scripts/i18n/checks/csp.mjs` の単体 (作ったページの文字列で、陽性対照と陰性対照)。
@@ -17,6 +18,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join, relative, sep } from 'node:path'
 
 import { checkPage, parsePolicy, allows } from '../../scripts/i18n/checks/csp.mjs'
+import { isVerifiedGeneratedCopy, readCopyRecord } from '../../scripts/i18n/checks/public.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8')
@@ -116,8 +118,11 @@ test('inline の script: 1 行で、sha256 が _data/csp.yml にあり、余分�
 	const csp = read('_data/csp.yml')
 	const listed = new Set(csp.match(/'sha256-[A-Za-z0-9+/=]+'/g) ?? [])
 	const used = new Set()
+	const record = readCopyRecord(ROOT)
 	for (const rel of sourceHtml()) {
-		for (const body of inlineScripts(read(rel))) {
+		const bytes = readFileSync(join(ROOT, rel))
+		if (isVerifiedGeneratedCopy(rel, bytes, record)) continue
+		for (const body of inlineScripts(bytes.toString('utf8'))) {
 			assert.equal(/[\r\n]/.test(body), false, `${rel}: inline の script は 1 行にする (改行の形で hash が変わる)`)
 			assert.equal(/\{\{|\{%/.test(body), false, `${rel}: inline の script に Liquid を入れない (hash が固定できない)`)
 			const h = sha256(body)

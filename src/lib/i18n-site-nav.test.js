@@ -576,9 +576,9 @@ function jaCssBody(css) {
 	const s = css
 		.replace(/\r\n/g, '\n')
 		.replace(/@source "\.\.\/(?:en|zh-tw)\/\*\*\/\*\.html";/g, '')
-		// Tailwind の自動検出から外す 3 行 (scripts/・語 table・語 shrink。
-		// 基点のビルドに無かった .table・.shrink を消すため。ja の規則は増えも減りもしない)
-		.replace(/@source not (?:"\.\.\/scripts"|inline\("(?:table|shrink)"\));/g, '')
+		// Tailwind の自動検出から外す 4 行 (scripts/・仕様書の写し docs/api/reference/・語 table・語 shrink。
+		// 基点のビルドに無かった .table・.shrink と、写しの語から出る class を消すため。ja の規則は増えも減りもしない)
+		.replace(/@source not (?:"\.\.\/(?:scripts|docs\/api\/reference)"|inline\("(?:table|shrink)"\));/g, '')
 		// 走査の対象の指定 (自動検出を切る source(none) と、src/ の JS の走査の対象・除外の 4 行)。規則ではない
 		.replace('@import "tailwindcss" source(none);', '@import "tailwindcss";')
 		.replace(/@source (?:not )?"\.\/(?:main\.js|lib\/\*\.js|lib\/\*\.test\.js|lib\/i18n-overflow\.js)";/g, '')

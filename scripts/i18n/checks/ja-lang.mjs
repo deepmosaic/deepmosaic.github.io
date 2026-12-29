@@ -1,10 +1,12 @@
 // ページの言語の値の検査 (check-site のモジュール)。
 //
-//   - `en/`・`zh-tw/` 以外の全 .html: 先頭の `<html` タグが lang="ja"、og:locale があれば ja_JP
+//   - `docs/api/reference/` (仕様書は英語だけ): `en/**` と同じ
+//   - `en/`・`zh-tw/`・仕様書 以外の全 .html: 先頭の `<html` タグが lang="ja"、og:locale があれば ja_JP
 //   - `en/**`: lang="en"・en_US / `zh-tw/**`: lang="zh-Hant-TW"・zh_TW
 //   - og:locale:alternate は見ない (台帳のページだけに出る別の言語の値)
 
 const RULES = [
+	{ prefix: 'docs/api/reference/', lang: 'en', og: 'en_US' },
 	{ prefix: 'en/', lang: 'en', og: 'en_US' },
 	{ prefix: 'zh-tw/', lang: 'zh-Hant-TW', og: 'zh_TW' },
 ]

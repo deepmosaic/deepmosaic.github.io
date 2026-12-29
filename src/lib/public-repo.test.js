@@ -3,6 +3,7 @@
 //   node --test src/lib/public-repo.test.js
 //
 //   - ページのソース (Jekyll が出力するファイル) に HTML コメントが無い。説明は出力に出ない Liquid のコメントに書く。
+//     道具が作った写し 1 本 (記録と sha256 が一致する物) だけは見ない。手で直せば例外が外れる。
 //   - 追跡しているファイルに docs_draft/ が無い (作業の記録をこのリポに置かない)。
 //   - 出力 (_site) の検査は scripts/i18n/checks/public.mjs (check-site)。ここでは純ロジック findHtmlComments を見る。
 //   - `_site` は読まない (CI では npm test がビルドの前に走る)。
@@ -14,7 +15,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-import { findHtmlComments } from '../../scripts/i18n/checks/public.mjs'
+import { findHtmlComments, isVerifiedGeneratedCopy, readCopyRecord } from '../../scripts/i18n/checks/public.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -49,9 +50,12 @@ test('ページのソースに HTML コメントが無い', (t) => {
 	if (!files) return t.skip('git が使えない')
 	const sources = files.filter(isPageSource)
 	assert.ok(sources.includes('index.html') && sources.includes('_layouts/default.html'), '陽性対照: ページのソースが読めていない')
+	const record = readCopyRecord(ROOT)
 	const hits = []
 	for (const f of sources) {
-		for (const c of findHtmlComments(readFileSync(join(ROOT, f), 'utf8'))) hits.push(`${f}: ${c.text.replace(/\s+/g, ' ').slice(0, 60)}`)
+		const bytes = readFileSync(join(ROOT, f))
+		if (isVerifiedGeneratedCopy(f, bytes, record)) continue
+		for (const c of findHtmlComments(bytes.toString('utf8'))) hits.push(`${f}: ${c.text.replace(/\s+/g, ' ').slice(0, 60)}`)
 	}
 	assert.deepEqual(hits, [])
 })

@@ -4,7 +4,7 @@
 //   node scripts/desktop-api/sync-reference.mjs --from <アプリのリポ> [--work-dir <フォルダ>] [--check-mode output|inputs]
 //   node scripts/desktop-api/sync-reference.mjs --from <アプリのリポ> --check [--work-dir <フォルダ>]
 //
-//   - 作る: 生成 → 公開の前の検査 → CSP の meta の差し込み、が全部通ったときだけ、写しと記録 (reference.source.json) を書く
+//   - 作る: 生成 → 公開の前の検査 → 目次のリンクの直し → CSP の meta の差し込み、が全部通ったときだけ、写しと記録 (reference.source.json) を書く
 //   - --check: 写しと記録が、アプリのリポの今の入力と合うかを見る。サイトの中には何も書かない
 //   - --check-mode: 記録に残す、古さの検査のしかた。output = 作り直した出力のバイトも比べる / inputs = 入力だけを比べる。
 //     --check のときは記録の値を使う
@@ -231,6 +231,27 @@ export function scanReference({ html, openapi, techNames, apiNames }) {
 	return findings
 }
 
+// ── 目次のリンク ────────────────────────────────────────────────────────────
+
+/**
+ * スクリプトの外の <a href="/…"> を href="#/…" にする (ほかのバイトは変えない)。
+ * 先に描いた目次は `/…` を指し、動き出した後に `#/…` へ変わる。サイトでは `/…` が別のページになるので、初めから `#/…` にする。
+ */
+export function rewriteMenuLinks(html) {
+	const { markup } = splitScripts(html)
+	let out = ''
+	let last = 0
+	for (const { 0: piece, index } of markup.matchAll(MARKUP_PIECE)) {
+		if (!/^<a[\s/]/i.test(piece)) continue
+		const fixed = piece.replace(ATTRIBUTE, (all, name, dq) =>
+			name.toLowerCase() === 'href' && /^\/(?!\/)/.test(dq ?? '') ? all.replace('"', '"#') : all,
+		)
+		out += html.slice(last, index) + fixed
+		last = index + piece.length
+	}
+	return out + html.slice(last)
+}
+
 // ── CSP の meta ─────────────────────────────────────────────────────────────
 
 /** 最初の <head> の直後に、inline のスクリプトのハッシュだけを許す CSP の meta を 1 つ入れる。 */
@@ -388,7 +409,7 @@ export function syncReference({ from, siteRoot, workDir, checkMode = 'output', a
 		if (listProblem) findings.push({ rule: 'names-list', where: INTERNAL_WORDS_REL, excerpt: listProblem })
 		if (findings.length > 0) return { ok: false, findings }
 
-		const bytes = Buffer.from(injectCsp(html), 'utf8')
+		const bytes = Buffer.from(injectCsp(rewriteMenuLinks(html)), 'utf8')
 		const record = {
 			desktop_ref: desktopRef,
 			tool: { path: TOOL_REL, args: TOOL_FLAGS, sha256: inputs.sha256.tool },
@@ -466,7 +487,7 @@ export function checkReference({ from, siteRoot, workDir, apiNames = API_NAMES }
 	if (!CHECK_MODES.includes(record.check_mode)) {
 		problems.push(`記録の check_mode が知らない値です: ${record.check_mode ?? 'なし'}`)
 	} else if (record.check_mode === 'output' && inputs) {
-		const rebuilt = attempt(() => injectCsp(buildHtml(from, workDir)))
+		const rebuilt = attempt(() => injectCsp(rewriteMenuLinks(buildHtml(from, workDir))))
 		if (rebuilt !== null) compare('作り直した出力の sha256', sha256(Buffer.from(rebuilt, 'utf8')), record.output?.sha256)
 	}
 	return { ok: problems.length === 0, problems }

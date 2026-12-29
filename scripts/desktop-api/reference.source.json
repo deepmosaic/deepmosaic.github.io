@@ -1,0 +1,32 @@
+{
+  "desktop_ref": {
+    "branch": null,
+    "commit": "aab18fd2897735f32e8bffd55cb4ad9dae9124ee"
+  },
+  "tool": {
+    "path": "scripts/build-local-api-docs.mjs",
+    "args": [
+      "--without-guide"
+    ],
+    "sha256": "0909b05e252252d39394bc4a41dffe96097c54721aa3a4df1cf459160d823737"
+  },
+  "generator_version": "2.88.0",
+  "openapi": {
+    "path": "docs/local-api/openapi.json",
+    "sha256": "9b60fc213a104ecb1533f27f04a8beff265f79f2ec315af200e6a58fdae63b3f",
+    "info_version": "1.0.0"
+  },
+  "template": {
+    "path": "docs/local-api/docs-template.hbs",
+    "sha256": "7f2e25f7562b9b7616a4967aa2190f98e3686fa4ba7cce17448820821eccb854"
+  },
+  "options": {
+    "path": "docs/local-api/redoc-options.json",
+    "sha256": "99cdea333764f93eac04abb0e4c93b6045a42c502b94a63f52c684acdd3eeb21"
+  },
+  "output": {
+    "path": "docs/api/reference/index.html",
+    "sha256": "2527a07b226d151ed00333b72109e457d8f8327d7b4dabc2af8ce87d32e162b1"
+  },
+  "check_mode": "output"
+}

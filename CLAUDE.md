@@ -106,7 +106,7 @@ npm run build && bundle exec jekyll build
     英中の docs の骨組み (`en/docs/index.html`・`en/docs/web/index.html`・`zh-tw/…`) は公開していて、台帳に載る (`src/lib/i18n-site-docs-skeleton.test.js`)。目次の訳は `_data/l10n/<lang>/docs_toc.yml` (id と並びは日本語と同じ)。
     **日本語の docs を直したら、英中の訳も同じ変更で直す** (節ごとの hash が合わないと `npm test` が落ちる)。手順: `node scripts/i18n/docs-diff.mjs` で直しが要る節を見る → 英中の同じ節を直す (画面の語はアプリの画面の文のとおり) → `node scripts/i18n/accept-site.mjs <訳の include> --section <節>` → `npm test`・ビルド・`node scripts/check-docs.mjs`・`node scripts/i18n/check-site.mjs _site`。sitemap の lastmod は日本語の docs と英中の docs で別々 (`_config.yml` の `last_modified_at_extra_paths`。日本語の docs は言語のフォルダを除く)。
     訳の中の画面の語は、アプリの画面の文をそのまま使う。英中の docs のページの出力は `checks/pages-docs.mjs` が日本語のページと構造 (id・目次・ページ内リンク・data-dl・画像・kv-row・`<details>`) を比べ、Web 版のリンクの言語・法務のリンクの `ja-link.html`・訳のあるページへのリンクの接頭辞を見る。
-  - `checks/ja-lang.mjs`: `<html lang>` と `og:locale` (ja `ja`/`ja_JP`、en `en`/`en_US`、zh-tw `zh-Hant-TW`/`zh_TW`)。`checks/lang-text.mjs`: 英中のページの見える文に仮名・簡体字・禁止語が無いこと (本体は `scripts/i18n/site-lint.mjs`、用語集の写しを読む)。`checks/store.mjs`: Store のボタンの出し分け (下の項)。
+  - `checks/ja-lang.mjs`: `<html lang>` と `og:locale` (ja `ja`/`ja_JP`、en `en`/`en_US`、zh-tw `zh-Hant-TW`/`zh_TW`)。`/docs/api/reference/` だけは `en` (仕様書は英語だけ)。`checks/lang-text.mjs`: 英中のページの見える文に仮名・簡体字・禁止語が無いこと (本体は `scripts/i18n/site-lint.mjs`、用語集の写しを読む)。`checks/store.mjs`: Store のボタンの出し分け (下の項)。
   - `checks/seo.mjs`: 内部リンクはディレクトリのページなら末尾スラッシュ (`/price/`・`/docs/#plan`)、`/company/*` だけはスラッシュ無し (permalink がスラッシュ無し)。`.html` の URL へリンクしない。`?checkout=` のリンクは `rel="nofollow"`。Organization の `sameAs` の正は `_data/site.yml` の `seo.same_as` で、`twitter:site` のアカウントを含む。
   - sitemap の `<lastmod>` は `_plugins/last_modified_at.rb` (ページのソースの最後のコミットの日時。部品・データに本文を持つページは `_config.yml` の `last_modified_at_extra_paths` に足す。浅いクローンでは出さないので CI の Checkout は `fetch-depth: 0`)。
     - 履歴の最初のコミット (親の無いコミット) しか当たらないページは、控え `_data/lastmod.yml` (ソースのパス → 日時) の日時を使う。控えは `bundle exec ruby scripts/write-lastmod.rb` が今の値で書き直す。回すのは控えを作り直すときだけ (書き直したらコミットする)。普段は回さなくてよく、手で直さない。テストは `src/lib/sitemap-lastmod.test.js` (一時の git リポで jekyll build する。Bundler が無ければ skip)。
@@ -117,6 +117,17 @@ npm run build && bundle exec jekyll build
   - Store へ向くリンクの行き先は Microsoft Store のインストーラを直接ダウンロードする URL `https://get.microsoft.com/installer/download/<ID>?referrer=appbadge&source=www.deepmosaic.co.jp` (3 言語で同じ。押すと小さなインストーラがダウンロードされ、開くと Microsoft Store を通して入る。応答は常にファイルの保存なので `target` を付けない。URL は `_includes/store-install-url.html` だけが組み、部品に ID を直書きしない。流入元は載せない)。JSON-LD の `downloadUrl` と `llms(-full).txt` は検索とクローラ向けにクエリの無い掲載ページ。
   - `_data/site.yml` の `distribution.store_enabled` は true のまま置く (false はダウンロードの導線が無くなるので検査がエラーにする)。読むのは部品 (`store-button.html` と Store 版だけの説明の部品) だけ。ほかのページに条件を書かない (一覧は `scripts/i18n/checks/store.mjs` の先頭)。動作環境の表には Store 版の行を置かない (入手先は Store だけ。検査が行の無いことを見る)。
   - 検査: `node scripts/i18n/check-site.mjs _site` (`checks/store.mjs`。バッジの画像・alt・寸法・行き先・target が無いこと・料金のカードのボタンの文・計測の目印と、出力のどこにもインストーラの受け口・配布物 (`download/latest`・`latest.json`・`setup.exe` など) が無いこと、Store のインストーラの URL (`STORE_INSTALLER_MARK`) は目印の付いた <a> とドロワーの先頭だけにあることを見る)。
+
+### デスクトップ API の仕様書の写し
+
+`/docs/api/reference/` は、アプリのリポの生成の道具が作った英語の仕様書の写し (layout を通らず、自分の CSP の meta を持つ)。
+
+- 写しは `docs/api/reference/index.html`、記録 (入力と出力の sha256) は `scripts/desktop-api/reference.source.json`。**どちらも手で直さない。** 文を直すときはアプリのリポの仕様を直してから作り直す。
+- 作る: `node scripts/desktop-api/sync-reference.mjs --from <アプリのリポ> [--work-dir <フォルダ>]`。アプリのリポは切り離された HEAD にする (枝の名前を記録に残さない)。
+- 古さの検査: 同じ命令に `--check`。公開の前に回し、落ちたら作り直す。
+- HTML コメントと inline の script の検査 (`checks/public.mjs`・`public-repo.test.js`・`i18n-site-csp.test.js`) は、記録とパス・sha256 が一致する写し 1 本だけを外す。例外を広げない。`_data/csp.yml` に写しのハッシュを足さない。
+- `.gitattributes` の `-text` を外さない (改行が変わると sha256 が合わなくなる)。`src/app.css` の `@source not` も外さない (写しの語が class として拾われる)。
+- ビルドの出力は `checks/desktop-api.mjs` が、写しが在ることと sha256 を見る。
 
 ## Conventions
 

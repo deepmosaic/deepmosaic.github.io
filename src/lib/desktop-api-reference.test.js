@@ -3,7 +3,8 @@
 //   node --test src/lib/desktop-api-reference.test.js
 //
 //   - 一時フォルダに、作り物のアプリのリポ (生成の道具・仕様・雛形。git で 1 コミット) と、作り物のサイトの根を作る
-//   - 引数・生成の呼び方・公開の前の検査・語の一覧の比べ・写しと記録・古さの検査・CSP の meta の差し込みを見る
+//   - 引数・生成の呼び方・公開の前の検査・語の一覧の比べ・写しと記録・古さの検査・目次のリンクの直し・CSP の meta の差し込みを見る
+//   - リポに置いた本物の写しと記録、写しに関わるビルド出力の検査 (scripts/i18n/checks/) も見る
 //   - CLI の根は本物のサイトなので、CLI は止まる入力だけで起動する
 
 import { test } from 'node:test'
@@ -36,13 +37,18 @@ import {
 	OUT_REL,
 	RECORD_REL,
 	REDOCLY_PKG_REL,
+	rewriteMenuLinks,
 	scanReference,
 	syncReference,
 	TEMPLATE_REL,
 	TOOL_FLAGS,
 	TOOL_REL,
 } from '../../scripts/desktop-api/sync-reference.mjs'
-import { API_NAMES, nameHash, TECH_NAMES } from './name-guard.js'
+import { makeContext } from '../../scripts/i18n/check-site.mjs'
+import checkCopyOutput from '../../scripts/i18n/checks/desktop-api.mjs'
+import checkLang from '../../scripts/i18n/checks/ja-lang.mjs'
+import checkComments, { isVerifiedGeneratedCopy, readCopyRecord } from '../../scripts/i18n/checks/public.mjs'
+import { API_NAMES, findApiNames, findNames, nameHash, TECH_NAMES } from './name-guard.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CLI = join(ROOT, 'scripts', 'desktop-api', 'sync-reference.mjs')
@@ -97,6 +103,7 @@ const TEMPLATE = `<!DOCTYPE html>
 <title>Sample API</title>
 </head>
 <body>
+<nav><a class="menu" href="/state">State</a></nav>
 <p>{{EXTRA}}</p>
 <script>${INLINE_BODY}</script>
 <script type="module">${MODULE_BODY}</script>
@@ -171,6 +178,8 @@ const synced = (target) => {
 }
 const render = (template = TEMPLATE, extra = FILES[EXTRA_REL], spec = FILES[OPENAPI_REL]) =>
 	template.replace('{{SPEC}}', () => JSON.stringify(JSON.parse(spec))).replace('{{EXTRA}}', () => extra)
+/** 道具の出力 html から置かれるはずの写し。 */
+const placed = (html) => injectCsp(html.replace('<a class="menu" href="/state">', '<a class="menu" href="#/state">'))
 const scan = (html, openapi = SPEC, apiNames = API) => scanReference({ html, openapi, techNames: TECH_NAMES, apiNames })
 const scanSpec = (spec) => scan(render(TEMPLATE, FILES[EXTRA_REL], specText(spec)), spec)
 const rulesOf = (findings) => [...new Set(findings.map((f) => f.rule))].sort()
@@ -397,11 +406,11 @@ test('R1 置き場: 公開の URL になるパスと、アプリのリポの中�
 	)
 })
 
-test('R1 作って置く: 写しは道具の出力に meta を差し込んだ物で、記録に全部の欄が在る', () => {
+test('R1 作って置く: 写しは道具の出力の目次のリンクを直して meta を差し込んだ物で、記録に全部の欄が在る', () => {
 	withFixture(({ base, desktop, site, target }) => {
 		synced(target)
 		const copy = readFileSync(join(site, OUT_REL))
-		assert.equal(copy.toString('utf8'), injectCsp(render()))
+		assert.equal(copy.toString('utf8'), placed(render()))
 
 		const text = read(site, RECORD_REL)
 		const commit = git(desktop, 'rev-parse', 'HEAD')
@@ -500,7 +509,7 @@ test('R2 文字: UTF-8 として壊れた出力は止め、先頭の BOM は落�
 		const template = `\ufeff${TEMPLATE}`
 		write(desktop, TEMPLATE_REL, template)
 		synced(target)
-		assert.equal(read(site, OUT_REL), injectCsp(render(template)))
+		assert.equal(read(site, OUT_REL), placed(render(template)))
 	})
 })
 
@@ -718,4 +727,143 @@ test('C4 壊れた入力: <head> が無い・既に CSP の meta が在る HTML 
 	assert.throws(() => injectCsp('<html><header></header><script>"<head></head>"</script></html>'), /<head>/)
 	assert.throws(() => injectCsp(injectCsp(render())), /CSP/)
 	assert.throws(() => injectCsp("<head><META content='x' HTTP-EQUIV=content-security-policy></head>"), /CSP/)
+})
+
+// ── 目次のリンク ────────────────────────────────────────────────────────────
+
+test('M1 リンクの直し: スクリプトの外の <a href="/…"> だけを #/… にし、ほかのバイトは変えない', () => {
+	const page = (root, item) => `<html><head><link href="data:,"></head><body>
+<a href="${root}">x</a><a class="x" href="${item}">x</a>
+<a href="https://example.com/">x</a><a href="//x/y">x</a><a href="#/z">x</a><a title=' href="/t"' data-href="/d" href="#a">x</a>
+<b href="/b">x</b> href="/text"
+<script>const a = '<a href="/queue">', b = "$&"</script>
+</body></html>`
+	const before = page('/', '/detections')
+	const after = rewriteMenuLinks(before)
+	assert.equal(after, page('#/', '#/detections'))
+	assert.equal(rewriteMenuLinks(after), after)
+	assert.deepEqual(hashesIn(injectCsp(after)), hashesIn(injectCsp(before)))
+})
+
+// ── ビルド出力の検査 ────────────────────────────────────────────────────────
+
+/** 一時フォルダに、記録 (null なら無し) を持つ根と、pages (相対パス → 中身) の _site を作り、検査に渡す ctx で fn を呼ぶ。 */
+function withSite({ record = null, pages }, fn) {
+	const root = mkdtempSync(join(tmpdir(), 'desktop-api-site-'))
+	try {
+		const siteDir = join(root, '_site')
+		mkdirSync(siteDir)
+		for (const [rel, content] of Object.entries(pages)) write(siteDir, rel, content)
+		if (record) write(root, RECORD_REL, JSON.stringify(record))
+		return fn(makeContext(siteDir, root))
+	} finally {
+		rmSync(root, { recursive: true, force: true })
+	}
+}
+
+test('L1 言語: 仕様書だけは en、案内は ja', () => {
+	const errors = (rel, lang) => withSite({ pages: { [rel]: `<html lang="${lang}"></html>` } }, checkLang)
+	assert.deepEqual(errors(OUT_REL, 'en'), [])
+	assert.equal(errors(OUT_REL, 'ja').length, 1)
+	assert.deepEqual(errors('docs/api/index.html', 'ja'), [])
+	assert.equal(errors('docs/api/index.html', 'en').length, 1)
+})
+
+const COMMENTED = '<html lang="en"><body><!-- x --></body></html>\n'
+const recordOf = (content) => ({ output: { path: OUT_REL, sha256: sha256(content) } })
+
+test('R8 例外の狭さ: コメントを数えないのは、パスと sha256 が記録と一致する写しだけ', () => {
+	const record = recordOf(COMMENTED)
+	const errors = (pages, rec = record) => withSite({ record: rec, pages }, checkComments)
+	assert.deepEqual(errors({ [OUT_REL]: COMMENTED }), [])
+	for (const [name, pages, rec] of [
+		['1 バイト変えた写し', { [OUT_REL]: COMMENTED.replace('x', 'y') }],
+		['改行が CRLF の写し', { [OUT_REL]: COMMENTED.replace('\n', '\r\n') }],
+		['別のパスの同じ中身', { 'docs/api/index.html': COMMENTED }],
+		['下の階層の同じ中身', { 'docs/api/reference/x/index.html': COMMENTED }],
+		['普通のページ', { 'index.html': '<p><!-- y --></p>' }],
+		['記録の無い根', { [OUT_REL]: COMMENTED }, null],
+		['出力の欄の無い記録', { [OUT_REL]: COMMENTED }, {}],
+	]) {
+		assert.equal(errors(pages, rec).length, 1, name)
+	}
+
+	const bytes = Buffer.from(COMMENTED)
+	assert.equal(isVerifiedGeneratedCopy(OUT_REL, bytes, record), true)
+	assert.equal(isVerifiedGeneratedCopy('index.html', bytes, record), false)
+	assert.equal(isVerifiedGeneratedCopy(OUT_REL, bytes, null), false)
+})
+
+test('R8 根の無い ctx でも例外にならず、コメントを数える', () => {
+	assert.equal(readCopyRecord(undefined), null)
+	const ctx = { listHtml: () => [OUT_REL], read: () => COMMENTED }
+	assert.equal(checkComments(ctx).length, 1)
+})
+
+test('R8 出力の検査: 写しが無い・1 バイトでも違えば落ち、記録の無い根では何もしない', () => {
+	const record = recordOf(COMMENTED)
+	const errors = (pages, rec = record) => withSite({ record: rec, pages }, checkCopyOutput)
+	assert.deepEqual(errors({ [OUT_REL]: COMMENTED }), [])
+	assert.equal(errors({ [OUT_REL]: `${COMMENTED} ` }).length, 1)
+	const top = '<html><head><link rel="canonical" href="https://www.deepmosaic.co.jp/"></head></html>'
+	assert.equal(errors({ 'index.html': top }).length, 1)
+	assert.deepEqual(errors({ 'index.html': '<p>ほかの検査の模型</p>' }), [])
+	assert.equal(errors({ [OUT_REL]: COMMENTED }, { output: { ...record.output, path: 'index.html' } }).length, 1)
+	assert.deepEqual(errors({}, null), [])
+})
+
+// ── 本物の写しと記録 ────────────────────────────────────────────────────────
+
+const COPY = readFileSync(join(ROOT, OUT_REL))
+const COPY_HTML = COPY.toString('utf8')
+const INLINE = /(<script\b[^>]*>)([\s\S]*?)<\/script>/g
+const COPY_MARKUP = COPY_HTML.replace(INLINE, '$1</script>')
+
+test('R4 記録と実物: sha256 と置き場が一致し、枝の名前・絶対パス・チケットの番号の形が無い', () => {
+	const text = read(ROOT, RECORD_REL)
+	const record = JSON.parse(text)
+	assert.deepEqual(record.output, { path: OUT_REL, sha256: sha256(COPY) })
+	assert.equal(record.desktop_ref.branch, null)
+	assert.doesNotMatch(text, /[a-z]:[\\/]|"[\\/]|\bT-\d/i)
+})
+
+test('R6 CSP: meta は 1 つで、ハッシュは写しの inline のスクリプト 2 つと過不足なく一致する', () => {
+	const scripts = [...COPY_HTML.matchAll(INLINE)]
+	assert.equal(scripts.length, 2)
+	assert.deepEqual(hashesIn(COPY_HTML), scripts.map(([, , body]) => hashOf(body)).sort())
+})
+
+test('R6 外を読む要素と、サイトの根からのリンクが、スクリプトの外に無い', () => {
+	assert.match(COPY_MARKUP, /<a\b[^>]*\shref="#\/./, '陽性対照: 先に描いた目次のリンク')
+	assert.doesNotMatch(COPY_MARKUP, /<(?:script|img)\b[^>]*\ssrc\s*=\s*["']?(?:https?:)?\/\//i)
+	assert.doesNotMatch(COPY_MARKUP, /<link\b[^>]*\shref\s*=\s*["']?(?:https?:)?\/\//i)
+	assert.doesNotMatch(COPY_MARKUP, /href="\//)
+})
+
+test('R6 埋め込まれた仕様: servers は 1 つだけで、全部の鍵と文字列に出さない名前が無い', () => {
+	const spec = JSON.parse(COPY_HTML.match(/const __redoc_definition = (.*);$/m)[1])
+	assert.deepEqual(spec.servers, [{ url: 'http://127.0.0.1:33376' }])
+	const texts = new Set()
+	const collect = (node) => {
+		if (typeof node === 'string') texts.add(node)
+		else if (node && typeof node === 'object') {
+			for (const [key, value] of Object.entries(node)) {
+				texts.add(key)
+				collect(value)
+			}
+		}
+	}
+	collect(spec)
+	assert.ok(texts.has('/v1/detections'), '陽性対照: 経路の名前')
+	assert.deepEqual([...texts].filter((text) => findNames(text, TECH_NAMES).length + findApiNames(text).length > 0), [])
+})
+
+test('R7 表記: 写しに @license が在る', () => {
+	assert.ok(COPY_HTML.includes('@license'))
+})
+
+test('写しは CSS の走査の対象から外す (仕様書の語を class として拾わない)', () => {
+	const lines = readFileSync(join(ROOT, 'src', 'app.css'), 'utf8').split(/\r?\n/)
+	assert.ok(lines.includes('@source "../docs/**/*.html";'), '陽性対照: docs/ は走査の対象')
+	assert.ok(lines.includes('@source not "../docs/api/reference";'))
 })
