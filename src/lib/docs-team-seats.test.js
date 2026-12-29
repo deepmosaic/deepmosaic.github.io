@@ -108,7 +108,8 @@ test('お見積り時のアカウント数を下限とする旧文言が残っ�
 })
 
 // 銀行振込の組織はアプリ内でアカウント数を即時に増減できないので、そう書かない。
-test(`「${SEAT_CHANGE_KEY}」は導入相談への連絡を案内し、アプリ内の即時反映や日割りを約束しない`, () => {
+// 差額の日割りは取引条件書の定め (運営が次回のご請求に加算する) なので書いてよい。
+test(`「${SEAT_CHANGE_KEY}」は導入相談への連絡を案内し、アプリ内の即時反映を約束しない`, () => {
 	// Arrange
 	const [row] = kvValues(html, SEAT_CHANGE_KEY)
 	assert.ok(row, `${SEAT_CHANGE_KEY} の行が無い`)
@@ -118,5 +119,5 @@ test(`「${SEAT_CHANGE_KEY}」は導入相談への連絡を案内し、アプ�
 
 	// Assert
 	assert.match(text, /導入相談/, `連絡先が書かれていない: ${text}`)
-	assert.doesNotMatch(text, /即時に反映|日割り/, `銀行振込の組織でできない約束が残っている: ${text}`)
+	assert.doesNotMatch(text, /即時|すぐに|アプリ|「請求」/, `銀行振込の組織でできない約束が残っている: ${text}`)
 })

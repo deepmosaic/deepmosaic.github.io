@@ -6,7 +6,7 @@
 //   - 役務の提供の時期: ダウンロード又はログイン後ただちに、有料プランは決済完了後
 //     (配布形態で区別しない)。旧文「登録後、ただちに利用が可能です」は実態と合わない。
 //   - 解約条件: 実在しない「マイページ」をやめ、プロフィールメニューの「プラン管理」→ 決済ポータル
-//     (`_includes/docs/02-account.html`)。「月の末日」で終わるのは法人の請求書払いだけで、個人向けは
+//     (`_includes/docs/02-account.html`)。「請求期間の末日」で終わるのは法人の請求書払いだけで、個人向けは
 //     支払済みの契約期間の末日まで有料プランのまま (docs の「解約の予約」)。
 //   - 動作環境の行を足し、詳細は `/spec` (`_data/spec.yml`) を参照させる。
 //   - 返品特約は「瑕疵」をやめ、使用許諾契約書・利用規約・(法人は) 見積書と取引条件書を参照させる。
@@ -26,7 +26,7 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8')
 const ASCT = 'company/asct.html'
 const ABOUT = 'company/about.html'
 const UPDATED = '2026-10-12'
-const ASCT_UPDATED = '2026-11-23'
+const ASCT_UPDATED = '2026-12-29'
 
 /** Liquid の `{% comment %}` と HTML コメントを落とす (表示されない文字列は検査対象外)。 */
 function stripComments(source) {
@@ -108,7 +108,7 @@ test('特商法: 役務の提供の時期はダウンロード又はサインイ
 	assert.doesNotMatch(value, /登録後、ただちに利用が可能です/)
 })
 
-test('特商法: 解約条件はプロフィールメニューの決済ポータルで、月の末日は法人だけ', () => {
+test('特商法: 解約条件はプロフィールメニューの決済ポータルで、請求期間の末日は法人だけ', () => {
 	// Act
 	const value = rowValue(read(ASCT), '解約条件')
 
@@ -117,14 +117,26 @@ test('特商法: 解約条件はプロフィールメニューの決済ポータ
 	assert.doesNotMatch(value, /マイページ/)
 	assert.match(value, /プロフィールメニュー/)
 	assert.match(value, /決済ポータル/)
-	// 「月の末日」で終わるのは法人の請求書払いの段落だけ (個人向けは支払済みの契約期間の末日まで)。
+	// 「請求期間の末日」で終わるのは法人の請求書払いの段落だけ (個人向けは支払済みの契約期間の末日まで)。
 	const paragraphs = rowHtml(read(ASCT), '解約条件').split(/<br\s*\/?>/).map(textOf)
 	const corporate = paragraphs.find((p) => p.includes('法人様'))
 	const personal = paragraphs.find((p) => p.includes('個人向け'))
 	assert.ok(corporate && personal, '個人向けと法人様の段落が無い')
-	assert.match(corporate, /月の末日/)
-	assert.doesNotMatch(personal, /月の末日/)
-	assert.doesNotMatch(value, /個人向け[^。]*月の末日/)
+	assert.match(corporate, /お申し出の日を含む 1 か月ごとの請求期間の末日/)
+	assert.match(corporate, /次の請求期間からの請求を停止/)
+	assert.match(corporate, /最低契約期間を定めるご契約の解約は、取引条件書の定めによります/)
+	assert.doesNotMatch(personal, /請求期間の末日/)
+	assert.doesNotMatch(value, /受けた月の末日/)
+})
+
+test('特商法: 法人の支払いの時期は、初回から 1 か月分・以後はご利用開始日と同じ日', () => {
+	const value = rowValue(read(ASCT), '支払いの時期及び方法')
+	assert.ok(value, '支払いの時期及び方法の行が無い')
+	assert.match(value, /法人様の請求書払い（銀行振込）のご契約は、初回は/)
+	assert.match(value, /最初のご入金を当社が確認した日）から 1 か月分をご請求し（日割りはありません）/)
+	assert.match(value, /以後は毎月、ご利用開始日と同じ日（同じ日が無い月は末日）/)
+	assert.match(value, /請求書の発行から 30 日以内/)
+	assert.doesNotMatch(value, /毎月 ?1 ?日|月末まで/)
 })
 
 test('特商法: 動作環境の行に Windows と /spec へのリンクがある', () => {
@@ -170,7 +182,7 @@ test('特商法: 行の順序 (所在地 → 電話番号 → メールアドレ
 	assert.equal(at('役務の提供の時期'), at('動作環境') + 1)
 })
 
-test('最終更新日: 特商法は 2026-11-23、会社概要は 2026-10-12', () => {
+test('最終更新日: 特商法は 2026-12-29、会社概要は 2026-10-12', () => {
 	assert.equal(lastUpdated(read(ASCT)), ASCT_UPDATED)
 	assert.equal(lastUpdated(read(ABOUT)), UPDATED)
 })

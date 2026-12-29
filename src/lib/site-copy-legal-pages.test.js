@@ -6,7 +6,7 @@
 //     = 利用規約 (`company/terms.html`) の最終更新日。値は 2026-10-12 で固定。
 //     アプリ側の同じ値 (同意画面・インストーラの使用許諾契約書) はアプリのテストが持つ。
 //     サイトで固定できるのは eula = terms = legal.yml まで。
-//   - 6 ページ (about / terms / privacy / cookie / eula / asct) の最終更新日を ISO の同じ日付にそろえる。
+//   - 6 ページ (about / terms / privacy / cookie / eula / asct) の最終更新日は ISO の形で MIN_DATE 以降 (ページごとに違ってよい)。
 //   - permalink は `/company/<slug>` (`.html` 無し・末尾スラッシュ無し)。同意画面 (desktop / web) が
 //     参照する `/company/eula` `/company/terms` `/company/privacy` もこれに含まれる。
 //   - フッターの法務リンク 6 本と、法務ページ間の相互リンクが実在する permalink を指す。
@@ -129,18 +129,6 @@ test('最終更新日: 6 ページすべてが ISO で MIN_DATE 以降 (同日�
 		assert.match(date, ISO_DATE, slug)
 		assert.ok(date >= MIN_DATE, `${slug}: ${date} < ${MIN_DATE}`)
 	}
-})
-
-// ここは版にも privacy にも連動しないページのうち asct / cookie が同日であることを見る。about は除く
-// (about の日付は site-copy-asct-delivery.test.js が固定し、上の MIN_DATE のテストが下限を見る)。
-test('最終更新日: privacy・版の eula / terms・about を除く 2 ページ (asct / cookie) は同日', () => {
-	// Act
-	const rest = SLUGS.filter((s) => !['privacy', 'eula', 'terms', 'about'].includes(s))
-	const dates = new Set(rest.map((s) => lastUpdated(read(pageOf(s)))))
-
-	// Assert
-	assert.equal(rest.length, 2)
-	assert.equal(dates.size, 1, `日付が揃っていない: ${[...dates].join(', ')}`)
 })
 
 // --- 4. permalink ---

@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 65bd80df9d62f287
+  team: 9410fed8808474d3
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -144,7 +144,7 @@ hash:
       <li>Contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>. We'll ask about the number of accounts you plan to use and your requirements</li>
       <li>We send you a quote. It lists the <strong>company name, number of accounts, price per account, detection time per account (or unlimited), maintenance fee, what the monthly fee covers, contract type, and payment due date</strong>. Along with it, we send our terms and conditions of the transaction and a purchase order form</li>
       <li>If the quote is acceptable, place your order with the purchase order form. After confirming your order, we send you an order acknowledgment</li>
-      <li>For each month of use, we send an invoice for that month (one month's worth, with no proration). Pay by <strong>bank transfer</strong> (you pay the transfer fees; the payment due date is stated in the quote and on the invoice)</li>
+      <li>We send an invoice for the first month (a full month, with no proration). Pay by <strong>bank transfer</strong> (you pay the transfer fees; the payment due date is stated in the quote and on the invoice)</li>
       <li><strong>Your contract becomes active</strong> as soon as we confirm your payment. At the same time, we send <strong>the "<span lang="ja" data-ja-allowed>組織のご利用を開始できます</span>" (You can start using your organization) welcome email with your organization code</strong> to the email address you registered when requesting the quote</li>
       <li>Install the app and <strong>sign in with the email address that received the welcome email</strong>, and you automatically join as the organization's admin (admins don't enter an organization code). Other members can join by selecting "Have an organization code? (business)" on the sign-in screen, entering the organization code from the welcome email in the "Organization code" field, and signing in (see "Joining with an organization code" and "Joining from the link in the welcome email" above)</li>
       <li>Invite members from "Organization management" (see "Inviting members" above)</li>
@@ -157,11 +157,11 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Billing cycle</div>
-        <div class="kv-val">We issue <strong>one month's invoice for each month of use</strong> (no proration). Payment is due within the number of days stated in the quote (standard: 30 days from the date of issue). Your usage period is extended only for the months whose payment we have confirmed. There is no minimum term and no initial fee</div>
+        <div class="kv-val">The first invoice covers <strong>one full month</strong> from your start date, which is the day we confirm your first payment (no proration). After that, we issue an invoice <strong>every month on the same day as your start date</strong> (or on the last day of the month if that month has no such day), covering one month from that day. Payment is due within the number of days stated in the quote (standard: 30 days from the date of issue). From the second month, your usage period moves forward one month at a time without waiting for payment. There is no minimum term and no initial fee</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Changing the number of accounts</div>
-        <div class="kv-val">To increase or decrease the number of accounts, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>. We'll prepare a quote for the new number of accounts and apply it to invoices from the following month onward (see below for the lower limit when reducing)</div>
+        <div class="kv-val">To increase or decrease the number of accounts, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>. We'll prepare a quote for the new number of accounts. For added accounts, the prorated difference from the day they are added to the end of that monthly billing period is added to your next invoice. Reductions apply from the first day of the next billing period (see below for the lower limit when reducing)</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Lower limit when reducing</div>
@@ -169,7 +169,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">Cancellation</div>
-        <div class="kv-val">To discuss cancellation or payment methods, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> (or our contact form). There is no cancellation penalty</div>
+        <div class="kv-val">To discuss cancellation or payment methods, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> (or our contact form). After you ask to cancel, you can keep using the service until the end of the monthly billing period that includes the day of your request, and we stop billing from the next billing period (no prorated refunds). There is no cancellation penalty. If your contract sets an individual minimum contract period, cancellation follows the terms and conditions of the transaction</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">If payment can't be confirmed</div>

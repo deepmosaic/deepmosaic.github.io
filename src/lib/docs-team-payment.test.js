@@ -2,7 +2,7 @@
 //
 //   node --test src/lib/docs-team-payment.test.js
 //
-// 組織の月額はご利用月ごとの月次請求書による**銀行振込**で、日割り・カードの自動更新・お支払いのリンクは無い。
+// 組織の月額は、ご利用開始日から 1 か月ごとの月次請求書による**銀行振込**で、日割り・カードの自動更新・お支払いのリンクは無い。
 // ここでは**広げすぎ (カード / リンク / 日割りが残る) と狭めすぎ (銀行振込が消える)**の両方を固定する。
 // 以前にカードで契約した組織の操作 (決済ポータル) は段落 1 つに限って残す。
 //
@@ -55,27 +55,64 @@ test('お支払い方法の行は請求書による銀行振込だけを案内�
 	assert.doesNotMatch(value, /クレジットカード/, `法人で使えないカード払いを案内している: ${value}`)
 })
 
-test('ご請求のサイクルはご利用月ごとの 1 か月分で、日割りが無いと書いてある', () => {
+test('ご請求のサイクルは初回から 1 か月分・以後はご利用開始日と同じ日で、日割りが無いと書いてある', () => {
 	// Arrange
 	const value = kvValue(html, 'ご請求のサイクル')
 	assert.ok(value, 'ご請求のサイクルの行が無い')
 
 	// Act / Assert
-	assert.match(value, /ご利用月ごとに 1 か月分/, `月次請求書の説明が無い: ${value}`)
+	assert.match(value, /最初のご入金を当社が確認した日/, `ご利用開始日の説明が無い: ${value}`)
+	assert.match(value, /毎月、ご利用開始日と同じ日（同じ日が無い月は末日）/, `請求の日の説明が無い: ${value}`)
+	assert.match(value, /ご入金を待たずに 1 か月ごとに進みます/, `ご利用期間の進み方が無い: ${value}`)
+	assert.doesNotMatch(value, /毎月 ?1 ?日|月末まで|確認した月の分だけ/, `暦の月で区切る説明が残っている: ${value}`)
 	assert.match(value, /日割りはありません/, `日割りが無いことが書かれていない: ${value}`)
 	assert.match(value, /30 日/, `標準の支払期日が書かれていない: ${value}`)
 	assert.doesNotMatch(value, /自動決済|自動更新/, `カードの自動更新が残っている: ${value}`)
 })
 
+test('アカウント数の変更と解約は、暦の月でなく請求書・請求期間で区切る', () => {
+	// Arrange
+	const seats = kvValue(html, 'アカウント数の変更')
+	const cancel = kvValue(html, '解約')
+
+	// Act / Assert
+	assert.match(seats, /追加した日からその 1 か月ごとの請求期間の末日までの差額を日割りで次回のご請求に加算/)
+	assert.match(seats, /減らす分は次の請求期間の初日から適用/)
+	assert.match(cancel, /お申し出の日を含む 1 か月ごとの請求期間の末日まで/)
+	assert.match(cancel, /次の請求期間からの請求を停止/)
+	assert.match(cancel, /日割りの返金はありません/)
+	assert.match(cancel, /最低契約期間を定めるご契約の解約は、取引条件書の定めによります/)
+	assert.doesNotMatch(`${seats}${cancel}`, /翌月|月末|当月/)
+})
+
+test('英中の組織の章も、同じ請求の日・ご利用期間・解約の区切りを書き、前の決まりの文が無い', () => {
+	const cases = {
+		en: {
+			has: [/every month on the same day as your start date/, /without waiting for payment/, /billing period that includes the day of your request/, /prorated difference from the day they are added/, /Reductions apply from the first day of the next billing period/, /minimum contract period/],
+			stale: /each month of use|months whose payment we have confirmed|following month/,
+		},
+		'zh-tw': {
+			has: [/每月在與開始使用日相同的日期/, /無需等待入帳，使用期間會逐月延續/, /包含提出日在內的每月請款期間的最後一天/, /差額按日比例計算，加計於下次請款/, /自下一個請款期間的第一天起適用/, /最低合約期間/],
+			stale: /每個使用月份|已確認入帳的月份|次月以後/,
+		},
+	}
+	for (const [lang, { has, stale }] of Object.entries(cases)) {
+		const text = textOf(stripComments(readFileSync(TEAM_DOC.replace(/07-team\.html$/, `${lang}/07-team.html`), 'utf8')))
+		for (const re of has) assert.match(text, re, `${lang}: ${re}`)
+		assert.doesNotMatch(text, stale, `${lang}: 前の決まりの文が残っている`)
+	}
+})
+
 test('導入の流れにお支払いのリンク・日割り・カードの即時決済が無い', () => {
 	// Arrange
-	const stale = ['お支払いのリンク', '初月はご利用開始日から月末までの日割り', '即時決済', '請求書払い（銀行振込またはクレジットカード']
+	const stale = ['ご利用月ごとに、その月の分', '確認した月の分だけ', 'お支払いのリンク', '初月はご利用開始日から月末までの日割り', '即時決済', '請求書払い（銀行振込またはクレジットカード']
 
 	// Act
 	const found = stale.filter((phrase) => docText.includes(phrase))
 
 	// Assert
-	assert.deepEqual(found, [], `カード払いの旧い説明が残っている: ${found.join(' / ')}`)
+	assert.deepEqual(found, [], `前の決まりの説明が残っている: ${found.join(' / ')}`)
+	assert.match(docText, /最初の 1 か月分（日割りはありません）の請求書をお送りします/)
 })
 
 test('決済ポータルは以前のカード契約の組織に限って案内する (新規の契約に広げない)', () => {

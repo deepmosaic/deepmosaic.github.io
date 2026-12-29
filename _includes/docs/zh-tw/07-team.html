@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 65bd80df9d62f287
+  team: 9410fed8808474d3
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -144,7 +144,7 @@ hash:
       <li>請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>與我們聯絡。我們會詢問預計使用的帳號數與需求</li>
       <li>我們會寄送報價單。報價單中記載<strong>公司名稱、帳號數、每個帳號的單價、每個帳號的偵測時間（或無限制）、維護管理費用、月費所包含的範圍、合約形式與付款期限</strong>。同時會一併寄送交易條件書與訂購單</li>
       <li>若同意報價內容，請以訂購單訂購。確認訂單後，我們會寄送訂單確認書</li>
-      <li>每個使用月份，我們會寄送該月份（1 個月份，不按日比例計算）的請款單。請以<strong>銀行轉帳</strong>付款（轉帳手續費由客戶負擔。付款期限記載於報價單與請款單）</li>
+      <li>我們會寄送最初 1 個月份（不按日比例計算）的請款單。請以<strong>銀行轉帳</strong>付款（轉帳手續費由客戶負擔。付款期限記載於報價單與請款單）</li>
       <li>一經確認入帳，<strong>合約即生效</strong>。同時，我們會將<strong>記載組織代碼的「<span lang="ja" data-ja-allowed>組織のご利用を開始できます</span>」（現在可以開始使用組織）開通通知郵件</strong>，寄送至報價時登記的電子郵件地址</li>
       <li>安裝應用程式，並以<strong>收到開通通知郵件的電子郵件地址登入</strong>後，即會自動以組織的管理員身分加入（管理員不需輸入組織代碼）。其他成員在登入畫面按下「持有組織代碼者（企業）」，在「組織代碼」欄位輸入開通通知郵件中的組織代碼並登入，即可加入（請參閱上方的「以組織代碼加入」「從開通通知郵件中的連結加入」）</li>
       <li>從「組織管理」邀請成員（請參閱上方的「邀請成員」）</li>
@@ -157,11 +157,11 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">請款週期</div>
-        <div class="kv-val">我們會<strong>每個使用月份開立 1 個月份</strong>的請款單（不按日比例計算）。付款期限為報價單中記載的天數（標準為開立後 30 天）。使用期間只會依已確認入帳的月份延長。沒有最低使用期間，也沒有初始費用</div>
+        <div class="kv-val">首次的請款單涵蓋自開始使用日（本公司確認首次入帳的日期）起的 <strong>1 個月份</strong>（不按日比例計算）。之後<strong>每月在與開始使用日相同的日期</strong>（當月沒有該日期時為當月最後一天），開立自該日起 1 個月份的請款單。付款期限為報價單中記載的天數（標準為開立後 30 天）。自第 2 個月起，無需等待入帳，使用期間會逐月延續。沒有最低使用期間，也沒有初始費用</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">變更帳號數</div>
-        <div class="kv-val">帳號數的增減，請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>與我們聯絡。我們會依變更後的帳號數重新報價，並反映在次月以後的請款單（可減少的下限請見下方）</div>
+        <div class="kv-val">帳號數的增減，請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>與我們聯絡。我們會依變更後的帳號數重新報價。增加的部分，會將自增加日起至該每月請款期間最後一天為止的差額按日比例計算，加計於下次請款；減少的部分，自下一個請款期間的第一天起適用（可減少的下限請見下方）</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">可減少的下限</div>
@@ -169,7 +169,7 @@ hash:
       </div>
       <div class="kv-row">
         <div class="kv-key">取消訂閱</div>
-        <div class="kv-val">取消訂閱與付款方式的相關諮詢，請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>（或聯絡我們）提出。沒有違約金</div>
+        <div class="kv-val">取消訂閱與付款方式的相關諮詢，請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>（或聯絡我們）提出。提出取消訂閱後，可繼續使用至包含提出日在內的每月請款期間的最後一天，並自下一個請款期間起停止請款（不按日比例退款）。沒有違約金。個別訂有最低合約期間的合約，其取消依交易條件書的規定辦理</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">無法確認付款時</div>
