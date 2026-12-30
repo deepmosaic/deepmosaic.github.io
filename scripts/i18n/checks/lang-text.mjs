@@ -9,6 +9,9 @@ import { visibleTexts, lintText } from '../site-lint.mjs'
 /** 英語のデスクトップ API の案内の <code> の中だけで許す、API の値 (つづりは API の仕様のまま) */
 const API_VALUES = { page: 'en/docs/api/index.html', where: 'text <code>', words: ['cancelled'] }
 const isApiValue = (rel, where, word) => rel === API_VALUES.page && where === API_VALUES.where && API_VALUES.words.includes(word)
+/** 同じ案内の <code> の全体が、つなぐアプリのコマンドと同じときだけ許す (名前はそのアプリの物なので変えられない) */
+const CLIENT_COMMANDS = ['codex mcp login deepmosaic']
+const isClientCommand = (rel, where, text) => rel === API_VALUES.page && where === API_VALUES.where && CLIENT_COMMANDS.includes(text.trim())
 
 const LANGS = [
 	{ prefix: 'en/', lang: 'en' },
@@ -21,6 +24,7 @@ export default function check(ctx) {
 		for (const rel of ctx.listHtml(prefix)) {
 			const pageRemoval = `/${rel}`.includes('/mosaic-removal/')
 			for (const item of visibleTexts(ctx.read(rel))) {
+				if (isClientCommand(rel, item.where, item.text)) continue
 				const allowRemoval = pageRemoval || item.allowRemoval === true
 				for (const v of lintText(lang, item.text, { allowRemoval })) {
 					if (isApiValue(rel, item.where, v.word)) continue

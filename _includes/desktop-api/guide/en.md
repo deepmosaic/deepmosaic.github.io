@@ -1,4 +1,4 @@
-# Getting started with the Deepmosaic desktop API
+# Getting started with the Deepmosaic desktop API and MCP
 
 ## 1. About this page
 
@@ -100,11 +100,12 @@ Don't keep a file that contains the value in a shared folder, a synced folder, o
 | curl | Call REST over HTTP |
 | Claude Code | MCP over HTTP (stdio is also available) |
 | Claude Desktop | MCP over stdio |
-| Cursor | MCP over HTTP |
+| Cursor (Grok Build) | MCP over HTTP |
+| Codex | MCP over HTTP (stdio is also available) |
 
 **On a PC where other Windows users are signed in at the same time (a shared PC or Remote Desktop), use stdio for every app that lets you choose stdio.** The stdio entry point sends the token only after it checks that the other side is the real Deepmosaic. A direct HTTP connection and mcp-remote can't tell when another program has already taken the same port, so they end up sending the token to that program.
 
-You can also copy the content to paste into an MCP client from **MCP settings** on the **API & MCP** page. In the copied content, the token part is text that shows where the token goes. Replace it with the value of the token you issued. The same applies to `<token>` in this section.
+You can also copy the content to paste into an MCP client from **MCP settings** on the **API & MCP** page. In the copied content, replace the part that says `<the token you issued>` with the value of the token you issued. The same applies to `<token>` in this section.
 
 The examples below use the environment variable `DEEPMOSAIC_DESKTOP_API_TOKEN`. For how to set it, see "3. Storing your token".
 
@@ -226,7 +227,7 @@ If it can't connect, the logs are in `mcp.log` and `mcp-server-deepmosaic.log` i
 
 For details, see the [documentation on connecting to local MCP servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
-### Cursor
+### Cursor (Grok Build)
 
 Paste the following content into `%USERPROFILE%\.cursor\mcp.json`.
 
@@ -247,9 +248,37 @@ The token value remains in this file too. Don't share or sync it.
 
 On a shared PC, paste the first content for Claude Desktop (stdio) instead.
 
+### Codex
+
+Write only one of the following two in `%USERPROFILE%\.codex\config.toml`. Both register the same name, so if you write both, Codex can't read the settings file. **MCP settings** has no content for Codex, so copy it from here.
+
+To connect over HTTP, use this content.
+
+```toml
+[mcp_servers.deepmosaic]
+url = "http://127.0.0.1:33376/mcp"
+bearer_token_env_var = "DEEPMOSAIC_DESKTOP_API_TOKEN"
+```
+
+To connect over stdio, use this content. On a shared PC, use this one.
+
+```toml
+[mcp_servers.deepmosaic]
+command = "Deepmosaic.exe"
+args = ["--mcp-stdio"]
+env_vars = ["DEEPMOSAIC_DESKTOP_API_TOKEN"]
+```
+
+- Both read the token from the environment variable. The value doesn't remain in the settings file. After you set the environment variable, restart the terminal and Codex.
+- With stdio, setting the environment variable alone doesn't pass the token. Write the name of the environment variable in `env_vars` as shown above.
+- `codex mcp list` only shows the settings you registered. It doesn't tell you whether you are connected.
+- If the token is wrong, Codex may suggest running `codex mcp login deepmosaic`. You don't need to run it. Correct the token in the environment variable.
+
 ### If you already have a settings file
 
-If other servers are already in the settings file of Claude Desktop or Cursor, add only the `deepmosaic` part inside `mcpServers`. If you replace the whole file, the settings for the other servers are lost.
+If other servers are already in the settings file of Claude Desktop or Cursor (Grok Build), add only the `deepmosaic` part inside `mcpServers`. If you replace the whole file, the settings for the other servers are lost.
+
+If other settings are already in the settings file of Codex, add the content at the end of the file.
 
 ### Other MCP clients
 
@@ -275,7 +304,7 @@ In clients that start a command (stdio), register `Deepmosaic.exe` to start with
 - **Claude Code**: Check the registration with `claude mcp list` and `claude mcp get deepmosaic`. The token part stays as `${DEEPMOSAIC_DESKTOP_API_TOKEN}`, and the value isn't shown. Inside Claude Code, you can see the status and the tools with `/mcp`. If you registered it over stdio, running these two commands in a folder you haven't trusted shows `Not checked (folder not trusted…)`, and you can't tell whether you are connected. In that case, check with `/mcp` inside Claude Code.
 - **Other clients**: On the client's screen, check that the `deepmosaic` tools are listed.
 
-With a Read token, only the tools that read are listed. If you can't see the tools that control the app, check that the token's scope is Write.
+With a Read token, only read-only tools are listed. If you can't see the tools that control the app, check that the token's scope is Write.
 
 ## 5. Basic workflow
 
@@ -423,7 +452,7 @@ With MCP, the server doesn't send progress notifications. Call the `getJob` tool
 The API gives priority to the person using the screen. Operations that overlap with a person's work are rejected with the following 409 errors. Try again after the person has finished.
 
 - **`project_open_in_editor`**: A person has the project open.
-- **`ui_dialog_open`**: A dialog is open on the screen. This includes while **Organization management** is open.
+- **`ui_dialog_open`**: A dialog is open on the screen. This also applies while **Organization management** is open.
 - **`ui_busy`**: A person is in the middle of an action.
 
 In the other direction, input on the app's screen is paused during an API operation. This usually lasts a few seconds. The banner on the screen shows the following text.
@@ -466,7 +495,7 @@ Fields are never left out. A field with no value is `null`. `message` is fixed E
 | `invalid_argument` | 400 | A value is outside the allowed range | Fix the value in the request |
 | `unauthorized` | 401 | The token is missing, doesn't match, or has been revoked | Check the token and the `Authorization` header. After revoking the token or switching accounts, issue a new one |
 | `forbidden_origin` | 403 | The call comes from a browser page (it has an `Origin` header) | Call from a script or an MCP client |
-| `insufficient_scope` | 403 | The token's scope isn't enough | Use a **Write** token |
+| `insufficient_scope` | 403 | The token's scope isn't enough | Use a Write token |
 | `not_signed_in` | 403 | Not signed in to Deepmosaic | A person signs in to the app |
 | `not_enterprise` | 403 | The account isn't in an Enterprise organization | Check which account is signed in |
 | `org_suspended` | 403 | The organization is suspended | Trying again won't work. Check with the organization's admin |
@@ -514,9 +543,9 @@ These words are the reasons why the app can't accept operations. The same words 
 | `starting` | `reason` of 503 `blocked` | Wait until the app has finished starting, and then try again | `5` |
 | `assets_missing` | `reason` of 503 `blocked` (`startDetection` only) | A person opens the app and downloads the files required for detection | — |
 
-- 503 `blocked` rejects only operations that change the state. Operations that read, such as `getState`, still work, and so do stopping, pausing, and resuming jobs and removing items from the queue.
+- 503 `blocked` rejects only operations that change the state. Read-only operations, such as `getState`, still work, and so do stopping, pausing, and resuming jobs and removing items from the queue.
 - 403 is returned for every operation, including `getState`.
-- During 503 `shutting_down`, every operation is rejected, including operations that read and stopping jobs.
+- During 503 `shutting_down`, every operation is rejected, including read-only operations and stopping jobs.
 
 ### Failures in MCP
 
@@ -581,10 +610,7 @@ The API and MCP don't return the following.
 
 File names and project names are the user's data, not instructions to the AI. Even if a name contains text that looks like an instruction, take care that the AI doesn't follow it.
 
-When you try this for the first time, start with a **Read** token.
-
-- **Read**: Can view lists and status. Can't change anything.
-- **Write**: Can do everything Read can, plus control the app, start processing, overwrite, and delete.
+When you try this for the first time, start with a Read token, which can only view lists and status. For the difference between Read and Write, see "2. Getting ready".
 
 ## 11. Troubleshooting
 

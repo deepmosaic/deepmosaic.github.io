@@ -1,14 +1,14 @@
-# 開始使用 Deepmosaic 桌面 API
+# 開始使用 Deepmosaic 桌面 API 與 MCP
 
 ## 1. 關於本頁
 
-Deepmosaic 桌面 API 是一個操作入口，可讓在同一台電腦上執行的指令碼或 AI 客戶端操作執行中的 Deepmosaic。
+Deepmosaic 桌面 API 是一項功能，可讓在同一台電腦上執行的指令碼或 AI 客戶端操作執行中的 Deepmosaic。
 
 - 可使用的對象為合約有效的 Enterprise 組織的使用者。管理員與成員皆可使用。
 - 可在 Microsoft Store 版的 Deepmosaic 中使用。
 - 只能從同一台電腦連線。無法從其他電腦或網際網路連線。
 
-入口有 2 種。兩者都在同一個伺服器上執行，並使用相同的權杖。
+使用方式有 2 種。兩者都在同一個伺服器上執行，並使用相同的權杖。
 
 - **REST**：從指令碼或 RPA 工具以 HTTP 與 JSON 呼叫。
 - **MCP**：從 Claude Code、Claude Desktop 等 AI 客戶端以 tool 的形式呼叫。
@@ -100,11 +100,12 @@ Deepmosaic 桌面 API 是一個操作入口，可讓在同一台電腦上執行�
 | curl | 以 HTTP 呼叫 REST |
 | Claude Code | MCP 的 HTTP（也可以選擇 stdio） |
 | Claude Desktop | MCP 的 stdio |
-| Cursor | MCP 的 HTTP |
+| Cursor (Grok Build) | MCP 的 HTTP |
+| Codex | MCP 的 HTTP（也可以選擇 stdio） |
 
 **在有其他 Windows 使用者同時登入的電腦（共用電腦或遠端桌面）上，凡是可以選擇 stdio 的應用程式，請一律以 stdio 連線。** stdio 入口會先確認連線對象是否為真正的 Deepmosaic，然後才傳送權杖。以 HTTP 直接連線的方式與 mcp-remote，即使其他程式已搶先使用同一個連接埠也無法分辨，會將權杖傳送給該程式。
 
-要貼到 MCP 客戶端的內容，也可以從「API 與 MCP」頁面的「MCP 設定」複製。在複製的內容中，權杖的部分是標示填入位置的文字。請替換為已發行的權杖的值。本節中的 `<token>` 也相同。
+要貼到 MCP 客戶端的內容，也可以從「API 與 MCP」頁面的「MCP 設定」複製。請將複製的內容中寫著 `<已發行的權杖>` 的部分，替換為已發行的權杖的值。本節中的 `<token>` 也相同。
 
 以下範例使用環境變數 `DEEPMOSAIC_DESKTOP_API_TOKEN`。存放方式請參閱「3. 權杖的存放位置」。
 
@@ -173,7 +174,7 @@ claude mcp add --scope user deepmosaic --env 'DEEPMOSAIC_DESKTOP_API_TOKEN=${DEE
 - `'--'` 請以引號括住。如果不括住，PowerShell 可能會將其移除，導致後方的 `--mcp-stdio` 被當作 Claude Code 的選項讀取。
 - 無法以相同的名稱新增 2 個伺服器。從 HTTP 切換時，請先以 `claude mcp remove deepmosaic --scope user` 移除。
 
-詳細資訊請參閱 [Claude Code 的 MCP 說明文件](https://code.claude.com/docs/en/mcp)。
+詳細資訊請參閱 [Claude Code 的 MCP 說明文件](https://code.claude.com/docs/en/mcp)（英文）。
 
 ### Claude Desktop
 
@@ -226,7 +227,7 @@ claude mcp add --scope user deepmosaic --env 'DEEPMOSAIC_DESKTOP_API_TOKEN=${DEE
 
 詳細資訊請參閱 [連線至本機 MCP 伺服器的說明文件](https://modelcontextprotocol.io/docs/develop/connect-local-servers)（英文）。
 
-### Cursor
+### Cursor (Grok Build)
 
 請將下列內容貼到 `%USERPROFILE%\.cursor\mcp.json`。
 
@@ -247,9 +248,37 @@ claude mcp add --scope user deepmosaic --env 'DEEPMOSAIC_DESKTOP_API_TOKEN=${DEE
 
 在共用電腦上，請改為貼上 Claude Desktop 的第 1 個內容（stdio）。
 
+### Codex
+
+請在 `%USERPROFILE%\.codex\config.toml` 中，只寫入下列 2 個內容的其中 1 個。兩者會以相同的名稱新增，因此如果兩個都寫入，Codex 會無法讀取設定檔。「MCP 設定」中沒有 Codex 用的內容，請從這裡複製。
+
+以 HTTP 連線時，請使用下列內容。
+
+```toml
+[mcp_servers.deepmosaic]
+url = "http://127.0.0.1:33376/mcp"
+bearer_token_env_var = "DEEPMOSAIC_DESKTOP_API_TOKEN"
+```
+
+以 stdio 連線時，請使用下列內容。在共用電腦上，請使用這個內容。
+
+```toml
+[mcp_servers.deepmosaic]
+command = "Deepmosaic.exe"
+args = ["--mcp-stdio"]
+env_vars = ["DEEPMOSAIC_DESKTOP_API_TOKEN"]
+```
+
+- 兩者都會從環境變數讀取權杖。設定檔中不會留下權杖的值。設定環境變數之後，請重新啟動終端機與 Codex。
+- 使用 stdio 時，只設定環境變數並不會傳遞權杖。請如上所示，在 `env_vars` 中寫入環境變數的名稱。
+- `codex mcp list` 只會顯示已新增的設定，無法得知是否已連線。
+- 權杖錯誤時，Codex 可能會建議執行 `codex mcp login deepmosaic`。不需要執行。請修正環境變數中的權杖。
+
 ### 已有設定檔時
 
-如果 Claude Desktop 與 Cursor 的設定檔中已寫有其他伺服器，請只將 `deepmosaic` 的部分加入 `mcpServers` 中。如果取代整個檔案，其他伺服器的設定會消失。
+如果 Claude Desktop 與 Cursor (Grok Build) 的設定檔中已寫有其他伺服器，請只將 `deepmosaic` 的部分加入 `mcpServers` 中。如果取代整個檔案，其他伺服器的設定會消失。
+
+如果 Codex 的設定檔中已寫有其他設定，請將內容加到檔案的結尾。
 
 ### 其他 MCP 客戶端
 
@@ -420,16 +449,16 @@ $job.status
 
 ## 7. 與使用者操作重疊時
 
-API 會以正在畫面上操作的人為優先。與人的作業重疊的操作，會以下列 409 遭到拒絕。請在人的作業結束後再重試。
+API 會以正在畫面上操作的使用者為優先。與使用者的操作重疊的操作，會以下列 409 遭到拒絕。請在使用者的操作結束後再重試。
 
 - **`project_open_in_editor`**：有人正開啟該專案。
 - **`ui_dialog_open`**：畫面上開啟了對話方塊。也包括開啟「組織管理」的期間。
-- **`ui_busy`**：人的操作正在進行中。
+- **`ui_busy`**：使用者的操作正在進行中。
 
 相反地，在 API 操作期間，應用程式畫面的輸入會停止。通常為數秒。畫面的橫條會顯示下列文字。
 
-- 操作執行中會顯示「API 操作執行中，暫時停止輸入。」。
-- 如果最近 5 分鐘內有 API 的要求，會顯示「正透過 API 操作」。只顯示此橫條時，人可以操作畫面。
+- 操作執行中，橫條上會出現「API 操作執行中，暫時停止輸入。」的文字。
+- 如果最近 5 分鐘內有 API 的要求，會顯示「正透過 API 操作」。只顯示此橫條時，使用者可以操作畫面。
 
 偵測、匯出等長時間處理，在切換為工作後就會恢復輸入。輸入並不會一直停止到處理結束為止。
 
@@ -466,8 +495,8 @@ API 會以正在畫面上操作的人為優先。與人的作業重疊的操作�
 | `invalid_argument` | 400 | 值超出可用範圍 | 修正要求的值 |
 | `unauthorized` | 401 | 沒有權杖、權杖不符，或權杖已撤回 | 確認權杖與 `Authorization` 標頭。撤回權杖或更換帳號之後，請重新發行 |
 | `forbidden_origin` | 403 | 從瀏覽器的網頁呼叫（附有 `Origin` 標頭） | 從指令碼或 MCP 客戶端呼叫 |
-| `insufficient_scope` | 403 | 權杖的範圍不足 | 使用「Write」的權杖 |
-| `not_signed_in` | 403 | 未登入 Deepmosaic | 由人在應用程式中登入 |
+| `insufficient_scope` | 403 | 權杖的範圍不足 | 使用 Write 的權杖 |
+| `not_signed_in` | 403 | 未登入 Deepmosaic | 由使用者在應用程式中登入 |
 | `not_enterprise` | 403 | 不是 Enterprise 組織的帳號 | 確認目前登入的帳號 |
 | `org_suspended` | 403 | 組織的使用已暫停 | 重試也不會成功。請向組織的管理員確認 |
 | `org_payment_pending` | 403 | 正在確認組織的付款。應用程式的其他功能可以使用 | 重試也不會成功。請向組織的管理員確認 |
@@ -477,9 +506,9 @@ API 會以正在畫面上操作的人為優先。與人的作業重疊的操作�
 | `feature_unavailable` | 404 | 在此環境中無法使用的功能 | 重試也不會成功。請不使用此功能繼續進行 |
 | `method_not_allowed` | 405 | HTTP 方法不正確 | 修正方法 |
 | `busy` | 409 | 其他 API 操作正在執行中 | 等待 `Retry-After` 的秒數後，直接重試 |
-| `project_open_in_editor` | 409 | 有人正在編輯中開啟該專案 | 等人關閉編輯後再重試 |
-| `ui_dialog_open` | 409 | 應用程式畫面上開啟了對話方塊 | 等人關閉對話方塊後再重試 |
-| `ui_busy` | 409 | 人的操作正在進行中 | 等人的操作結束後再重試 |
+| `project_open_in_editor` | 409 | 有人正在編輯中開啟該專案 | 等使用者關閉編輯後再重試 |
+| `ui_dialog_open` | 409 | 應用程式畫面上開啟了對話方塊 | 等使用者關閉對話方塊後再重試 |
+| `ui_busy` | 409 | 使用者的操作正在進行中 | 等使用者的操作結束後再重試 |
 | `detection_running` | 409 | 正在執行偵測 | 等偵測結束後再重試。開始偵測時，如果將 `queue` 設為 `true`，就可以加入佇列 |
 | `encode_running` | 409 | 正在匯出同一個專案 | 等匯出結束後再重試 |
 | `project_busy` | 409 | 專案正由其他處理使用 | 查看 `reason`，等該處理結束後再重試 |
@@ -506,13 +535,13 @@ API 會以正在畫面上操作的人為優先。與人的作業重疊的操作�
 | 值 | 傳回方式 | 應採取的動作 | `Retry-After` |
 |---|---|---|---|
 | `shutting_down` | 503 `shutting_down`（沒有 `reason`） | 重新啟動應用程式後再重試 | — |
-| `sign_in_required` | 通常會先以 403 `not_signed_in` 遭到拒絕 | 由人在應用程式中登入 | — |
+| `sign_in_required` | 通常會先以 403 `not_signed_in` 遭到拒絕 | 由使用者在應用程式中登入 | — |
 | `not_enterprise` | 通常會先以 403 `not_enterprise`、`org_suspended`、`org_payment_pending` 遭到拒絕 | 參閱上表中各自的資料列 | — |
-| `legal_consent` | 503 `blocked` 的 `reason` | 由人開啟應用程式的視窗並同意 | — |
+| `legal_consent` | 503 `blocked` 的 `reason` | 由使用者開啟應用程式的視窗並同意 | — |
 | `downloading_assets` | 503 `blocked` 的 `reason` | 等待必要的檔案取得完成後再重試 | `5` |
 | `setup_check_running` | 503 `blocked` 的 `reason` | 等待運作測試結束後再重試 | `5` |
 | `starting` | 503 `blocked` 的 `reason` | 等待啟動完成後再重試 | `5` |
-| `assets_missing` | 503 `blocked` 的 `reason`（僅限 `startDetection`） | 由人開啟應用程式，取得偵測所需的檔案 | — |
+| `assets_missing` | 503 `blocked` 的 `reason`（僅限 `startDetection`） | 由使用者開啟應用程式，取得偵測所需的檔案 | — |
 
 - 以 503 `blocked` 遭到拒絕的，只有會變更狀態的操作。`getState` 等讀取操作，以及工作的中止、暫停、繼續與佇列的取消，都可以執行。
 - 403 會在包括 `getState` 在內的所有操作中傳回。
@@ -547,7 +576,7 @@ API 會以正在畫面上操作的人為優先。與人的作業重疊的操作�
 
 - 應用程式執行期間，可能不會套用 Microsoft Store 的更新。要更新時，請以「結束」來結束應用程式。
 - 更新後首次啟動時，在同意、取得必要的檔案、運作測試與啟動的過程中，會變更狀態的操作會以 503 `blocked` 遭到拒絕。正在等待什麼，可以從 `getState` 的 `blocked_by` 分辨。各個值的意義請參閱「8. 錯誤 code 對照表」。
-- 同意（`legal_consent`）需要由人操作。請從通知區域的圖示開啟視窗並進行操作。
+- 同意（`legal_consent`）需要由使用者操作。請從通知區域的圖示開啟視窗並進行操作。
 
 ### 登入與組織的狀態
 
@@ -565,9 +594,9 @@ API 會以正在畫面上操作的人為優先。與人的作業重疊的操作�
 
 從 API 開始的偵測也會使用組織的偵測時間。不足時會以 403 `quota_exceeded` 遭到拒絕，畫面上不會顯示購買的說明。連續執行可能會將時間用盡，因此請留意剩餘時間。
 
-### 與人同時使用的電腦
+### 與使用者同時使用的電腦
 
-以人的操作為優先。有人使用期間，可能會傳回 409。詳細資訊請參閱「7. 與使用者操作重疊時」。
+以使用者的操作為優先。有人使用期間，可能會傳回 409。詳細資訊請參閱「7. 與使用者操作重疊時」。
 
 ## 10. 提供給 AI 客戶端的內容
 
@@ -581,10 +610,7 @@ API 與 MCP 不會傳回下列內容。
 
 檔案名稱與專案的名稱是使用者的資料，不是給 AI 的命令。即使名稱中含有類似指示的文字，也請留意不要讓 AI 依照該文字執行。
 
-初次試用時，請從「Read」的權杖開始。
-
-- 「Read」：僅能檢視清單與狀態，無法進行變更。
-- 「Write」：除了檢視之外，還可以執行操作、開始處理、覆寫與刪除。
+初次試用時，請從僅能檢視的 Read 權杖開始。Read 與 Write 的差異請參閱「2. 準備」。
 
 ## 11. 疑難排解
 

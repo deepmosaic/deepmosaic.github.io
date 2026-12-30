@@ -1,7 +1,7 @@
 {
   "desktop_ref": {
     "branch": null,
-    "commit": "9566e0325b038dfa38ab45b200382265fec7d17d"
+    "commit": "86f283b8131c40f31c5bf30f0acbc1b482c3a079"
   },
   "tool": {
     "path": "scripts/build-local-api-docs.mjs",
@@ -33,19 +33,19 @@
       "lang": "ja",
       "path": "docs/local-api/guide/ja.md",
       "output": "_includes/desktop-api/guide/ja.md",
-      "sha256": "d108162ff5047990910f9046fc6d2ade98e4c84685c4dc7a70cd6117720b272a"
+      "sha256": "bf07aab35133d8ad2d038d3de8d08561507a00305bde7cf38dbf7488ec0283a1"
     },
     {
       "lang": "en",
       "path": "docs/local-api/guide/en.md",
       "output": "_includes/desktop-api/guide/en.md",
-      "sha256": "5c8623a7090cfe75bd804bbc47e0e9d9c6d2674a68faddc35428694fdd04606c"
+      "sha256": "69c37c8dc28d4c7dd17a17d11501b44556b4fed702d55b557d760fc3ba5469bd"
     },
     {
       "lang": "zh-tw",
       "path": "docs/local-api/guide/zh-TW.md",
       "output": "_includes/desktop-api/guide/zh-tw.md",
-      "sha256": "84e514bdcb8f0ccd44f028aa6f0dfe06c174adaf6b4800427cfe4ad3b57a60ec"
+      "sha256": "b7941be80bc93c0915e90496c14456ba2c6cc1422a444d077937f91a2e73139f"
     }
   ],
   "check_mode": "output"
