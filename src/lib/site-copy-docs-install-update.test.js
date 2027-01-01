@@ -5,8 +5,8 @@
 //   - #install: Microsoft Store から入手する手順と kv (対応 OS・画面の言語・インストール先・アップデート・使用許諾契約書)、
 //     Microsoft Store のバッジ (補足文つき)、移行の小見出し (#install-migrate)、
 //     Store 版とインストーラ版の違い (部品 `_includes/docs/store-edition.html`、`store_enabled` が true のときだけ)。
-//   - 移行の文の期限はアプリのお知らせ (exe 版は 2026年12月31日 をもってご利用いただけなくなります) と同じ意味。
-//     アプリの画面の語 (「あとで」「Microsoft Store からダウンロード」) はアプリの辞書の文。
+//   - 移行の文はアプリの提供終了の画面 (exe 版の提供は 2026年12月31日 で終了しました) と同じ意味。
+//     アプリの画面の語 (「Microsoft Store からダウンロード」) はアプリの辞書の文。
 //   - #update は Microsoft Store の自動更新の 1 段落だけ (3 言語)。#uninstall は Store 版の 1 段落を先に置き、インストーラ版の説明を残す。
 //   - 01-intro・06-ops・07-team は切り替えを直接読まない (site-store-button.test.js の「切り替えを読むのは部品だけ」)。
 //
@@ -91,22 +91,31 @@ test('#install: Store のバッジに補足文・移行の小見出し・違い�
 	assert.doesNotMatch(install, /app_store_product_id|apps\.microsoft\.com|get\.microsoft\.com|store-install-url/, 'Store へのリンクは Store のボタンの部品だけ')
 })
 
-test('#install-migrate: 提供終了の期限・引き継がれるもの・お知らせ・手順 3 つ・2.18 より前のアンインストーラの注意', () => {
+test('#install-migrate: 提供終了の事実・引き継がれるもの・提供終了の画面・手順 3 つ・2.18 より前のアンインストーラの注意', () => {
 	const sec = subsectionOf(sectionOf(intro, 'install') ?? '', 'install-migrate')
 	assert.ok(sec, '#install に移行の小見出し (h3 id="install-migrate") が無い')
 	const text = textOf(sec)
 	assert.match(text, /^インストーラ版の提供終了と Microsoft Store 版への移行/)
-	// 期限の文はアプリのお知らせ (1a) と同じ意味。用語の対応 (アプリの画面では「exe 版」) を最初の 1 か所に
-	assert.match(text, /公式サイトからダウンロードしたインストーラ版（アプリの画面では「exe 版」）は、2026 年 12 月 31 日をもってご利用いただけなくなります。それまでは引き続きご利用いただけます。/)
+	// 提供終了の文はアプリの提供終了の画面と同じ意味。用語の対応 (アプリの画面では「exe 版」) を最初の 1 か所に
+	assert.match(text, /公式サイトからダウンロードしたインストーラ版（アプリの画面では「exe 版」）は、2026 年 12 月 31 日に提供を終了し、ご利用いただけなくなりました。Microsoft Store 版へ移行してください。/)
 	assert.match(text, /料金・ご利用条件・機能は変わりません。/)
 	assert.equal((text.match(/exe 版/g) ?? []).length, 1, '「exe 版」は対応を書く 1 か所だけ')
 	assert.match(text, /引き継がれるもの: プロジェクトフォルダ・設定とサインインの情報・AI モデル等は、Microsoft Store 版がそのまま使います/)
-	assert.match(text, /インストーラ版の 2\.18 以降では、起動時に移行のお知らせが表示されます（「あとで」で閉じると、次に起動するまで表示されません）。2027 年 1 月 1 日以降に起動すると、提供終了の画面が表示され、操作できません/)
-	assert.match(text, /2026 年 12 月 31 日までは、インストーラ版にもアプリ内のアップデートが届きます/)
+	assert.match(text, /インストーラ版の 2\.18 以降では、起動すると提供終了の画面が表示され、操作できません/)
+	// 期限の前を前提にした文が残っていない (3 言語)
+	for (const [dir, stale] of [
+		['', /それまで|お早めに|なくなります|日までは/],
+		['en/', /until then|will stop working|Until December|before then|edition soon/],
+		['zh-tw/', /在此之前|將無法|日之前|儘早/],
+	]) {
+		const migrate = subsectionOf(sectionOf(read(`_includes/docs/${dir}01-intro.html`), 'install') ?? '', 'install-migrate') ?? ''
+		assert.match(textOf(migrate), /2026/, `${dir}01-intro: 陽性対照の提供終了の日が無い`)
+		assert.doesNotMatch(textOf(migrate), stale, `${dir}01-intro: 期限の前の文が残っている`)
+	}
 	const steps = [...sec.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1]))
 	const ol = sec.match(/<ol>([\s\S]*?)<\/ol>/)?.[1] ?? ''
-	assert.equal((ol.match(/<li>/g) ?? []).length, 3, '手順は 3 つ (アプリのお知らせの手順と同じ順)')
-	assert.match(steps.join(' '), /Microsoft Store 版をインストールします（上のボタン、またはアプリのお知らせの「Microsoft Store からダウンロード」）/)
+	assert.equal((ol.match(/<li>/g) ?? []).length, 3, '手順は 3 つ (アプリの画面の手順と同じ順)')
+	assert.match(steps.join(' '), /Microsoft Store 版をインストールします（上のボタン、または提供終了の画面の「Microsoft Store からダウンロード」）/)
 	assert.match(steps.join(' '), /Microsoft Store 版を起動し、設定とプロジェクトが引き継がれていることを確かめます/)
 	assert.match(steps.join(' '), /インストーラ版をアンインストールします（アンインストール）/)
 	assert.match(text, /2\.18 より前のインストーラ版をアンインストールするときは、確認画面の「アプリのデータとプロジェクトフォルダを削除する」にチェックを入れないでください/)
@@ -195,11 +204,11 @@ function faqItems(src) {
 	return [...src.matchAll(/^\s*- q: "((?:[^"\\]|\\.)*)"\r?\n\s+a: "((?:[^"\\]|\\.)*)"/gm)].map((m) => ({ q: m[1], a: m[2].replace(/\\"/g, '"') }))
 }
 
-test('FAQ: アップデートの答えは Store 版を先に、直後にインストーラ版の期限の質問 (3 言語・同じ位置)', () => {
+test('FAQ: アップデートの答えは Store 版だけ、直後にインストーラ版の提供終了の質問 (3 言語・同じ位置)', () => {
 	const cases = [
-		['_data/faq.yml', 'アプリのアップデートはどうすればよいですか？', 'Microsoft Store 版は、Microsoft Store が新しいバージョンを自動で配信します。インストーラ版をお使いの場合（2026 年 12 月 31 日まで）は、起動時に自動で新しいバージョンを確認し、更新がある場合はダイアログでお知らせします。ワンクリックで更新できます。', 'インストーラ版はいつまで使えますか？', '公式サイトからダウンロードしたインストーラ版は、2026 年 12 月 31 日をもってご利用いただけなくなります。それまでに Microsoft Store 版へ移行してください。料金・ご利用条件・機能は変わらず、設定・サインインの情報・プロジェクトはそのまま引き継がれます。手順はドキュメントの「インストール」をご覧ください。'],
-		['_data/l10n/en/faq.yml', 'How do I update the app?', 'In the Microsoft Store edition, Microsoft Store delivers new versions automatically. If you use the installer edition (until December 31, 2026), it checks for a new version at launch and shows a dialog if an update is available. You can update with one click.', 'Until when can I use the installer edition?', 'The installer edition downloaded from our website will stop working after December 31, 2026. Please switch to the Microsoft Store edition before then. Pricing, terms of use, and features stay the same, and your settings, sign-in information, and projects carry over as they are. See "Installation" in the user guide for the steps.'],
-		['_data/l10n/zh-tw/faq.yml', '如何更新應用程式？', 'Microsoft Store 版會由 Microsoft Store 自動發布新版本。若您使用安裝程式版（至 2026 年 12 月 31 日為止），會在啟動時自動檢查新版本，有更新時會以對話方塊通知，按一下即可更新。', '安裝程式版可以使用到什麼時候？', '從官方網站下載的安裝程式版，於 2026 年 12 月 31 日之後將無法再使用。請在此之前移轉至 Microsoft Store 版。費用、使用條款與功能皆不變，設定、登入資訊與專案會原樣沿用。步驟請參閱使用說明的「安裝」。'],
+		['_data/faq.yml', 'アプリのアップデートはどうすればよいですか？', 'Microsoft Store 版は、Microsoft Store が新しいバージョンを自動で配信します。', 'インストーラ版はいつまで使えますか？', '公式サイトからダウンロードしたインストーラ版は、2026 年 12 月 31 日に提供を終了し、ご利用いただけなくなりました。Microsoft Store 版へ移行してください。料金・ご利用条件・機能は変わらず、設定・サインインの情報・プロジェクトはそのまま引き継がれます。手順はドキュメントの「インストール」をご覧ください。'],
+		['_data/l10n/en/faq.yml', 'How do I update the app?', 'In the Microsoft Store edition, Microsoft Store delivers new versions automatically.', 'Until when can I use the installer edition?', 'The installer edition downloaded from our website was discontinued on December 31, 2026, and no longer works. Please switch to the Microsoft Store edition. Pricing, terms of use, and features stay the same, and your settings, sign-in information, and projects carry over as they are. See "Installation" in the user guide for the steps.'],
+		['_data/l10n/zh-tw/faq.yml', '如何更新應用程式？', 'Microsoft Store 版會由 Microsoft Store 自動發布新版本。', '安裝程式版可以使用到什麼時候？', '從官方網站下載的安裝程式版已於 2026 年 12 月 31 日停止提供，無法再使用。請移轉至 Microsoft Store 版。費用、使用條款與功能皆不變，設定、登入資訊與專案會原樣沿用。步驟請參閱使用說明的「安裝」。'],
 	]
 	const positions = []
 	for (const [rel, uq, ua, eq, ea] of cases) {
@@ -215,8 +224,8 @@ test('FAQ: アップデートの答えは Store 版を先に、直後にイン�
 	assert.equal(new Set(positions).size, 1, '3 言語で同じ位置')
 })
 
-test('llms.txt: 基本情報に入手先 (Microsoft Store) とインストーラ版の期限、llms-full.txt にも同じ 1 行', () => {
-	const line = '- 入手 / Get it: Microsoft Store (https://apps.microsoft.com/detail/{{ site.data.lang.ja.app_store_product_id }})。公式サイトのインストーラ版は 2026 年 12 月 31 日をもってご利用いただけなくなります / Microsoft Store; the installer edition from our website stops working after December 31, 2026'
+test('llms.txt: 基本情報に入手先 (Microsoft Store) とインストーラ版の提供終了、llms-full.txt にも同じ 1 行', () => {
+	const line = '- 入手 / Get it: Microsoft Store (https://apps.microsoft.com/detail/{{ site.data.lang.ja.app_store_product_id }})。公式サイトのインストーラ版は 2026 年 12 月 31 日に提供を終了し、ご利用いただけなくなりました / Microsoft Store; the installer edition from our website was discontinued on December 31, 2026, and no longer works'
 	const llms = read('llms.txt')
 	const facts = llms.slice(llms.indexOf('**基本情報 / Key facts**'), llms.indexOf('## 製品 / Product'))
 	assert.ok(facts.includes(line), 'llms.txt の基本情報に入手の行が無い')

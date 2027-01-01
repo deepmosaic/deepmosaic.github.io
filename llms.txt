@@ -39,7 +39,7 @@ sitemap: false
 - 処理場所 / Where processing happens: すべて利用者の PC 内。映像・音声・フレーム画像・検出座標・ファイル名は送信しません / Entirely on the user's own PC; video, audio, frames, detection coordinates and file names are never uploaded
 - 出力 / Output: モザイクを焼き込んだ動画ファイル、および Adobe Premiere Pro 用のモザイク情報 / A video with the mosaic burned in, plus mosaic data for Adobe Premiere Pro
 - 画面の言語 / UI languages: 日本語・英語・繁体字中国語 / Japanese, English, Traditional Chinese
-- 入手 / Get it: Microsoft Store (https://apps.microsoft.com/detail/{{ site.data.lang.ja.app_store_product_id }})。公式サイトのインストーラ版は 2026 年 12 月 31 日をもってご利用いただけなくなります / Microsoft Store; the installer edition from our website stops working after December 31, 2026
+- 入手 / Get it: Microsoft Store (https://apps.microsoft.com/detail/{{ site.data.lang.ja.app_store_product_id }})。公式サイトのインストーラ版は 2026 年 12 月 31 日に提供を終了し、ご利用いただけなくなりました / Microsoft Store; the installer edition from our website was discontinued on December 31, 2026, and no longer works
 - 料金 / Pricing: 無料枠（初めて起動した日から {{ free.free_window_days }} 日間・累計 {{ free.included_hours }} 時間・クレジットカード不要）＋ 有料プラン / Free tier ({{ free.free_window_days }} days from first launch, up to {{ free.included_hours }} hours cumulative) plus paid plans
 - 最終更新 / Last updated: {{ site.time | date: '%Y-%m-%d' }}
 

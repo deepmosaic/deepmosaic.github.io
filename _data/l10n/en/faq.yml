@@ -2,7 +2,7 @@
 # ja はトップレベルが配列だが、_source を持たせるため items: の下に置く (部品が site.data.l10n[page.lang].faq.items で引く)。
 # 除去の禁止の連語 (remove mosaic・decensor など) を使わない (FAQ の描画には data-i18n-allow を付けられない)。
 _source: "_data/faq.yml"
-_source_hash: "74b387209d7fd4fcf9d5f69f020491a9dc407991e7355c9d87a8a1df86ce8c61"
+_source_hash: "24b81343f1dfa1f34d9dffeeee552c1dd28693ce6fcfbf6361a2d1ad091c1249"
 items:
   - q: "What kind of software is Deepmosaic?"
     a: "It is a Windows desktop app that uses AI to automatically detect and track targets in a video and apply mosaic to those areas. You can review and correct the detection results in the editing screen, and it supports exporting videos with the mosaic burned in and importing the mosaic information into Adobe Premiere Pro. It is intended to streamline pre-submission work in video production where mosaic must be applied."
@@ -33,9 +33,9 @@ items:
   - q: "Which Adobe products does it work with?"
     a: "It supports Adobe Premiere Pro. You can import AI-detected mosaic information into a Premiere Pro project with one click. The app also guides you through setting up the plug-in automatically. Exporting videos with the mosaic burned in can also be done entirely within the app."
   - q: "How do I update the app?"
-    a: "In the Microsoft Store edition, Microsoft Store delivers new versions automatically. If you use the installer edition (until December 31, 2026), it checks for a new version at launch and shows a dialog if an update is available. You can update with one click."
+    a: "In the Microsoft Store edition, Microsoft Store delivers new versions automatically."
   - q: "Until when can I use the installer edition?"
-    a: "The installer edition downloaded from our website will stop working after December 31, 2026. Please switch to the Microsoft Store edition before then. Pricing, terms of use, and features stay the same, and your settings, sign-in information, and projects carry over as they are. See \"Installation\" in the user guide for the steps."
+    a: "The installer edition downloaded from our website was discontinued on December 31, 2026, and no longer works. Please switch to the Microsoft Store edition. Pricing, terms of use, and features stay the same, and your settings, sign-in information, and projects carry over as they are. See \"Installation\" in the user guide for the steps."
   - q: "Can I cancel anytime?"
     a: "Yes. You can cancel a paid plan at any time. There are no cancellation fees of any kind. You can cancel from the payment portal."
   - q: "Is it the same as the open-source DeepMosaics?"
