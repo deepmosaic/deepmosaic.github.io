@@ -77,8 +77,8 @@ test('規則の一覧の件数 (空にして検査がすり抜けないこと)',
 	assert.equal(MODEL_NAMES.words.length + MODEL_NAMES.starts.length, 4)
 	assert.equal(MODEL_ABBR.parts.length, 1)
 	assert.equal(PART_NAMES.parts.length, 1)
-	assert.equal(API_NAMES.words.length, 73)
-	assert.equal(API_NAMES.parts.length, 51)
+	assert.equal(API_NAMES.words.length, 76)
+	assert.equal(API_NAMES.parts.length, 59)
 	assert.deepEqual(API_NAMES.lengths, [4, 5, 6, 7, 8, 9, 10, 11, 12, 17])
 	for (const list of [API_NAMES.words, API_NAMES.parts]) {
 		assert.equal(new Set(list).size, list.length)
@@ -110,7 +110,28 @@ test('findApiNames: つないで書いた名前にも、途中に大文字の在
 	}
 	assert.deepEqual(findApiNames('PlimSy', rule), ['PlimSy'])
 	assert.deepEqual(findApiNames('xFRO.By', rule), ['FRO.B'])
-	assert.deepEqual(findApiNames('zorps と quiblam と fro b', rule), [])
+	assert.deepEqual(findApiNames('zorpy と zorpses と quiblam と fro b', rule), [])
+})
+
+test('findApiNames: 複数形・略語つき・全角・見えない文字・実体参照で書いた名前にも当たる', () => {
+	const rule = { words: [nameHash('zorp'), nameHash('quib lam')], parts: [nameHash('fro.b')], lengths: [5], ignoreCase: true }
+	const cases = [
+		['zorps', 'zorps'],
+		['useZorpes', 'Zorpes'],
+		['Quib Lams', 'Quib Lams'],
+		['HTTPZorp', 'Zorp'],
+		['ＺＯＲＰ', 'ZORP'],
+		['quib　lam', 'quib lam'],
+		['zo\u200brp', 'zorp'],
+		['zo&shy;rp', 'zorp'],
+		['z&#111;rp', 'zorp'],
+		['z&#x6f;rp', 'zorp'],
+		['f&#82;o.b', 'fRo.b'],
+	]
+	for (const [text, hit] of cases) assert.deepEqual(findApiNames(text, rule), [hit], text)
+	for (const text of ['z&amp;#111;rp', 'zo&unknown;rp', 'z&#xd800;rp', 'HTTPZorpy']) {
+		assert.deepEqual(findApiNames(text, rule), [], text)
+	}
 })
 
 test('API_NAMES: 公開している名前を、小文字・_ つなぎ・大文字つなぎで書いても当たる', () => {
