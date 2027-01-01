@@ -159,9 +159,9 @@ test('パスワードに関する案内をサイトに書かない', () => {
 	assert.ok(targets[0][1].includes('パスワードは要りません'), '陽性対照: #license に「パスワードは要りません」が無い')
 })
 
-test('法務: 最終更新日は cookie が 2026-11-23・asct が 2026-12-29、legal.yml の版と eula は据え置き (terms と privacy はサイトの掲載だけで 2026-12-11・2026-12-27)', () => {
-	assert.ok(read('company/privacy.html').includes('最終更新日: 2026-12-27（制定: 2019-06-01）'))
-	assert.ok(read('company/cookie.html').includes('最終更新日: 2026-11-23'))
+test('法務: 最終更新日は privacy と cookie が 2027-01-01・asct が 2026-12-29・terms が 2026-12-11 (サイトの掲載だけの改定)、legal.yml の版と eula は据え置き', () => {
+	assert.ok(read('company/privacy.html').includes('最終更新日: 2027-01-01（制定: 2019-06-01）'))
+	assert.ok(read('company/cookie.html').includes('最終更新日: 2027-01-01'))
 	assert.ok(read('company/asct.html').includes('最終更新日: 2026-12-29'))
 	assert.match(read('_data/legal.yml'), /version: "2026-11-08"/)
 	assert.ok(read('company/terms.html').includes('最終更新日: 2026-12-11'))
