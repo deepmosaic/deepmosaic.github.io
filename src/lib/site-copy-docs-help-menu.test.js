@@ -6,7 +6,6 @@
 //     「ライセンス」への案内はメニューバーの「ヘルプ」から。初回セットアップ中も「ライセンス」「ドキュメント」は使え、
 //     「チュートリアル」は使えない。右下のチュートリアルのアイコンの記述が 3 言語の docs と llms に無い。
 //     (項目の表示名は旧「このアプリについて」→「ライセンス」。旧名の不在は site-copy-sign-in-docs.test.js)
-//     ファイルメニューの「アップデートを確認」はサイト配布版の文 (Store 版に無いことは docs/store-edition.html)。
 //   - GPU 高速化のスイッチは無く、NVIDIA 製 GPU 搭載機では初回に自動取得 (GPU の無い PC は取得しない)。
 //     失敗時の文言はアプリの実文言 (「再試行」/ 次回の起動時に取り直す)。
 //     #licenses に「初回に取得する第三者ソフト」(NVIDIA CUDA / cuDNN と ONNX Runtime の CUDA 実行プロバイダ)。
@@ -128,14 +127,6 @@ test('llms.txt / llms-full.txt に右下のチュートリアルのアイコン�
 		assert.ok(text.length > 0)
 		assert.doesNotMatch(text, /右下（バージョン表示の左）|画面右下のアイコン/)
 	}
-})
-
-// ファイルメニューの説明はサイト配布版の文。Store 版に「アップデートを確認」が無いことは docs/store-edition.html (切り替えが true のときだけ) に書く。
-test('「アップデートを確認」の説明 (旧インストーラ版のみ、と書かない)', () => {
-	const file = afterHeading(layout, 'メニューバー「ファイル」')
-	assert.ok(file)
-	assert.match(file, /アップデートを確認 本体 \/ エンジン \/ モデル・アセットの更新を確認します/)
-	assert.doesNotMatch(file, /旧インストーラ版|Microsoft Store/)
 })
 
 test('#setup は NVIDIA 製 GPU 搭載機で初回に自動取得、GPU の無い PC は取得しない', () => {

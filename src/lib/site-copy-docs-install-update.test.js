@@ -7,14 +7,14 @@
 //     Store 版とインストーラ版の違い (部品 `_includes/docs/store-edition.html`、`store_enabled` が true のときだけ)。
 //   - 移行の文の期限はアプリのお知らせ (exe 版は 2026年12月31日 をもってご利用いただけなくなります) と同じ意味。
 //     アプリの画面の語 (「あとで」「Microsoft Store からダウンロード」) はアプリの辞書の文。
-//   - #update・#uninstall は Store 版の 1 段落を先に置き、インストーラ版の説明を残す。
+//   - #update は Microsoft Store の自動更新の 1 段落だけ (3 言語)。#uninstall は Store 版の 1 段落を先に置き、インストーラ版の説明を残す。
 //   - 01-intro・06-ops・07-team は切り替えを直接読まない (site-store-button.test.js の「切り替えを読むのは部品だけ」)。
 //
 // 読み取りはこのファイル内で完結させる (spec-requirements.test.js と同じ流儀)。
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -114,32 +114,31 @@ test('#install-migrate: 提供終了の期限・引き継がれるもの・お�
 	assert.match(sec, /href="#uninstall"/)
 })
 
-test('ファイルメニューの「アップデートを確認」の説明 (旧インストーラ版のみ、と書かない。インストーラ版だけの項目)', () => {
-	const text = textOf(intro)
-	assert.match(text, /アップデートを確認 本体 \/ エンジン \/ モデル・アセットの更新を確認します（アップデート）。インストーラ版だけの項目です/)
-	assert.doesNotMatch(text, /旧インストーラ版/)
+test('ファイルメニューの表に、Microsoft Store 版に無い「アップデートを確認」の行が無い (3 言語)', () => {
+	for (const [dir, label, quit] of [['', 'アップデートを確認', '終了'], ['en/', 'Check for updates', 'Quit'], ['zh-tw/', '檢查更新', '結束']]) {
+		const layout = sectionOf(read(`_includes/docs/${dir}01-intro.html`), 'layout') ?? ''
+		assert.ok(layout.includes(`<div class="kv-key">${quit}</div>`), `${dir}01-intro: 陽性対照「${quit}」の行が無い`)
+		assert.ok(!layout.includes(label), `${dir}01-intro: 「${label}」が残っている`)
+	}
 })
 
 test('#setup: 検出エンジンと軽量の検出モデルはアプリに含まれる', () => {
 	assert.match(textOf(sectionOf(intro, 'setup') ?? ''), /検出エンジンと軽量の検出モデルはアプリに含まれています/)
 })
 
-test('#update: Store 版の 1 段落が先、インストーラ版の自動確認・今すぐ更新・あとで・手動で確認 + 検出エンジンと AI モデルの 2 行', () => {
-	const update = sectionOf(ops, 'update')
-	assert.ok(update, '06-ops に #update が無い')
-	const text = textOf(update)
-	assert.match(text, /Microsoft Store 版は、新しいバージョンを Microsoft Store が配信し、自動で更新されます。AI モデルは起動時に新しいものがあれば自動で取得・差し替えられます。以下は、インストーラ版（2026 年 12 月 31 日まで。移行）の説明です。/)
-	assert.match(update, /<a href="#install-migrate">移行<\/a>/)
-	assert.ok(text.indexOf('Microsoft Store 版は') < text.indexOf('インストーラ版のアプリは、起動時に自動で新しいバージョンを確認します'), 'Store 版の段落が先')
-	assert.match(text, /自動確認のタイミング 起動直後、その後は 1 時間ごと/)
-	assert.match(text, /今すぐ更新 新しいバージョンをダウンロードして適用し、アプリが自動で再起動します/)
-	assert.match(text, /あとで このセッションではそれ以上の自動確認を行いません/)
-	assert.match(text, /検出エンジン アプリに含まれていて、アプリと一緒に更新されます/)
-	assert.match(text, /AI モデル 起動時に新しいものがあれば自動で取得・差し替えられます/)
-	assert.match(text, /手動で確認する メニューの「ファイル ▸ アップデートを確認」で/)
-	assert.match(text, /ネットワーク接続をご確認のうえ、もう一度お試しください。/)
-	assert.doesNotMatch(text, /本体とは別に配布され/, '検出エンジンは本体に含まれる')
-	assert.doesNotMatch(text, /旧インストーラ版/)
+test('#update: Microsoft Store の自動更新の 1 段落だけで、インストーラ版の説明と画像が無い (3 言語)', () => {
+	const cases = [
+		['', 'Microsoft Store が自動で更新します。すぐに更新したいときは、Microsoft Store アプリで更新を確かめてください。'],
+		['en/', 'Microsoft Store updates the app automatically. To update right away, check for updates in the Microsoft Store app.'],
+		['zh-tw/', 'Microsoft Store 會自動更新應用程式。若想立即更新，請在 Microsoft Store 應用程式中檢查更新。'],
+	]
+	for (const [dir, text] of cases) {
+		const update = sectionOf(read(`_includes/docs/${dir}06-ops.html`), 'update')
+		assert.ok(update, `${dir}06-ops に #update が無い`)
+		assert.deepEqual([...update.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => textOf(m[1])), [text], `${dir}06-ops #update の文`)
+		assert.doesNotMatch(update, /<img|<figure|<h3|kv-row/, `${dir}06-ops #update に画像・小見出し・表が残っている`)
+		assert.equal(existsSync(join(ROOT, `assets/img/screenshots/${dir}update-check.webp`)), false, `${dir}update-check.webp が残っている`)
+	}
 })
 
 test('#data: Store 版への切り替えの文は移行の小見出しに置き、#data には書かない。検出エンジンの同梱を書く', () => {

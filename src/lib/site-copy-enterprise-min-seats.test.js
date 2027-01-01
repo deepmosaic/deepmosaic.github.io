@@ -90,19 +90,7 @@ test('お問い合わせフォームに「N 文字まで」の補足が無く、
 	assert.match(form, /describedBy\('message', false\)/)
 })
 
-test('06-ops の更新ダイアログは「今すぐ更新」「あとで」の 2 択で、スキップの説明が無い', () => {
-	// Arrange
-	const update = sectionOf(read('_includes/docs/06-ops.html'), 'update')
-	assert.ok(update, '06-ops に #update の節が無い')
-	const text = textOf(update)
-
-	// Assert
-	assert.match(text, /「今すぐ更新」/)
-	assert.match(text, /「あとで」/)
-	assert.ok(!/スキップ/.test(text), `#update にスキップの記述が残っている: ${text}`)
-})
-
-// 01-intro の #install のアップデートは Microsoft Store の自動更新。インストーラ版の「今すぐ更新」「あとで」は 06-ops の #update (上のテスト)。
+// 01-intro の #install のアップデートは Microsoft Store の自動更新。
 test('01-intro のアップデートは Microsoft Store の自動更新で、スキップを書かない', () => {
 	// Arrange
 	const text = textOf(read('_includes/docs/01-intro.html'))

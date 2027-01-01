@@ -1,7 +1,7 @@
 {%- comment -%}
 source: _includes/docs/06-ops.html
 hash:
-  update: 674b8a8acb575bcc
+  update: 7f1b8aa2d7be2c69
   data: 7a765554184ed2fc
   uninstall: ace89672cd475884
   usage: 74ceb93e983f5c2b
@@ -12,36 +12,7 @@ hash:
 {%- endcomment -%}
 <section id="update" class="scroll-mt-24">
   {% include docs-h2.html kicker="Maintenance" title="Updates" %}<div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>In the Microsoft Store edition, new versions are delivered by Microsoft Store and installed automatically. AI models are downloaded and replaced automatically at startup when new ones are available. The following describes the installer edition (until December 31, 2026; see <a href="#install-migrate">Switching</a>).</p>
-    <p>The installer edition automatically checks for a new version when it starts. If an update is available, a dialog appears, and you choose either "Update now" or "Later".</p>
-    <div class="kv my-3.5" style="--kv-label-w: 200px">
-      <div class="kv-row">
-        <div class="kv-key">When it checks automatically</div>
-        <div class="kv-val">Right after launch, then every hour, and when you return to the window. While detection or export is running, the dialog waits until it finishes</div>
-      </div>
-      <div class="kv-row kv-alt">
-        <div class="kv-key">Update now</div>
-        <div class="kv-val">Downloads and applies the new version, and the app restarts automatically. If a process is running, update after it finishes</div>
-      </div>
-      <div class="kv-row">
-        <div class="kv-key">Later</div>
-        <div class="kv-val">No further automatic checks are made during this session. The app checks again the next time it starts</div>
-      </div>
-      <div class="kv-row kv-alt">
-        <div class="kv-key">Detection engine</div>
-        <div class="kv-val">Included in the app and updated together with it</div>
-      </div>
-      <div class="kv-row">
-        <div class="kv-key">AI models</div>
-        <div class="kv-val">If newer ones are available at launch, they are downloaded and replaced automatically (the same mechanism as the initial setup)</div>
-      </div>
-    </div>
-    <h3 class="mt-6 text-[16px] font-bold text-ink">Checking manually</h3>
-    <p>Select "File ▸ Check for updates" in the menu to see "Current", "Latest", and "Status" for three items: the app, the engine, and models and assets. When "Updates are available" is shown, you can apply them with "Update now" (the app) or "Update models and assets". "Check again" checks once more. If the app can't connect to the network, "Check your network connection, then try again." appears.</p>
-    <figure class="my-4">
-      <img src="/assets/img/screenshots/en/update-check.webp" alt="The Check for updates dialog, showing the current and latest versions of the app, engine, and models and assets" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">Check for updates</figcaption>
-    </figure>
+    <p>Microsoft Store updates the app automatically. To update right away, check for updates in the Microsoft Store app.</p>
   </div>
 </section>
 

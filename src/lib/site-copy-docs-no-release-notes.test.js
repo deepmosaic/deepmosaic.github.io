@@ -38,10 +38,9 @@ test('docs の章に「更新内容」(リリースノート) の案内が無い
 	}
 })
 
-test('「アップデート」の節は更新の確認 (手動) で終わり、データの保存場所の節が続く', () => {
+test('「アップデート」の節に、更新後に更新内容を確認する案内が無い', () => {
 	const ops = stripComments(read(`${DOCS_DIR}/06-ops.html`))
-	assert.ok(ops.includes('手動で確認する'), '手動の確認の説明は残す')
-	assert.ok(ops.includes('update-check.webp'), 'アップデートの確認のスクリーンショットは残す')
+	assert.ok(ops.includes('<section id="update"'), '陽性対照: 「アップデート」の節が無い')
 	assert.ok(!ops.includes('更新後に更新内容を確認する'), '「更新後に更新内容を確認する」の見出しがある')
 })
 

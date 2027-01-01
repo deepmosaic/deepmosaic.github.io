@@ -3,7 +3,6 @@
 //   node --test src/lib/site-copy-docs-accuracy.test.js
 //
 //   - 06-ops #trouble: プランの反映は実際の操作 (前面に戻す・検出オプションを開く・再起動) で書き、無いボタン名を書かない。
-//     #update の「再確認」はアップデートの確認の画面にあるボタンなので残る。
 //   - 06-ops #trouble: スマート アプリ コントロールの設定の道筋は Windows セキュリティ アプリから。
 //   - 04-edit #shortcuts: Ctrl+Z の行はアプリのショートカットの凡例と同じ文 (3 言語)。#edit-bbox の取り消しは戻せる回数・戻す物が無いとき・凍結の解除の入口を書く。
 //   - web #requirements: Web 版の動画のサイズ・形式のメッセージはアプリの文と同じ。
@@ -73,10 +72,6 @@ test('06-ops #trouble: プランの反映は実際の操作で書き、「再確
 		assert.ok(item[0].includes(w), `プランの反映の項目に「${w}」が無い: ${item[0]}`)
 	}
 	assert.doesNotMatch(item[0], /開いたままでも 5 分以内/, '放置で 5 分以内と言い切らない (見えている間だけ確かめる)')
-})
-
-test('06-ops #update: アップデートの確認の画面の「再確認」は残る', () => {
-	assert.match(textOf(section('_includes/docs/06-ops.html', 'update')), /「再確認」で問い合わせ直します。/)
 })
 
 test('06-ops #trouble: スマート アプリ コントロールの道筋は Windows セキュリティ アプリから (3 言語)', () => {
