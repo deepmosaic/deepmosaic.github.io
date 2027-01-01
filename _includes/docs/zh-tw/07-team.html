@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 7598a237d4c3f429
+  team: 14de75b2a542b6b8
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -278,5 +278,6 @@ hash:
         <div class="kv-val">沒有以組織身分登記或限制成員所用裝置的畫面。同一個帳號同時只能在 1 台裝置上啟動（請參閱<a href="#license">登入與授權</a>）</div>
       </div>
     </div>
+    <p>如需從指令碼或 AI 客戶端操作應用程式，請參閱<a href="/zh-tw/docs/api/">桌面 API</a>頁面（Microsoft Store 版 {{ site.data.desktop_api.min_version }} 或更新版本）。</p>
     <p>如有任何疑問，請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>（或聯絡我們）與我們聯絡。</p></div>
 </section>

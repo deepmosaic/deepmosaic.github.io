@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 7598a237d4c3f429
+  team: 14de75b2a542b6b8
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -278,5 +278,6 @@ hash:
         <div class="kv-val">There is no screen for the organization to register or restrict the devices members use. One account can run the app on only one device at a time (see <a href="#license">Sign-in and license</a>)</div>
       </div>
     </div>
+    <p>To control the app from scripts or AI clients, see the <a href="/en/docs/api/">Desktop API</a> page (Microsoft Store version {{ site.data.desktop_api.min_version }} or later).</p>
     <p>If you have any questions, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a> (or our contact form).</p></div>
 </section>

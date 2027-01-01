@@ -7,6 +7,7 @@
 home: "首頁"                                   # ホーム
 pricing: "價格"                                # 料金
 docs: "說明文件"                               # ドキュメント
+desktop_api: "桌面 API"                        # デスクトップ API (フッター)
 spec: "系統需求"                               # 動作環境 (ナビ)
 spec_full: "系統需求"                          # 動作環境 (フッター)
 enterprise: "企業方案"                         # 法人様はこちら

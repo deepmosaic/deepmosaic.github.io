@@ -172,6 +172,18 @@ onPages('P8 導線: 本文のリンクは同じ言語のページを向く', ({ 
 	if (prefix) assert.deepEqual(foreignLinks(`${body}<a href="/docs/web/">`, prefix), ['/docs/web/'], '陰性対照')
 })
 
+test('P8 導線: 使い方の組織の節・フッター・llms から案内へ行ける', () => {
+	for (const { lang, prefix, name } of PAGES) {
+		const team = readSource(`_includes/docs/${lang === 'ja' ? '' : `${lang}/`}07-team.html`)
+		assert.ok(team.includes(`<a href="${prefix}/docs/api/">${name}</a>`), lang)
+		assert.ok(team.includes('{{ site.data.desktop_api.min_version }}'), lang)
+		if (prefix) assert.match(readSource(`_data/l10n/${lang}/nav.yml`), new RegExp(`^desktop_api: "${name}"`, 'm'))
+	}
+	assert.match(readSource('_includes/footer.html'), /<a href="\/docs\/api\/"[^>]*>デスクトップ API<\/a>/)
+	assert.match(readSource('_includes/footer-intl.html'), /<a href="\{\{ L\.url_prefix \}\}\/docs\/api\/"[^>]*>\{\{ N\.desktop_api \}\}<\/a>/)
+	for (const rel of ['llms.txt', 'llms-full.txt']) assert.ok(readSource(rel).includes('{{ U }}/docs/api/'), rel)
+})
+
 const [JA, ...TRANSLATED] = PAGES
 for (const { lang, source, field } of TRANSLATED) {
 	test(`P9 訳: front matter の元が ja のページで、構造が ja と同じ (${lang})`, () => {

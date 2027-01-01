@@ -7,6 +7,7 @@
 home: "Home"                                   # ホーム
 pricing: "Pricing"                             # 料金
 docs: "Docs"                                   # ドキュメント (ナビの短い形。フッターは lang の document)
+desktop_api: "Desktop API"                     # デスクトップ API (フッター)
 spec: "Requirements"                           # 動作環境 (ナビ)
 spec_full: "System requirements"               # 動作環境 (フッター)
 enterprise: "Business inquiries"               # 法人様はこちら
