@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 14de75b2a542b6b8
+  team: e39c898281e5c0d6
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -11,7 +11,7 @@ hash:
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
     <p>On the Enterprise plan, multiple accounts in your organization share one contract. Invite and remove members and change their permissions, check the organization code, and check usage for the whole organization from "Organization management" in the app. We send invoices by email (to change the number of accounts or cancel, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>).</p>
     <p><strong>"Organization" in the profile menu appears only for accounts that have joined an Enterprise organization.</strong> In the profile menu (top right), "Organization" appears in the same place where "Plan subscription and management" appears on the Free plan and paid plans. Accounts that have joined an organization don't see "Plan subscription and management" (the organization's admins handle payment in "Billing"). For pricing and included hours, see the <a href="/en/price/">pricing page</a> (minimum number of accounts: {{ ent.min_seats }}).</p>
-    <p>Select "Organization" to open the "Organization management" dialog (its title shows "Organization management — organization name"), with a list of items on the left. <strong>Admins see 4 items: Permissions / Billing / Invoices / Usage</strong>, and members see 2: Permissions / Usage. The content of the selected item appears on the right. The top left shows "Joined as Admin" or "Joined as Member". If "Organization management isn't available yet" appears, wait a while and open it again. Click outside the dialog to close it.</p><h3 class="mt-6 text-[16px] font-bold text-ink">Permissions (admins and members)</h3>
+    <p>Select "Organization" to open the "Organization management" dialog (its title shows "Organization management — organization name"), with a list of items on the left. <strong>Admins see 4 items: "Members", "Seats", "Invoices", and "Usage"</strong>, and members see 2: "Members" and "Usage" (in the Windows app, both also see "API &amp; MCP" while the contract is active). The content of the selected item appears on the right. The top left shows "Joined as Admin" or "Joined as Member". If "Organization management isn't available yet" appears, wait a while and open it again. Click outside the dialog to close it.</p><h3 class="mt-6 text-[16px] font-bold text-ink">Permissions (admins and members)</h3>
     <p>Organization members have one of two permissions: "Admin" or "Member".</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">

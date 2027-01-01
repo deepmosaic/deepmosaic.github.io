@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 14de75b2a542b6b8
+  team: e39c898281e5c0d6
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -11,7 +11,7 @@ hash:
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
     <p>Enterprise 方案由組織內的多個帳號共用 1 份合約。邀請與移除成員、變更權限、查看組織代碼、查看全組織的用量，都在應用程式內的「組織管理」中進行。請款單會以電子郵件寄送（變更帳號數或取消訂閱，請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>提出）。</p>
     <p><strong>個人資料選單中的「組織」只會對已加入 Enterprise 組織的帳號顯示。</strong>開啟個人資料選單（右上）後，「組織」會出現在免費方案與付費方案顯示「方案訂閱與管理」的位置。已加入組織的帳號不會顯示「方案訂閱與管理」（付款由組織的管理員在「帳單」中處理）。價格與內含時數請參閱<a href="/zh-tw/price/">價格頁面</a>（{{ ent.min_seats }} 個帳號起）。</p>
-    <p>選取「組織」後會開啟「組織管理」對話方塊（標題會顯示「組織管理 — 組織名稱」），左側會列出各個項目。<strong>管理員會看到 權限 / 帳單 / 請款單 / 用量 4 個項目</strong>，成員則會看到 權限 / 用量 2 個項目，右側會顯示所選項目的內容。左上會顯示「以管理員身分加入」或「以成員身分加入」。若顯示「準備中」，請稍待一段時間後再重新開啟。點選對話方塊外側即可關閉。</p><h3 class="mt-6 text-[16px] font-bold text-ink">權限（管理員與成員）</h3>
+    <p>選取「組織」後會開啟「組織管理」對話方塊（標題會顯示「組織管理 — 組織名稱」），左側會列出各個項目。<strong>管理員會看到「成員」「帳號數」「請款單」「用量」4 個項目</strong>，成員則會看到「成員」「用量」2 個項目（在 Windows 版中，合約有效期間兩者都還會顯示「API 與 MCP」），右側會顯示所選項目的內容。左上會顯示「以管理員身分加入」或「以成員身分加入」。若顯示「準備中」，請稍待一段時間後再重新開啟。點選對話方塊外側即可關閉。</p><h3 class="mt-6 text-[16px] font-bold text-ink">權限（管理員與成員）</h3>
     <p>組織的成員有「管理員」與「成員」2 種權限。</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">

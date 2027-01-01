@@ -171,7 +171,7 @@ test('ダイアログのタブに「請求書」があり、管理者だけに�
 
 	// Act / Assert
 	assert.ok(tabs, `管理者に表示されるタブの説明が無い: ${docText.slice(0, 400)}`)
-	assert.match(tabs[0], /権限[\s\S]*請求[\s\S]*請求書[\s\S]*利用量/, `タブの並びが違う: ${tabs[0]}`)
+	assert.match(tabs[0], /「メンバー」「アカウント数」「請求書」「利用量」/, `タブの並びが違う: ${tabs[0]}`)
 })
 
 test('「請求書」の節に一覧の列・状態 5 種・さらに読み込む・表示 / PDF がある', () => {
@@ -198,6 +198,14 @@ test('「請求書」の節に一覧の列・状態 5 種・さらに読み込�
 test('請求書の一覧を「請求」タブの中にあるように書いていない (別のタブ)', () => {
 	// Arrange / Act / Assert
 	assert.ok(!docText.includes('「請求」の請求書一覧'), '請求書の一覧が「請求」タブにあるように読める')
+})
+
+test('Windows 版では、管理者にもメンバーにも「API・MCP」が表示されると書いてある', () => {
+	// Arrange / Act
+	const sentence = docText.match(/管理者には[^。]*。/)?.[0] ?? ''
+
+	// Assert
+	assert.match(sentence, /Windows 版では、ご契約が有効な間はどちらにも「API・MCP」/, `「API・MCP」の説明が無い: ${sentence}`)
 })
 
 // ── 版の断り書きを置かない ─────────────────────────────────────────
