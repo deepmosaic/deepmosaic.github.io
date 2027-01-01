@@ -1,7 +1,7 @@
 {%- comment -%}
 source: _includes/docs/03-detect.html
 hash:
-  import: 8a00993e1cf49506
+  import: 44b3ad4523bf3679
   detect-options: 11934e2a45a59071
   detect-mosaic: 6ae6123c351e01d8
   batch: 4c5afca02395da92
@@ -31,7 +31,7 @@ hash:
       <img src="/assets/img/screenshots/zh-tw/import-menu.webp" alt="開啟「檔案」選單的首頁畫面" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">「檔案」選單。也可以將影片拖放到畫面上載入。處理結果的儲存位置可透過「選取專案資料夾」變更</figcaption>
     </figure>
-    <p><b>支援的格式</b>：mp4 / avi / mkv / mov / wmv / flv / webm / ts / m2ts / m4v / mpg / mpeg（副檔名不分大小寫）。從資料夾載入時，即使副檔名相符，無法作為影片讀取的檔案也會被排除，並會顯示排除的數量。</p>
+    <p><b>支援的格式</b>：mp4 / avi / mkv / mov / wmv / flv / webm / ts / m2ts / mts / m4v / mpg / mpeg / 3gp / 3g2 / mod（副檔名不分大小寫）。也可以載入攝影機的錄影（.mts 等）與部分電視錄影。已加密的錄影無法載入。從資料夾載入時，即使副檔名相符，無法作為影片讀取的檔案也會被排除，並會顯示排除的數量。</p>
     <p><b>一次載入多部影片時</b>，第 1 部會顯示在偵測選項畫面中。按下「開始」後，<b>該設定會套用至其餘所有影片</b>，並依序處理。不過，偵測範圍的指定只對第 1 部有效，第 2 部之後會以整部影片為對象。在偵測處理已經執行中時載入的影片，也會加入等候清單，並在執行中的處理結束後自動開始（<a href="#queue">佇列</a>）。</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">專案資料夾</h3>
     <p>載入的影片會以「專案」管理，偵測結果、編輯資料與縮圖會儲存在每部影片各自的專案資料夾中。專案資料夾的位置預設為 <code>C:\Users\&lt;使用者名稱&gt;\deepmosaic</code>，若不存在會自動建立。可從選單的「檔案 ▸ 選取專案資料夾」變更到其他位置（外接磁碟機等），變更後載入的影片會儲存在新的位置。</p>

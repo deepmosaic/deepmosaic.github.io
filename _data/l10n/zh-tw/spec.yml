@@ -4,7 +4,7 @@
 # 「・推定」「・実測」の中黒 (U+30FB) は仮名の範囲で lang-text に当たるので「，」で区切る。
 # ja を直したら訳も直し、accept-site.mjs で hash を書き直す。
 _source: "_data/spec.yml"
-_source_hash: "26d525ebcd727e3f6285008f9017e67a88883d7a6c7cca6a087f2018163b55bb"
+_source_hash: "ec7eec3e5b7167d41aca72c0c164cbe24ae3a8c7267f6a6d5a0a7d2e2a444ca5"
 windows:
   - key: "OS"
     val: "Microsoft Windows 10 / 11（64 位元）"
@@ -86,6 +86,6 @@ network:
     val: "啟動時會確認方案。"
 formats:
   - key: "載入"
-    val: "MP4 / AVI / MKV / MOV / WMV / FLV / WebM / TS / M2TS / M4V / MPG / MPEG"
+    val: "MP4 / AVI / MKV / MOV / WMV / FLV / WebM / TS / M2TS / MTS / M4V / MPG / MPEG / 3GP / 3G2 / MOD"
   - key: "匯出"
     val: "MP4 (H.264 / H.265) / MOV (ProRes 422 / 422 HQ) / WebM (VP9 / AV1) / MKV (H.264 / H.265) / AVI (H.264) / MOV (DV / DNxHR / CineForm)"

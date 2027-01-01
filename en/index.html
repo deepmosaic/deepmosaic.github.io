@@ -90,7 +90,7 @@ schemas:
 {%- comment -%}
   STATS: 値とラベルはページに英語を直接書く (l10n を作らない、spec)。並びと accent は ja のデータ (site.yml の stats) と同じ添字で引く。
 {%- endcomment -%}
-{%- assign stats_values = "0 bytes|100,000+|12 formats|Up to 5 stages" | split: "|" -%}
+{%- assign stats_values = "0 bytes|100,000+|16 formats|Up to 5 stages" | split: "|" -%}
 {%- assign stats_labels = "Video data sent outside|Training images|Supported input formats|Detection pipeline" | split: "|" -%}
 {% comment %} STATS {% endcomment %}
 <section class="border-b border-hair bg-surface-alt">

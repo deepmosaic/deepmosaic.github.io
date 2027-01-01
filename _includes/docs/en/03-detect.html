@@ -1,7 +1,7 @@
 {%- comment -%}
 source: _includes/docs/03-detect.html
 hash:
-  import: 8a00993e1cf49506
+  import: 44b3ad4523bf3679
   detect-options: 11934e2a45a59071
   detect-mosaic: 6ae6123c351e01d8
   batch: 4c5afca02395da92
@@ -31,7 +31,7 @@ hash:
       <img src="/assets/img/screenshots/en/import-menu.webp" alt="The home screen with the &quot;File&quot; menu open" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
       <figcaption class="mt-2 text-[12.5px] text-ink-4">The "File" menu. You can also load videos by dragging and dropping them onto the screen. To change where processing results are saved, use "Select a project folder"</figcaption>
     </figure>
-    <p><b>Supported formats</b>: mp4 / avi / mkv / mov / wmv / flv / webm / ts / m2ts / m4v / mpg / mpeg (file extensions aren't case-sensitive). When loading from a folder, files that can't be read as video are excluded even if their extension matches, and you are notified of how many were excluded.</p>
+    <p><b>Supported formats</b>: mp4 / avi / mkv / mov / wmv / flv / webm / ts / m2ts / mts / m4v / mpg / mpeg / 3gp / 3g2 / mod (file extensions aren't case-sensitive). You can also load camcorder recordings (such as .mts) and some TV recordings. Encrypted recordings can't be loaded. When loading from a folder, files that can't be read as video are excluded even if their extension matches, and you are notified of how many were excluded.</p>
     <p><b>When you load several videos at once</b>, the first one appears on the detection options screen. When you press "Start", <b>those settings are applied to all the rest</b>, and the videos are processed in order. However, the detection range applies only to the first video; from the second video on, the whole video is processed. If you load videos while detection is already running, they are also added to the waiting list and start automatically as soon as the current processing finishes (<a href="#queue">Queue</a>).</p>
     <h3 class="mt-6 text-[16px] font-bold text-ink">Project folder</h3>
     <p>Each video you load is managed as a project, and its detection results, edit data, and thumbnails are saved in a project folder for that video. By default, project folders are placed in <code>C:\Users\&lt;user name&gt;\deepmosaic</code>. The folder is created automatically if it doesn't exist. You can change this to another location (such as an external drive) with "File ▸ Select a project folder" in the menu, and videos loaded after the change are saved in the new location.</p>
