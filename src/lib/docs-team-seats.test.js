@@ -2,7 +2,7 @@
 //
 //   node --test src/lib/docs-team-seats.test.js
 //
-// アカウント数の下限は **最低アカウント数 / 使用中の数** の大きい方。お見積り時のアカウント数は下限にならない。
+// アカウント数の下限は **最低アカウント数 / 使用中の数 / ご契約時のアカウント数** の一番大きい数。
 //
 // 数値は手書きせず `_data/plans.yml` の `min_seats` から取る — 手書きすると
 // 「plans.yml だけ直して docs が古い」という乖離が起き、実在しない条件を広告することになる。
@@ -76,12 +76,14 @@ test('下限の説明の数値は plans.yml の min_seats だけ (手書きの�
 	)
 })
 
-test('下限には使用中のアカウント数も併記する', () => {
+test('下限にはご契約時のアカウント数と使用中の数も書く', () => {
 	// Arrange
 	const [row] = kvValues(html, SEAT_FLOOR_KEY)
 
 	// Act / Assert
+	assert.match(textOf(row), /ご契約時のアカウント数/)
 	assert.match(textOf(row), /使用中/)
+	assert.match(textOf(row), /期限内の招待/)
 })
 
 test(`「${SEAT_CHANGE_KEY}」は増やす側だけを書かない (下限の行と矛盾させない)`, () => {
@@ -96,20 +98,8 @@ test(`「${SEAT_CHANGE_KEY}」は増やす側だけを書かない (下限の行
 	assert.match(text, /増減/, `減らせる旨が書かれていない: ${text}`)
 })
 
-test('お見積り時のアカウント数を下限とする旧文言が残っていない', () => {
-	// Arrange / Act
-	const text = textOf(html)
-
-	// Assert
-	assert.ok(
-		!text.includes('お見積り時のアカウント数より減らす'),
-		'お見積り時のアカウント数を下限とする説明が残っている',
-	)
-})
-
-// 銀行振込の組織はアプリ内でアカウント数を即時に増減できないので、そう書かない。
-// 差額の日割りは取引条件書の定め (運営が次回のご請求に加算する) なので書いてよい。
-test(`「${SEAT_CHANGE_KEY}」は導入相談への連絡を案内し、アプリ内の即時反映を約束しない`, () => {
+// 管理者は「組織の管理」の「アカウント数」で増減できる。差額の日割りと、減らす分が効く日も書く。
+test(`「${SEAT_CHANGE_KEY}」は、アプリの「アカウント数」で変えられると案内する`, () => {
 	// Arrange
 	const [row] = kvValues(html, SEAT_CHANGE_KEY)
 	assert.ok(row, `${SEAT_CHANGE_KEY} の行が無い`)
@@ -118,19 +108,19 @@ test(`「${SEAT_CHANGE_KEY}」は導入相談への連絡を案内し、アプ�
 	const text = textOf(row)
 
 	// Assert
-	assert.match(text, /導入相談/, `連絡先が書かれていない: ${text}`)
-	assert.doesNotMatch(text, /即時|すぐに|アプリ|「請求」/, `銀行振込の組織でできない約束が残っている: ${text}`)
+	assert.match(text, /管理者が「組織の管理」＞「アカウント数」で増減できます/, `変える場所が書かれていない: ${text}`)
+	assert.doesNotMatch(text, /導入相談|「請求」/, `アプリでできない時の案内が残っている: ${text}`)
 })
 
-test('銀行振込の組織は、アプリの画面からアカウント数の変更と予約の取り消しができないと書いてある (3 言語)', () => {
+test('アプリの画面からアカウント数を変えられない・予約を取り消せない、という文が無い (3 言語)', () => {
 	const cases = [
-		[TEAM_DOC, /この画面からは変更できません/, /この画面から予約を取り消せません/],
-		[TEAM_DOC.replace(/07-team\.html$/, 'en/07-team.html'), /you can't make the change on this screen/, /you can't cancel the scheduled reduction on this screen/],
-		[TEAM_DOC.replace(/07-team\.html$/, 'zh-tw/07-team.html'), /無法在此畫面變更/, /無法在此畫面取消預約/],
+		[TEAM_DOC, /この画面からは変更できません|この画面から予約を取り消せません/, /次回更新から減ります/],
+		[TEAM_DOC.replace(/07-team\.html$/, 'en/07-team.html'), /you can't make the change on this screen|you can't cancel the scheduled reduction on this screen/, /goes down from the next renewal/],
+		[TEAM_DOC.replace(/07-team\.html$/, 'zh-tw/07-team.html'), /但無法在此畫面變更|無法在此畫面取消預約/, /自下次續約起減少/],
 	]
-	for (const [file, change, cancel] of cases) {
+	for (const [file, stale, reduce] of cases) {
 		const text = textOf(readFileSync(file, 'utf8'))
-		assert.match(text, change, file)
-		assert.match(text, cancel, file)
+		assert.doesNotMatch(text, stale, file)
+		assert.match(text, reduce, file)
 	}
 })

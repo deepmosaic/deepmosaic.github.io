@@ -7,10 +7,10 @@
 //
 //   - 表示文字列は「チーム」ではなく「組織」(「組織の管理」)
 //   - **参加の入口はサインインの画面の「組織コード」欄だけ** (アカウントメニューに参加の項目は無い)
-//   - 招待と招待メールの再送は**管理者のみ** (メンバーには権限タブに案内が出る)。
+//   - 招待と招待メールの再送は**管理者のみ** (メンバーの画面に「招待」のボタンは無い)。
 //     アプリの権限名は「管理者」「メンバー」。「オーナー」は出てこない
-//   - 「請求書」タブで過去の請求書をすべて一覧 (状態 5 種、「さらに読み込む」、
-//     表示 / PDF)。タブは管理者だけに出る
+//   - 「請求書」に次回の予定と、送った請求書の一覧 (状態 3 種、「さらに読み込む」、表示 / PDF)。管理者だけに出る
+//   - 左の項目の名前は「メンバー」「アカウント数」「請求書」「利用量」。組織コードは「メンバー」に在る
 //
 // 組織の機能に版の断り書き (「次回のデスクトップ更新から」「対応版アプリの公開後に…」) を置かない。
 //
@@ -174,30 +174,63 @@ test('ダイアログのタブに「請求書」があり、管理者だけに�
 	assert.match(tabs[0], /「メンバー」「アカウント数」「請求書」「利用量」/, `タブの並びが違う: ${tabs[0]}`)
 })
 
-test('「請求書」の節に一覧の列・状態 5 種・さらに読み込む・表示 / PDF がある', () => {
+test('「請求書」の節に一覧の列・状態 3 種・さらに読み込む・表示 / PDF がある', () => {
 	// Arrange
 	const invoices = subsectionOf(doc, '請求書')
 	assert.ok(invoices, '「請求書」の節が無い')
 	const text = textOf(invoices)
-	const statuses = ['下書き', '未払い', '支払済み', '無効', '回収不能']
+	const statuses = ['次回の予定', 'お支払い待ち', '入金確認済み']
 
 	// Act
 	const missing = statuses.filter((s) => !text.includes(`「${s}」`))
 
 	// Assert
-	assert.match(text, /管理者だけ/, `管理者だけのタブだと書かれていない: ${text}`)
-	for (const column of ['請求日', '請求書番号', '期間', '金額', '状態']) {
+	assert.match(text, /管理者だけ/, `管理者だけの項目だと書かれていない: ${text}`)
+	for (const column of ['対象', '請求日', '番号', '金額', '状態']) {
 		assert.ok(text.includes(column), `列「${column}」の説明が無い`)
 	}
 	assert.deepEqual(missing, [], `状態の表記が足りない: ${missing.join(' / ')}`)
 	assert.match(text, /「さらに読み込む」/, `古い請求書の読み込み方が書かれていない: ${text}`)
-	assert.match(text, /「表示」/, `ブラウザで開く操作が書かれていない: ${text}`)
-	assert.match(text, /「PDF」/, `PDF の操作が書かれていない: ${text}`)
+	assert.match(text, /「表示」/, `画面で開く操作が書かれていない: ${text}`)
+	assert.match(text, /「PDF をダウンロード」/, `PDF の操作が書かれていない: ${text}`)
 })
 
-test('請求書の一覧を「請求」タブの中にあるように書いていない (別のタブ)', () => {
-	// Arrange / Act / Assert
-	assert.ok(!docText.includes('「請求」の請求書一覧'), '請求書の一覧が「請求」タブにあるように読める')
+// ── 画面の語 (アプリの文と同じ) ───────────────────────────────────────
+
+/** 言語ごとの、節に在る画面の語と、今の画面に無い名前。 */
+const SCREEN_WORDS = {
+	'': {
+		has: ['「メンバーを招待」', '「氏名（任意）」', '「検出できる最大時間」', '「招待する人を追加」', '「N 人を招待する」', '「アカウント数を増やす」', '「時間を決める」', '「元に戻す」', '「N に増やす」', '「N に減らす」', '「予約を取り消す」', '「次回の請求書のプレビュー」', '「組織の今月」', '「あなたの今月」', '「メンバー別」', '「もう一度試す」'],
+		stale: ['参加中」', '「請求」', '「権限」の', '「再読み込み」', '当期の利用量'],
+	},
+	'en/': {
+		has: ['"Invite members"', '"Name (optional)"', '"Maximum detection time"', '"Add another person to invite"', '"Invite N people"', '"Add seats"', '"Set hours"', '"Undo"', '"Increase to N"', '"Decrease to N"', '"Cancel reduction"', '"Preview of the next invoice"', '"This month\'s organization usage"', '"Your usage this month"', '"By member"', '"Try again"'],
+		stale: ['"Joined as Admin"', '"Joined as Member"', '"Billing"', '"Permissions"', '"Reload"', 'Usage this period'],
+	},
+	'zh-tw/': {
+		has: ['「邀請成員」', '「姓名（選填）」', '「可偵測的最長時間」', '「新增要邀請的人」', '「邀請 N 人」', '「增加帳號數」', '「設定時數」', '「復原」', '「增加至 N」', '「減少至 N」', '「取消預約」', '「下次請款單預覽」', '「組織本月的用量」', '「您本月的用量」', '「依成員」', '「再試一次」'],
+		stale: ['身分加入」或', '「帳單」', '「重新載入」', '本期用量'],
+	},
+}
+
+for (const [dir, { has, stale }] of Object.entries(SCREEN_WORDS)) {
+	test(`招待・最大時間・アカウント数・利用量の画面の語が在り、今の画面に無い名前が無い (${dir || 'ja'})`, () => {
+		// Arrange
+		const text = textOf(stripComments(read('_includes', 'docs', `${dir}07-team.html`)))
+
+		// Act / Assert
+		assert.deepEqual(has.filter((w) => !text.includes(w)), [], '画面の語が無い')
+		assert.deepEqual(stale.filter((w) => text.includes(w)), [], '今の画面に無い名前が残っている')
+	})
+}
+
+test('組織コードを確かめる場所は「メンバー」', () => {
+	// Arrange / Act
+	const text = textOf(subsectionOf(doc, '組織コードで参加する') ?? '')
+
+	// Assert
+	assert.match(text, /「メンバー」の一番上で組織コードを確認します/)
+	assert.match(text, /組織コードは管理者にだけ表示されます/)
 })
 
 test('Windows 版では、管理者にもメンバーにも「API・MCP」が表示されると書いてある', () => {

@@ -127,22 +127,24 @@ test('決済ポータルは以前のカード契約の組織に限って案内�
 	}
 })
 
-test('請求書の節に、銀行振込の請求書はメールで届きアプリには出ないと書いてある', () => {
+test('請求書の節に、メールでも届く事と、画面で開ける事・PDF で保存できる事が書いてある', () => {
 	// Arrange
-	const section = docText.slice(docText.indexOf('請求書（過去のご請求）'))
-	assert.ok(section.startsWith('請求書（過去のご請求）'), '請求書の節が無い')
+	const section = docText.slice(docText.indexOf('請求書（表示と PDF）'))
+	assert.ok(section.startsWith('請求書（表示と PDF）'), '請求書の節が無い')
 
 	// Act / Assert
-	assert.match(section, /銀行振込でのご契約では、請求書は PDF をメールでお送りします/)
-	assert.match(section, /「請求書はまだありません。」/)
+	assert.match(section, /請求書はメールでもお送りします/)
+	assert.match(section, /「表示」を押すと、請求書が画面の中で開きます/)
+	assert.match(section, /「PDF をダウンロード」で保存できます/)
+	assert.doesNotMatch(section, /アプリの「請求書」から請求書を開いたり|「請求書はまだありません。」/)
 })
 
 // 支払後に「未払い」のまま見えるという問い合わせへの案内 (カード契約の組織の請求書タブ)。
 test('請求書の節に、支払済みへの反映の遅れと「更新」の案内がある', () => {
 	// Arrange
-	const section = docText.slice(docText.indexOf('請求書（過去のご請求）'))
+	const section = docText.slice(docText.indexOf('請求書（表示と PDF）'))
 
 	// Act / Assert
-	assert.match(section, /状態が『支払済み』に変わるまで少し時間がかかることがあります/)
-	assert.match(section, /『更新』で最新の状態を取り直せます/)
+	assert.match(section, /以前にクレジットカードでご契約いただいた組織では[^\n]*状態が「支払済み」に変わるまで少し時間がかかることがあります/)
+	assert.match(section, /「更新」で最新の状態を取り直せます/)
 })
