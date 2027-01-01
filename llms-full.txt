@@ -156,7 +156,7 @@ A. {{ answer | replace: '<br>', ' / ' | strip_html | replace: '&gt;', '>' | repl
 ## 8. リンク / Links
 
 - Home: {{ U }}/
-- 入手 / Get it: Microsoft Store (https://apps.microsoft.com/detail/{{ site.data.lang.ja.app_store_product_id }})。公式サイトのインストーラ版は 2026 年 12 月 31 日に提供を終了し、ご利用いただけなくなりました / Microsoft Store; the installer edition from our website was discontinued on December 31, 2026, and no longer works
+- 入手 / Get it: Microsoft Store (https://apps.microsoft.com/detail/{{ site.data.lang.ja.app_store_product_id }})。公式サイトのインストーラ版は 2026 年 12 月 31 日に提供を終了しました / Microsoft Store; the installer edition from our website was discontinued on December 31, 2026
 - About mosaic removal: {{ U }}/mosaic-removal/
 - Documentation: {{ U }}/docs/
 - Web edition guide: {{ U }}/docs/web/ (お試し用、無料プランは 1 本 {{ site.data.site.web_app.trial_minutes }} 分まで / trial use, Free plan: up to {{ site.data.site.web_app.trial_minutes }} minutes per video)

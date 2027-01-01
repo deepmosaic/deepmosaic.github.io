@@ -2,7 +2,7 @@
 # ja はトップレベルが配列だが、_source を持たせるため items: の下に置く (部品が site.data.l10n[page.lang].faq.items で引く)。
 # 除去の禁止の連語 (remove mosaic・decensor など) を使わない (FAQ の描画には data-i18n-allow を付けられない)。
 _source: "_data/faq.yml"
-_source_hash: "24b81343f1dfa1f34d9dffeeee552c1dd28693ce6fcfbf6361a2d1ad091c1249"
+_source_hash: "03897d4d541c06b6e6d3c12624135844f363f914f42dcd94bcd50c414347b19c"
 items:
   - q: "What kind of software is Deepmosaic?"
     a: "It is a Windows desktop app that uses AI to automatically detect and track targets in a video and apply mosaic to those areas. You can review and correct the detection results in the editing screen, and it supports exporting videos with the mosaic burned in and importing the mosaic information into Adobe Premiere Pro. It is intended to streamline pre-submission work in video production where mosaic must be applied."
@@ -35,7 +35,7 @@ items:
   - q: "How do I update the app?"
     a: "In the Microsoft Store edition, Microsoft Store delivers new versions automatically."
   - q: "Until when can I use the installer edition?"
-    a: "The installer edition downloaded from our website was discontinued on December 31, 2026, and no longer works. Please switch to the Microsoft Store edition. Pricing, terms of use, and features stay the same, and your settings, sign-in information, and projects carry over as they are. See \"Installation\" in the user guide for the steps."
+    a: "The installer edition downloaded from our website was discontinued on December 31, 2026. From version 2.18, you can't use the app even if you start it. To keep using Deepmosaic, please switch to the Microsoft Store edition. Pricing, terms of use, and features stay the same, and your settings, sign-in information, and projects carry over as they are. See \"Installation\" in the user guide for the steps."
   - q: "Can I cancel anytime?"
     a: "Yes. You can cancel a paid plan at any time. There are no cancellation fees of any kind. You can cancel from the payment portal."
   - q: "Is it the same as the open-source DeepMosaics?"
