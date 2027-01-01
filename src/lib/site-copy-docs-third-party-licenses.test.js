@@ -5,7 +5,7 @@
 //   - Desktop 版のインストーラに ffmpeg (GPL ビルド) / ONNX Runtime / Visual C++ 再頒布可能パッケージを同梱するので、
 //     ドキュメントに一覧・ライセンス・ソースの入手先を書く (正本はアプリのライセンスの一覧)。
 //   - ffmpeg は GPL v3、libx264 / libx265 (GPL)、ビルドの提供元と版、ソースの URL を書く
-//     (BtbN の shared 版 8.1.3 = exe 2 本 + DLL 7 本と、当社の対応ソースの配布)。
+//     (BtbN の shared 版 8.1.4 = exe 2 本 + DLL 7 本と、当社の対応ソースの配布)。
 //   - 目次 (_data/docs_toc.yml の desktop「運用」) に licenses があり、本文の section id と揃う。
 //   - Premiere 連携には触れない (Store の開示事項と同じ方針)。
 //
@@ -46,16 +46,16 @@ test('ffmpeg: GPL v3・libx264 / libx265・提供元と版・ソースの入手�
 	assert.match(licenses, /GPL v3|GNU General Public License version 3/)
 	assert.match(licenses, /libx264/)
 	assert.match(licenses, /libx265/)
-	// ビルドは BtbN の GPL ビルド (8.1.3)、対応ソースは当社の配信元 (GPL v3 第 6 条)。アプリの画面の記載と同じ
-	assert.match(licenses, /BtbN\/FFmpeg-Builds/)
-	assert.match(licenses, /autobuild-2026-10-31-12-59/)
-	assert.match(licenses, /8\.1\.3/)
+	// ビルドは BtbN の GPL ビルド (8.1.4)、対応ソースは当社の配信元 (GPL v3 第 6 条)。アプリの画面の記載と同じ
+	assert.match(licenses, /FFmpeg-Builds\/FFmpeg-Builds（リリース /)
+	assert.match(licenses, /autobuild-2026-12-31-12-43/)
+	assert.match(licenses, /n8\.1\.4-54-gc9f829d653/)
 	assert.match(
 		licenses,
-		/https:\/\/deepmosaic-r2-proxy\.deepmosaic\.workers\.dev\/third-party\/ffmpeg\/autobuild-2026-10-31-12-59\/README-win64-gpl-shared-8\.1\.txt/,
+		/https:\/\/deepmosaic-r2-proxy\.deepmosaic\.workers\.dev\/third-party\/ffmpeg\/autobuild-2026-12-31-12-43\/README-win64-gpl-shared-8\.1\.txt/,
 	)
 	// 同梱するのは shared 版 (exe 2 本 + DLL 7 本)。GPL のライブラリは DLL に静的にリンクされている
-	assert.match(licenses, /FFmpeg 8\.1\.3（ffmpeg\.exe \/ ffprobe\.exe と DLL 7 本）/)
+	assert.match(licenses, /FFmpeg 8\.1\.4（ffmpeg\.exe \/ ffprobe\.exe と DLL 7 本）/)
 	for (const dll of ['avcodec-62.dll', 'avdevice-62.dll', 'avfilter-11.dll', 'avformat-62.dll', 'avutil-60.dll', 'swresample-6.dll', 'swscale-9.dll']) {
 		assert.ok(licenses.includes(dll), `DLL ${dll} が無い`)
 	}
@@ -64,11 +64,23 @@ test('ffmpeg: GPL v3・libx264 / libx265・提供元と版・ソースの入手�
 	assert.deepEqual([...new Set(licenses.match(/win64-gpl(?:-shared)?-\d+\.\d+/g))], ['win64-gpl-shared-8.1'])
 	assert.deepEqual(
 		[...new Set(licenses.match(/https:\/\/[^\s"<]*\/third-party\/ffmpeg\/[^\s"<]*/g))],
-		['https://deepmosaic-r2-proxy.deepmosaic.workers.dev/third-party/ffmpeg/autobuild-2026-10-31-12-59/README-win64-gpl-shared-8.1.txt'],
+		['https://deepmosaic-r2-proxy.deepmosaic.workers.dev/third-party/ffmpeg/autobuild-2026-12-31-12-43/README-win64-gpl-shared-8.1.txt'],
 	)
 	assert.match(licenses, /第 6 条/)
-	assert.doesNotMatch(licenses, /gyan\.dev|8\.1\.1/, '同梱していないビルドの記述がある')
+	assert.doesNotMatch(licenses, /gyan\.dev|8\.1\.[1-3]|autobuild-2026-10-31|libzvbi/, '同梱していないビルドの記述がある')
 	assert.match(licenses, /https:\/\/www\.gnu\.org\/licenses\/gpl-3\.0/)
+})
+
+test('ffmpeg: 英中の訳も日本語と同じ版・タグ・対応ソースの URL だけを書く', () => {
+	const facts = (html) => [...new Set(html.match(/n\d+\.\d+\.\d+-\d+-g[0-9a-f]+|autobuild-[\d-]+\d|FFmpeg \d+\.\d+\.\d+|https:\/\/[^\s"<]*\/third-party\/ffmpeg\/[^\s"<]*/g))].sort()
+	const expected = facts(licenses)
+	assert.equal(expected.length, 4, '陽性対照: 版・タグ・見出し・URL の 4 種')
+	for (const lang of ['en', 'zh-tw']) {
+		const translated = sectionOf(read(`_includes/docs/${lang}/06-ops.html`), 'licenses')
+		assert.ok(translated, `${lang}: #licenses の節が無い`)
+		assert.deepEqual(facts(translated), expected, lang)
+		assert.doesNotMatch(translated, /libzvbi/, lang)
+	}
 })
 
 test('ONNX Runtime (MIT) と Visual C++ 再頒布可能パッケージ (Microsoft) を書く', () => {

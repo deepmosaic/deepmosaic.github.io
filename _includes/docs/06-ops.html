@@ -157,11 +157,11 @@
   {% include docs-h2.html kicker="運用" title="同梱する第三者ソフトとライセンス" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
     <p>Desktop 版のアプリには、次の第三者ソフトウェアを同梱しています。アプリの中では、メニューバーの「ヘルプ ▸ ライセンス」から同じ一覧と各ライセンスの全文を確認できます。一覧にはソフト名の行だけが並び、行を押すと版・ライセンス・提供元・ソースの入手先などの中身が開きます。</p>
-    <h3 class="mt-2 text-[16px] font-bold text-ink">FFmpeg 8.1.3（ffmpeg.exe / ffprobe.exe と DLL 7 本）</h3>
+    <h3 class="mt-2 text-[16px] font-bold text-ink">FFmpeg 8.1.4（ffmpeg.exe / ffprobe.exe と DLL 7 本）</h3>
     <ul>
       <li>ライセンス: GNU General Public License version 3（GPL v3）。全文は <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">https://www.gnu.org/licenses/gpl-3.0.html</a></li>
-      <li>版とビルド: n8.1.3-27-g8dca1586f4。ビルドは BtbN/FFmpeg-Builds（リリース autobuild-2026-10-31-12-59、win64-gpl-shared-8.1）。<code>--enable-gpl --enable-version3</code> で構成された shared 版で、ffmpeg.exe / ffprobe.exe と、それらが実行時に読み込む FFmpeg の DLL（avcodec-62.dll・avdevice-62.dll・avfilter-11.dll・avformat-62.dll・avutil-60.dll・swresample-6.dll・swscale-9.dll）から成ります。libx264・libx265・libxvid（いずれも GPL v2 以降）をはじめとするライブラリは、これらの DLL に静的にリンクされています。リンクしたライブラリの一覧とそれぞれのライセンスは、アプリ内の「ヘルプ ▸ ライセンス」（ffmpeg-NOTICE.txt）で確認できます。</li>
-      <li>ソースコードの入手先（GPL v3 第 6 条の対応ソース）: <a href="https://deepmosaic-r2-proxy.deepmosaic.workers.dev/third-party/ffmpeg/autobuild-2026-10-31-12-59/README-win64-gpl-shared-8.1.txt" target="_blank" rel="noopener noreferrer">https://deepmosaic-r2-proxy.deepmosaic.workers.dev/third-party/ffmpeg/autobuild-2026-10-31-12-59/README-win64-gpl-shared-8.1.txt</a> — FFmpeg 本体・DLL（av*.dll / sw*.dll）に静的にリンクした全ライブラリのソースとビルドの手順を無償で提供します（この FFmpeg を配布する間と、最後の配布から少なくとも 3 年間）。入手できない場合は<a href="#support">お問い合わせ</a>ください。</li>
+      <li>版とビルド: n8.1.4-54-gc9f829d653。ビルドは FFmpeg-Builds/FFmpeg-Builds（リリース autobuild-2026-12-31-12-43、win64-gpl-shared-8.1）。<code>--enable-gpl --enable-version3</code> で構成された shared 版で、ffmpeg.exe / ffprobe.exe と、それらが実行時に読み込む FFmpeg の DLL（avcodec-62.dll・avdevice-62.dll・avfilter-11.dll・avformat-62.dll・avutil-60.dll・swresample-6.dll・swscale-9.dll）から成ります。libx264・libx265・libxvid（いずれも GPL v2 以降）をはじめとするライブラリは、これらの DLL に静的にリンクされています。リンクしたライブラリの一覧とそれぞれのライセンスは、アプリ内の「ヘルプ ▸ ライセンス」（ffmpeg-NOTICE.txt）で確認できます。</li>
+      <li>ソースコードの入手先（GPL v3 第 6 条の対応ソース）: <a href="https://deepmosaic-r2-proxy.deepmosaic.workers.dev/third-party/ffmpeg/autobuild-2026-12-31-12-43/README-win64-gpl-shared-8.1.txt" target="_blank" rel="noopener noreferrer">https://deepmosaic-r2-proxy.deepmosaic.workers.dev/third-party/ffmpeg/autobuild-2026-12-31-12-43/README-win64-gpl-shared-8.1.txt</a> — FFmpeg 本体・DLL（av*.dll / sw*.dll）に静的にリンクした全ライブラリのソースとビルドの手順を無償で提供します（この FFmpeg を配布する間と、最後の配布から少なくとも 3 年間）。入手できない場合は<a href="#support">お問い合わせ</a>ください。</li>
       <li>動画の読み込みと書き出しに使う別のプログラムとして同梱しており、Deepmosaic のアプリ本体にはリンクしていません。</li>
     </ul>
     <h3 class="mt-6 text-[16px] font-bold text-ink">ONNX Runtime 1.26</h3>
