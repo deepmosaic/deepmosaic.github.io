@@ -32,7 +32,7 @@ You can open this guide from **Open documentation** on the **API & MCP** page.
 
    When you turn it on, the API starts right away, and it also starts automatically the next time you launch Deepmosaic. When you turn it off, the API stops, and it doesn't start the next time you launch the app either.
 
-3. Enter a token name, choose a scope, and press **Issue token**. There are two scopes, and Read is selected at first.
+3. Press **Issue token**. Enter a token name, choose a scope, and press **Issue**. There are two scopes, and Read is selected at first.
 
    - **Read**: Can view lists and status. Can't change anything.
    - **Write**: Can do everything Read can, plus control the app, start processing, overwrite, and delete.
@@ -105,7 +105,7 @@ Don't keep a file that contains the value in a shared folder, a synced folder, o
 
 **On a PC where other Windows users are signed in at the same time (a shared PC or Remote Desktop), use stdio for every app that lets you choose stdio.** The stdio entry point sends the token only after it checks that the other side is the real Deepmosaic. A direct HTTP connection and mcp-remote can't tell when another program has already taken the same port, so they end up sending the token to that program.
 
-You can also copy the content to paste into an MCP client from **MCP settings** on the **API & MCP** page. In the copied content, replace the part that says `<the token you issued>` with the value of the token you issued. The same applies to `<token>` in this section.
+You can also copy the content to paste into an MCP client from **MCP settings** on the **API & MCP** page. In the copied content, replace the part that says `<the token you issued>` with the value of the token you issued. The same applies to `<token>` in this section. Right after you issue a token, you can copy the content with the token value already filled in.
 
 The examples below use the environment variable `DEEPMOSAIC_DESKTOP_API_TOKEN`. For how to set it, see "3. Storing your token".
 
@@ -587,8 +587,8 @@ These words are the reasons why the app can't accept operations. The same words 
 
 ### Shared PCs
 
-- A token works only on the PC and for the Windows user where it was issued, and only while Deepmosaic is signed in with the same account as when it was issued. If you switch accounts, all earlier tokens become invalid.
-- On a PC that other Windows users use at the same time, connect through the stdio entry point. For how to connect, see "4. Connecting".
+- A token works only with Deepmosaic on the PC where it was issued, and only while Deepmosaic is signed in with the same account as when it was issued. If you switch accounts, all earlier tokens become invalid.
+- Anyone who has the token value can use it, even as another Windows user on the same PC. On a PC that other Windows users use at the same time, connect through the stdio entry point, which checks the other side before it sends the token. For how to connect, see "4. Connecting".
 
 ### Detection time
 

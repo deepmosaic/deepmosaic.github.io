@@ -1,14 +1,14 @@
 {
   "desktop_ref": {
     "branch": null,
-    "commit": "86f283b8131c40f31c5bf30f0acbc1b482c3a079"
+    "commit": "d3e53b943c74ed9f2fa0ca36e74c23f6198f5177"
   },
   "tool": {
     "path": "scripts/build-local-api-docs.mjs",
     "args": [
       "--without-guide"
     ],
-    "sha256": "4d5cb2c6e0d731b26aa596ea48431a2febc41f93a8278e0222804b46085e25a9"
+    "sha256": "ec17d152588dbfa6837f6991f5459292189b122356ca4aa7a13319b8979b7f20"
   },
   "generator_version": "2.88.0",
   "openapi": {
@@ -18,7 +18,7 @@
   },
   "template": {
     "path": "docs/local-api/docs-template.hbs",
-    "sha256": "f2be5757c90958c60ed448108a6b2e2f6e550928e6819ffba8adc638cb3fee0c"
+    "sha256": "b6688b12d3a354697e93c4db5f5188c2342e4457c76227a45588782d51b8f42a"
   },
   "options": {
     "path": "docs/local-api/redoc-options.json",
@@ -33,19 +33,19 @@
       "lang": "ja",
       "path": "docs/local-api/guide/ja.md",
       "output": "_includes/desktop-api/guide/ja.md",
-      "sha256": "bf07aab35133d8ad2d038d3de8d08561507a00305bde7cf38dbf7488ec0283a1"
+      "sha256": "24600664f69759328061fcd25a428c592d94423d6bb93dbd389ff9b86ff1b5f1"
     },
     {
       "lang": "en",
       "path": "docs/local-api/guide/en.md",
       "output": "_includes/desktop-api/guide/en.md",
-      "sha256": "69c37c8dc28d4c7dd17a17d11501b44556b4fed702d55b557d760fc3ba5469bd"
+      "sha256": "85ea2806ecab60e41cfdf85f837cdee2a64ab550a9a02cb0255d9ad27d3332fd"
     },
     {
       "lang": "zh-tw",
       "path": "docs/local-api/guide/zh-TW.md",
       "output": "_includes/desktop-api/guide/zh-tw.md",
-      "sha256": "b7941be80bc93c0915e90496c14456ba2c6cc1422a444d077937f91a2e73139f"
+      "sha256": "adb05f282f2f2ad4182ce48894e992b03734a1e93bb6b12d282559ab30e45106"
     }
   ],
   "check_mode": "output"
