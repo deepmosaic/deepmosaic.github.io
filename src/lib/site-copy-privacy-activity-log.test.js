@@ -363,9 +363,9 @@ test('版: legal.yml の version は 2026-11-08', () => {
 	assert.match(read('_data/legal.yml'), /^version: "2026-11-08"$/m)
 })
 
-test('最終更新日: privacy は 2026-12-27 (サイトの掲載だけの改定)、cookie は 2026-11-23、asct は 2026-12-29', () => {
-	assert.equal(lastUpdated(privacy()), '2026-12-27')
-	assert.equal(lastUpdated(read(COOKIE)), '2026-11-23')
+test('最終更新日: privacy と cookie は 2027-01-01 (サイトの掲載だけの改定)、asct は 2026-12-29', () => {
+	assert.equal(lastUpdated(privacy()), '2027-01-01')
+	assert.equal(lastUpdated(read(COOKIE)), '2027-01-01')
 	assert.equal(lastUpdated(read('company/asct.html')), '2026-12-29')
 })
 

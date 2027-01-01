@@ -78,7 +78,7 @@ const TEXT_EXT = /\.(?:html|txt|xml|json)$/
 
 /** 法務文書 (ja だけ) の配信ストア版の記述。ページごとに出るはずの文 (部品 `_includes/legal-distribution.html` が出す) */
 export const LEGAL_STORE_MARKS = {
-	'company/privacy.html': ['9-2 配信ストア版について', '配信ストア版をご利用ください'],
+	'company/privacy.html': ['9-2 配信ストア版について', '配信ストア版のみを配布しています'],
 	'company/cookie.html': ['配信ストアへ引き渡さず'],
 }
 const stripHtmlComments = (html) => html.replace(/<!--[\s\S]*?-->/g, '')
