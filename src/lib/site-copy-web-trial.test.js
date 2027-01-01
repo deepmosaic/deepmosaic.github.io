@@ -123,7 +123,7 @@ test('CTA: Web 版の説明行 (「インストール不要の Web 版…お試�
 	assert.equal((cta.match(/data-dl="cta-webapp"/g) ?? []).length, 1)
 })
 
-test('Web 版リンクの href に utm を焼き込まない (装飾は実行時)', () => {
+test('Web 版リンクの href に utm を焼き込まない', () => {
 	for (const html of [linkOf(index, 'hero-webapp'), linkOf(cta, 'cta-webapp')]) {
 		assert.ok(html)
 		assert.doesNotMatch(html, /href="[^"]*[?&](utm_|ref=)/)

@@ -168,8 +168,7 @@ test('レイアウト: no_tracking のときだけ計測を外し、referrer を
 	assert.match(live, /\{% if page\.noindex %\}<meta name="robots" content="noindex, nofollow">/)
 })
 
-test('main.js: 計測なしのページでは流入経路を記録しない', () => {
+test('main.js: 計測なしのページではクリックの計測を始めない', () => {
 	const main = read('src/main.js')
-	assert.match(main, /hasAttribute\('data-no-tracking'\)/)
-	assert.match(main, /noTracking\s*\?\s*\{ record: null, first: null \}\s*:\s*initDownloadTracking\(\)/)
+	assert.match(main, /if \(!document\.documentElement\.hasAttribute\('data-no-tracking'\)\) initDownloadTracking\(\);/)
 })

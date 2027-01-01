@@ -542,7 +542,7 @@ test('MobileNav: ja の aria-label を残し、3 言語の表から選ぶ。言�
 	assert.match(src, /data-i18n-switch/)
 	// 既存のドロワーの処理は変えない
 	assert.match(src, /download=\{downloadAttr\(item\.download\)\}/)
-	assert.match(src, /decorateDownloadUrl/)
+	assert.match(src, /href=\{item\.href\}/)
 })
 
 // ---- app.css ----

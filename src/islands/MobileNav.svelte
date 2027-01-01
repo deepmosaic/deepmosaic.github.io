@@ -2,15 +2,6 @@
   // Renders the mobile hamburger + slide-in drawer from a JSON `data-links`
   // list (server-rendered by Jekyll with localized labels). The desktop nav and
   // a <noscript> fallback live in the header markup, so no-JS still navigates.
-  // `dlAttr` は流入経路。`src/main.js` が **mount より前**に
-  // `data-dl-attr` へ書き込むので、Svelte のスケジューリングに依存せず受け取れる。
-  // ここで href を組むのは、このドロワーのリンクだけが**クライアント側で後から
-  // 生える**ため。読み込み時に `a[data-dl]` を書き換える経路では拾えない。
-  import {
-    decorateDownloadUrl,
-    parseFirstEnvelope,
-    parseStoredAttribution,
-  } from '../lib/attribution.js';
   // `download` は真偽属性ではない。`!!` で渡すと download="false" になり
   // 同一オリジンのリンクが "false.html" の強制ダウンロードになる
   import { downloadAttr } from '../lib/download-attr.js';
@@ -52,7 +43,7 @@
   }
   const langLinks = readLangLinks();
 
-  let { links = '[]', edge = 'right', dlAttr = '', dlFirst = '' } = $props();
+  let { links = '[]', edge = 'right' } = $props();
 
   const items = $derived.by(() => {
     try {
@@ -61,18 +52,6 @@
       return [];
     }
   });
-
-  // 保存済みの値は外部入力として扱う (由来は着地 URL のクエリ)。parse 側が再検証する
-  const attribution = $derived(parseStoredAttribution(dlAttr));
-  // first-touch は last-touch と別枠。エンベロープごと渡されるので
-  // 期限と中身の再検証もここで通る
-  const firstTouch = $derived(parseFirstEnvelope(dlFirst, Date.now()));
-
-  /** DL 項目だけ href に流入経路を載せる。それ以外のリンクには一切付けない */
-  const hrefOf = (item) =>
-    item.dl
-      ? decorateDownloadUrl(new URL(item.href, location.href).toString(), attribution, firstTouch)
-      : item.href;
 
   let open = $state(false);
   let panelEl = $state();
@@ -147,7 +126,7 @@
       {#each items as item}
         <li>
           <a
-            href={hrefOf(item)}
+            href={item.href}
             download={downloadAttr(item.download)}
             data-dl={item.dl || undefined}
             hreflang={item.badge ? 'ja' : undefined}

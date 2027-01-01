@@ -3,7 +3,8 @@
 //   node --test src/lib/site-copy-cookie-policy.test.js
 //
 //   - 分析 = Google Analytics 4 (測定 ID は `_layouts/default.html` の gtag と一致させる)。
-//   - 公式サイトの localStorage は流入元の記録 2 件 (直近 = 30 日 / 最初 = 180 日、`src/lib/attribution.js` が正)。
+//   - 公式サイトの localStorage の流入元の記録 2 件 (直近 = 30 日 / 最初 = 180 日) は過去形で書き、今は保存していないこと・
+//     保存済みの記録はサイトを開いた時に消えることを書く (消す処理は `src/lib/attribution.js`)。
 //   - Web 版はログインの状態を維持する Cookie と、ブラウザ内の保存領域だけを使う。
 //   - 実装の無い広告クッキー・ソーシャルクッキー・Appchoices・Google の広告設定の記述は載せない。
 //
@@ -14,14 +15,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { ATTR_TTL_MS, FIRST_TTL_MS } from './attribution.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8')
 
 const COOKIE_PAGE = 'company/cookie.html'
 const GA4_ID = 'G-6EKGBQ8QWS'
-const DAY_MS = 86_400_000
 
 /** Liquid の `{% comment %}` と HTML コメントを落とす (表示されない文字列は検査対象外)。 */
 function stripComments(source) {
@@ -124,12 +123,11 @@ test('日付: 最終更新日は ISO 形式の 2027-01-01', () => {
 	assert.equal(lastUpdated(read(COOKIE_PAGE)), '2027-01-01')
 })
 
-test('事実の一致: 保存期間は attribution.js、測定 ID は _layouts/default.html の gtag と一致する', () => {
+test('事実の一致: 測定 ID は _layouts/default.html の gtag と一致し、main.js が保存済みの流入元の記録を最初に消す', () => {
 	// Arrange
 	const layout = read('_layouts/default.html')
 
 	// Assert: 実装側 (SSOT)
-	assert.equal(ATTR_TTL_MS / DAY_MS, 30)
-	assert.equal(FIRST_TTL_MS / DAY_MS, 180)
+	assert.match(read('src/main.js'), /function init\(\) \{\s*(?:\/\/.*\s*)*clearStoredAttribution\(\(\) => localStorage\);/)
 	assert.ok(layout.includes(`gtag('config', '${GA4_ID}')`))
 })
