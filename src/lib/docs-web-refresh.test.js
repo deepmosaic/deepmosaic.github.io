@@ -126,7 +126,10 @@ test('組織の管理の節はサインイン画面の組織コード欄と Desk
 	assert.match(section, /href="\/docs\/#team"/, 'Desktop 版の「組織の管理」へのリンクが無い')
 	assert.match(text, /「組織コード」欄/, `参加の入口が書かれていない: ${text}`)
 	assert.match(text, /サインアウト/, `サインイン済みのときのやり直し方が書かれていない: ${text}`)
-	assert.match(text, /新しいタブ/, `請求書が新しいタブで開くことが書かれていない: ${text}`)
+	assert.match(text, /アカウント数の変更、請求書、利用量を Desktop 版と同じ画面で扱えます/, `画面でできる事が書かれていない: ${text}`)
+	assert.match(text, /「表示」は画面の中で開き、「PDF」はブラウザでダウンロードします/, `請求書の開き方が書かれていない: ${text}`)
+	assert.match(text, /以前にクレジットカードでご契約いただいた組織では、どちらもブラウザの新しいタブで開きます/)
+	assert.doesNotMatch(text, /表示されません/, `銀行振込の請求書が出ないと書いてある: ${text}`)
 })
 
 test('Desktop 版との違いの表に タイムライン編集・ホーム画面の分類・組織の管理 がある', () => {

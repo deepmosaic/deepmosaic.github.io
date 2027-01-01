@@ -5,14 +5,14 @@ hash:
   about: 3d02c0ed1646ea51
   requirements: 6503c8a47ff19463
   start: d6f0cd61a2bdfd52
-  diff: e7433fa9ee1d0c63
+  diff: 3a4d93e6363df7e3
   home: dcaeeedb299ca5b8
   timeline: 5a2ed6025ecd2703
   run: 86b78ee3a74031e2
   export: 45037ef3206dcffc
   storage: 85ac216abaa7bd0e
   plan: 8dabdd81bc8fb6a3
-  team: 21707a42cd89ab73
+  team: 581ca4bc19274a67
   trouble: 01efa3c72779e074
 {%- endcomment -%}
 {%- assign free_plan = site.data.plans.tiers | where: "code", "free" | first -%}
@@ -131,7 +131,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">組織管理（Enterprise）</div>
-        <div class="kv-val">相同（邀請與權限、帳號數、請款單、用量）。加入的步驟請參閱<a href="#team">組織管理</a></div>
+        <div class="kv-val">相同（邀請與權限、帳號數、請款單、用量）。「API 與 MCP」僅限桌面版。加入的步驟請參閱<a href="#team">組織管理</a></div>
       </div>
       <div class="kv-row">
         <div class="kv-key">更新</div>
@@ -278,7 +278,7 @@ hash:
 <section id="team" class="scroll-mt-24">
   {% include docs-h2.html kicker="網頁版" title="組織管理（Enterprise）" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>已加入 Enterprise 組織的帳號，可從個人資料選單的「組織」，在與桌面版相同的畫面中處理成員的邀請與權限、確認組織代碼與查看用量（變更帳號數與取消訂閱，請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>與我們聯絡）。權限與導入流程請參閱桌面版使用說明中的<a href="/zh-tw/docs/#team">組織管理（Enterprise）</a>。</p>
+    <p>已加入 Enterprise 組織的帳號，可從個人資料選單的「組織」，在與桌面版相同的畫面中處理成員的邀請與權限、確認組織代碼、變更帳號數，以及查看請款單與用量（取消訂閱請透過<a href="/zh-tw/enterprise/inquiry/">導入洽詢</a>與我們聯絡）。權限與導入流程請參閱桌面版使用說明中的<a href="/zh-tw/docs/#team">組織管理（Enterprise）</a>。</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">以組織代碼加入</div>
@@ -286,7 +286,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">請款單的檢視 / PDF</div>
-        <div class="kv-val">「請款單」的「檢視」與「PDF」會在瀏覽器的新分頁中開啟。以銀行轉帳簽約的請款單會以電子郵件寄送（不會顯示在「請款單」中）</div>
+        <div class="kv-val">「請款單」的「檢視」會在畫面中開啟，「PDF」則由瀏覽器下載。先前以信用卡簽約的組織，兩者都會在瀏覽器的新分頁中開啟</div>
       </div>
     </div>
   </div>

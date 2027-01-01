@@ -5,14 +5,14 @@ hash:
   about: 3d02c0ed1646ea51
   requirements: 6503c8a47ff19463
   start: d6f0cd61a2bdfd52
-  diff: e7433fa9ee1d0c63
+  diff: 3a4d93e6363df7e3
   home: dcaeeedb299ca5b8
   timeline: 5a2ed6025ecd2703
   run: 86b78ee3a74031e2
   export: 45037ef3206dcffc
   storage: 85ac216abaa7bd0e
   plan: 8dabdd81bc8fb6a3
-  team: 21707a42cd89ab73
+  team: 581ca4bc19274a67
   trouble: 01efa3c72779e074
 {%- endcomment -%}
 {%- assign free_plan = site.data.plans.tiers | where: "code", "free" | first -%}
@@ -131,7 +131,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Organization management (Enterprise)</div>
-        <div class="kv-val">The same (invites and permissions, number of accounts, invoices, and usage). For how to join, see <a href="#team">Organization management</a></div>
+        <div class="kv-val">The same (invites and permissions, number of accounts, invoices, and usage). "API &amp; MCP" is only in the Desktop app. For how to join, see <a href="#team">Organization management</a></div>
       </div>
       <div class="kv-row">
         <div class="kv-key">Updates</div>
@@ -278,7 +278,7 @@ hash:
 <section id="team" class="scroll-mt-24">
   {% include docs-h2.html kicker="Web app" title="Organization management (Enterprise)" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>With an account that has joined an Enterprise organization, you can use "Organization" in the profile menu to invite members and manage their permissions, check the organization code, and view usage on the same screens as the Desktop app (to change the number of accounts or cancel your subscription, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>). For permissions and the steps to get started, see <a href="/en/docs/#team">Organization management (Enterprise)</a> in the Desktop app guide.</p>
+    <p>With an account that has joined an Enterprise organization, you can use "Organization" in the profile menu to invite members and manage their permissions, check the organization code, change the number of accounts, and view invoices and usage on the same screens as the Desktop app (to cancel your subscription, contact us through the <a href="/en/enterprise/inquiry/">Enterprise inquiry form</a>). For permissions and the steps to get started, see <a href="/en/docs/#team">Organization management (Enterprise)</a> in the Desktop app guide.</p>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Joining with an organization code</div>
@@ -286,7 +286,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Viewing invoices / PDF</div>
-        <div class="kv-val">"View" and "PDF" in "Invoices" open in a new browser tab. For contracts paid by bank transfer, we send invoices by email (they don't appear in "Invoices")</div>
+        <div class="kv-val">In "Invoices", "View" opens the invoice within the screen, and "PDF" is downloaded by your browser. For organizations that previously subscribed by credit card, both open in a new browser tab</div>
       </div>
     </div>
   </div>
