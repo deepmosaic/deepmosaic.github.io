@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 4ef11ec9bd29d1cf
+  team: 38089102a8ed04e5
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -35,7 +35,7 @@ hash:
     <p>Admins can do the following on each row of the list in "Members".</p>
     <ol>
       <li><strong>Change a permission</strong>: Select "Admin" or "Member" in the selector on the right side of the row. The change takes effect as soon as you select it, and "Permission changed" appears</li>
-      <li><strong>Change the maximum detection time</strong>: You can set how much time one person can use for detection per month. Press "Detection time: X" on the row, select "No limit" or "Set hours", and press "Save". You can set up to the time in the whole organization's current contract. A person who reaches the time you set can't start new detections until the next renewal</li>
+      <li><strong>Change the maximum detection time</strong>: You can set how much time one person can use for detection per month. Press "Detection time: X" on the row, select "No limit" or "Set hours", and press "Save". The maximum you can set is the total time in your organization's current contract. A person who reaches the time you set can't start new detections until the next renewal</li>
       <li><strong>Remove a member</strong>: Press the trash can button at the right end of the row, and the "Remove this member?" confirmation appears. Press "Remove" to remove the person from the organization, and "Member removed" appears. A removed person can no longer use the organization's detection time, but their account itself remains. Removing a member frees up one account</li>
     </ol>
     <p><strong>Your own row, the row of the "Billing contact", and, when there is only one admin, that admin's row don't show the permission selector or the trash can button.</strong> To reduce the number of admins, first make someone else an admin.</p>
@@ -46,7 +46,7 @@ hash:
       <li>When the admin presses "Invite" in "Members", "Invite members" opens. Enter the "Email address" (for example, <code>taro@example.com</code>) and "Name (optional)", select the "Permission" (Member / Admin) and "Maximum detection time", and press "Invite". When the invite is sent, "Sent an invitation email to X" appears</li>
       <li><strong>To invite several people at once</strong>, add rows with "Add another person to invite" and press "Invite N people". If you paste several email addresses together, they're split into one row per person. Everyone gets the same permission and maximum time</li>
       <li>The person receives an invitation email. When they sign in <strong>with the email address that received the invitation email</strong> (first-time users can also start right away from "Sign in" on the sign-in screen), they are automatically joined to the organization and can start using the app. To use a different email address, use "Joining with an organization code" below</li>
-      <li>Invites that haven't been accepted yet remain in the "Pending invites (N)" list with their expiration date ("Valid until X"). Select "Resend" to send the invitation email again, or use the trash can button to revoke the invite. When you press the trash can button, the "Revoke this invite?" confirmation appears. Press "Revoke", and the invite link already sent stops working and one more account becomes available</li>
+      <li>Invites that haven't been accepted yet remain in the "Pending invites (N)" list with their expiration date ("Valid until X"). Select "Resend" to send the invitation email again, or use the trash can button to revoke the invite. When you press the trash can button, the "Revoke this invite?" confirmation appears. Press "Revoke", and the invite link already sent stops working. If the invite had not expired, one more account becomes available</li>
     </ol>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
@@ -159,7 +159,7 @@ hash:
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Payment method</div>
-        <div class="kv-val"><strong>Bank transfer</strong> against an invoice issued by us (you pay the transfer fees). The bank account to transfer to is stated on the invoice</div>
+        <div class="kv-val"><strong>Bank transfer</strong> against an invoice issued by us (you pay the transfer fees). The bank account to transfer to is stated on the invoice PDF and in the email</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Billing cycle</div>
@@ -186,7 +186,7 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">Seats (adding and reducing)</h3>
     <p><strong>Only admins can open</strong> "Organization management" &gt; "Seats". When you change the number, you can check what it will look like before you decide: the next invoice, the monthly amount after that, the organization's detection time, and the "Preview of the next invoice".</p>
     <ol>
-      <li>Press "−" or "+" in "Seats", or enter a number. To stop, press "Undo"</li>
+      <li>Press "−" or "+" in "Seats", or enter a number. To discard the change, press "Undo"</li>
       <li>Press "Increase to N" or "Decrease to N", and the "Change the number of seats?" confirmation appears. Check the details and press "Change" to make the change</li>
     </ol>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
@@ -211,7 +211,7 @@ hash:
         <div class="kv-val">You can't change the number. "The quoted number of seats is N. You can change it on this screen once the contract is active." appears</div>
       </div>
     </div>
-    <p>For organizations that previously subscribed by credit card, instead of the preview, "Change seats" and "Payment method and receipts", which opens the payment portal (change the payment method, view receipts, cancel), are shown.</p>
+    <p>For organizations that previously subscribed by credit card, instead of the preview, "Change seats" and "Payment method and receipts", which opens the payment portal (change the payment method, view receipts, cancel), are shown. On some of these contracts, a reduction also takes effect right away. When a change takes effect is shown below the input field.</p>
 
     <h3 class="mt-6 text-[16px] font-bold text-ink">Invoices (viewing and PDF)</h3>
     <p><strong>Only admins can open</strong> "Organization management" &gt; "Invoices". The list of invoices appears below the payment method and the date of the next renewal. We also send invoices by email.</p>
@@ -237,7 +237,7 @@ hash:
         <div class="kv-val">Press "Load more" at the end of the list to load earlier invoices, 10 at a time</div>
       </div>
     </div>
-    <p>For organizations that previously subscribed by credit card, "View" and "PDF" open in your browser. After payment, it may take a little while for the status to change to "Paid". Select "Refresh" to get the latest status.</p>
+    <p>For organizations that previously subscribed by credit card, the payment method and the next renewal are shown in "Seats". The columns and status names in the invoice list are also different, and "View" and "PDF" open in your browser. After payment, it may take a little while for the status to change to "Paid". Select "Refresh" to get the latest status.</p>
 
     <h3 class="mt-6 text-[16px] font-bold text-ink">Usage (pool and breakdown)</h3>
     <p>Enterprise included hours are not allotted to each member individually; they are a <strong>pool shared by the whole organization</strong>.</p>
