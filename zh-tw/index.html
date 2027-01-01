@@ -4,7 +4,7 @@ lang: zh-tw
 permalink: /zh-tw/
 ja_url: /
 source: index.html
-source_hash: "d584bf1b66e9d3c369c6f9e94c956c7c7bb6c963b8222a036f62888738dd202b"
+source_hash: "72ad601c9644a8d61e20f5ab481edde494006015c305dc45d294610b45acca08"
 title: 讓馬賽克作業只剩最終確認
 seo_title: AI 偵測臉部與身體部位，自動為影片加上馬賽克｜Deepmosaic
 description: Deepmosaic 是由 AI 偵測影片中的男性與女性身體部位、男性臉部、女性臉部，並加上馬賽克的 Windows 應用程式。也能找出既有馬賽克，並在其上重新套用馬賽克。無法去掉馬賽克。所有處理都在您的電腦上完成。
@@ -88,7 +88,7 @@ schemas:
   </div>
 </section>
 
-{%- assign stats_values = "0 位元組|100,000+|16 種格式|最多 5 個階段" | split: "|" -%}
+{%- assign stats_values = "0 位元組|100,000+|16 種格式|4 個階段" | split: "|" -%}
 {%- assign stats_labels = "影像資料的對外傳送量|訓練用圖片資料|支援讀取的格式|偵測流程" | split: "|" -%}
 {% comment %} STATS {% endcomment %}
 <section class="border-b border-hair bg-surface-alt">
@@ -413,7 +413,7 @@ schemas:
 
     <div class="mt-16 grid gap-5 md:grid-cols-3">
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">1</div><h3 class="mb-2 text-[16px] font-bold text-ink">選取影片</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">選取檔案或資料夾，或直接拖放。可一次處理多部影片。</p></div>
-      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">由 AI 偵測</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">依「準備 → 前置處理 → 偵測 → 分析 → 精修馬賽克」的階段進行（不使用馬賽克精修時為 4 個階段）。可一邊查看處理 fps 與剩餘時間一邊等待。</p></div>
+      <div class="card p-6"><div class="numeral mb-3 text-[42px]">2</div><h3 class="mb-2 text-[16px] font-bold text-ink">由 AI 偵測</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">依「準備 → 偵測 → 分析 → 精修馬賽克」的階段進行（不使用馬賽克精修時為 3 個階段）。可一邊查看處理 fps 與剩餘時間一邊等待。</p></div>
       <div class="card p-6"><div class="numeral mb-3 text-[42px]">3</div><h3 class="mb-2 text-[16px] font-bold text-ink">確認後匯出</h3><p class="text-[13.5px] leading-[1.95] text-ink-2">確認並修正偵測結果後，傳送到 Premiere Pro，或匯出燒錄馬賽克的影片。</p></div>
     </div>
   </div>

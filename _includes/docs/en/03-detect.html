@@ -3,9 +3,9 @@ source: _includes/docs/03-detect.html
 hash:
   import: 44b3ad4523bf3679
   detect-options: 11934e2a45a59071
-  detect-mosaic: 6ae6123c351e01d8
+  detect-mosaic: edfc924efcab2dfd
   batch: 4c5afca02395da92
-  detect: f2137fd0a7769b18
+  detect: 992ea0d40a1ae2bf
   queue: ffd9410f19c11593
 {%- endcomment -%}
 <section id="import" class="scroll-mt-24">
@@ -209,7 +209,7 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">Steps</h3>
     <ol>
       <li>In <a href="#detect-options">detection options</a>, turn on "Mosaic" under "Detection targets". In the Desktop app, the body area and face check boxes and the default mosaic settings are disabled, and only mosaic boxes are detected (in the Web app, you can detect it together with body areas and faces)</li>
-      <li>Press "Start". When you detect only "Mosaic", mosaic refinement isn't used, so <a href="#detect">AI detection</a> goes through 4 stages, "Prepare", "Preprocess", "Detect", and "Analyze". "Detect existing mosaic" runs within the "Detect" stage, and progress and time remaining are shown during it too</li>
+      <li>Press "Start". When you detect only "Mosaic", mosaic refinement isn't used, so <a href="#detect">AI detection</a> goes through 3 stages, "Prepare", "Detect", and "Analyze". "Detect existing mosaic" runs within the "Detect" stage, and progress and time remaining are shown during it too</li>
       <li>When detection finishes, press "Edit" on the completion screen to open the <a href="#edit-overview">edit page</a>, and check the areas found, shown as purple polygon boxes (label "Mosaic")</li>
       <li>Correct the boxes if needed. You can move the points of the polygons (<a href="#edit-player">Player and timeline</a>). To change the block size, change it in <a href="#edit-mosaic">Mosaic settings</a> ("Changing the block size" below)</li>
       <li>When you <a href="#edit-encode">export</a>, mosaic is applied over the box areas again. By default, it's reapplied at the block size of the mosaic that was found</li>
@@ -276,14 +276,14 @@ hash:
 <section id="detect" class="scroll-mt-24">
   {% include docs-h2.html kicker="Loading and detection" title="AI detection" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>When you press "Start" in <a href="#detect-options">detection options</a>, AI automatically detects the target objects in the video. Processing goes through 5 stages, "Prepare", "Preprocess", "Detect", "Analyze", and "Refine mosaic", in that order (4 stages when mosaic refinement isn't used). When "Mosaic" is turned on in detection options, "Detect existing mosaic", which looks for mosaic already in the video, is added within the "Detect" stage, and since mosaic refinement isn't used, processing goes through 4 stages. Overall progress and time remaining are shown during it too (<a href="#detect-mosaic">Finding existing mosaic and reapplying it</a>). Overall progress, processing speed (fps), and time remaining are shown. All the stages that will be used are shown from the moment detection starts. You can pause, resume, and cancel processing. When you load several videos, you can check the waiting list in "<a href="#queue">Queue</a>" in the menu bar.</p>
+    <p>When you press "Start" in <a href="#detect-options">detection options</a>, AI automatically detects the target objects in the video. Processing goes through 4 stages, "Prepare", "Detect", "Analyze", and "Refine mosaic", in that order (3 stages when mosaic refinement isn't used). For some videos, a "Preprocess" stage may be added before "Detect". When "Mosaic" is turned on in detection options, "Detect existing mosaic", which looks for mosaic already in the video, is added within the "Detect" stage, and since mosaic refinement isn't used, processing goes through 3 stages. Overall progress and time remaining are shown during it too (<a href="#detect-mosaic">Finding existing mosaic and reapplying it</a>). Overall progress, processing speed (fps), and time remaining are shown. All the stages that will be used are shown from the moment detection starts. You can pause, resume, and cancel processing. When you load several videos, you can check the waiting list in "<a href="#queue">Queue</a>" in the menu bar.</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/detect.webp" alt="The detection progress screen (5-stage stepper + time per step + progress bar)" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">The detection progress screen (stepper + time per step + progress bar. 5 stages when mosaic refinement is used)</figcaption>
+      <img src="/assets/img/screenshots/en/detect.webp" alt="The detection progress screen (4-stage stepper + time per step + progress bar)" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">The detection progress screen (stepper + time per step + progress bar. 4 stages when mosaic refinement is used)</figcaption>
     </figure>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/en/detect-mosaic.webp" alt="The progress screen while detecting only &quot;Mosaic&quot;. The stepper has 4 stages, Prepare, Preprocess, Detect, and Analyze, and the Detect stage is running" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">4 stages when you detect only "Mosaic" (existing mosaic is searched for within the "Detect" stage)</figcaption>
+      <img src="/assets/img/screenshots/en/detect-mosaic.webp" alt="The progress screen while detecting only &quot;Mosaic&quot;. The stepper has 3 stages, Prepare, Detect, and Analyze, and the Detect stage is running" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">3 stages when you detect only "Mosaic" (existing mosaic is searched for within the "Detect" stage)</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">

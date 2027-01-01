@@ -3,9 +3,9 @@ source: _includes/docs/03-detect.html
 hash:
   import: 44b3ad4523bf3679
   detect-options: 11934e2a45a59071
-  detect-mosaic: 6ae6123c351e01d8
+  detect-mosaic: edfc924efcab2dfd
   batch: 4c5afca02395da92
-  detect: f2137fd0a7769b18
+  detect: 992ea0d40a1ae2bf
   queue: ffd9410f19c11593
 {%- endcomment -%}
 <section id="import" class="scroll-mt-24">
@@ -209,7 +209,7 @@ hash:
     <h3 class="mt-6 text-[16px] font-bold text-ink">步驟</h3>
     <ol>
       <li>在<a href="#detect-options">偵測選項</a>的「偵測對象」中開啟「馬賽克」。桌面版會停用身體部位與臉部的勾選以及馬賽克的初始設定，只偵測馬賽克的框（網頁版可與身體部位、臉部一起偵測）</li>
-      <li>按下「開始」。只偵測「馬賽克」時不會進行馬賽克精修，因此 <a href="#detect">AI 偵測</a>會依「準備 → 前置處理 → 偵測 → 分析」4 個階段進行。「偵測既有馬賽克」會在「偵測」階段中進行，這段期間也會顯示進度與剩餘時間</li>
+      <li>按下「開始」。只偵測「馬賽克」時不會進行馬賽克精修，因此 <a href="#detect">AI 偵測</a>會依「準備 → 偵測 → 分析」3 個階段進行。「偵測既有馬賽克」會在「偵測」階段中進行，這段期間也會顯示進度與剩餘時間</li>
       <li>偵測完成後，以完成畫面的「編輯」開啟<a href="#edit-overview">編輯頁面</a>，以紫色的多邊形框（標籤「馬賽克」）確認找到的範圍</li>
       <li>視需要修正框。多邊形的點可以移動（<a href="#edit-player">播放器與時間軸</a>）。若要變更馬賽克格的大小，請在<a href="#edit-mosaic">馬賽克設定</a>中變更（下方的「變更馬賽克格的大小」）</li>
       <li><a href="#edit-encode">匯出</a>後，會在框的範圍上重新套用馬賽克。初始設定會維持找到的馬賽克格大小重新套用</li>
@@ -276,14 +276,14 @@ hash:
 <section id="detect" class="scroll-mt-24">
   {% include docs-h2.html kicker="載入與偵測" title="AI 偵測" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p>在<a href="#detect-options">偵測選項</a>中按下「開始」後，AI 會自動偵測影片中的對象物體。處理會依「準備 → 前置處理 → 偵測 → 分析 → 精修馬賽克」5 個階段進行（不使用馬賽克精修時為 4 個階段）。在偵測選項中開啟「馬賽克」時，會在「偵測」階段中加入尋找既有馬賽克的「偵測既有馬賽克」，且不會進行馬賽克精修，因此依 4 個階段進行。這段期間也會顯示整體進度與剩餘時間（<a href="#detect-mosaic">找出既有馬賽克並重新套用</a>）。畫面會顯示整體進度、處理速度（fps）與剩餘時間。要使用的階段從開始時就會全部顯示。可暫停、繼續或取消處理。載入多部影片時的等候清單，可從選單列的「<a href="#queue">佇列</a>」確認。</p>
+    <p>在<a href="#detect-options">偵測選項</a>中按下「開始」後，AI 會自動偵測影片中的對象物體。處理會依「準備 → 偵測 → 分析 → 精修馬賽克」4 個階段進行（不使用馬賽克精修時為 3 個階段）。視影片而定，「偵測」之前可能會加入「前置處理」階段。在偵測選項中開啟「馬賽克」時，會在「偵測」階段中加入尋找既有馬賽克的「偵測既有馬賽克」，且不會進行馬賽克精修，因此依 3 個階段進行。這段期間也會顯示整體進度與剩餘時間（<a href="#detect-mosaic">找出既有馬賽克並重新套用</a>）。畫面會顯示整體進度、處理速度（fps）與剩餘時間。要使用的階段從開始時就會全部顯示。可暫停、繼續或取消處理。載入多部影片時的等候清單，可從選單列的「<a href="#queue">佇列</a>」確認。</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/detect.webp" alt="偵測進度畫面（5 階段步驟指示器 + 各步驟所需時間 + 進度列）" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">偵測進度畫面（步驟指示器 + 各步驟所需時間 + 進度列。使用馬賽克精修時為 5 個階段）</figcaption>
+      <img src="/assets/img/screenshots/zh-tw/detect.webp" alt="偵測進度畫面（4 階段步驟指示器 + 各步驟所需時間 + 進度列）" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">偵測進度畫面（步驟指示器 + 各步驟所需時間 + 進度列。使用馬賽克精修時為 4 個階段）</figcaption>
     </figure>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/zh-tw/detect-mosaic.webp" alt="只偵測「馬賽克」時的進度畫面。步驟指示器為準備、前置處理、偵測、分析 4 個階段，正在執行偵測階段" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">只偵測「馬賽克」時為 4 個階段（在「偵測」階段中尋找既有馬賽克）</figcaption>
+      <img src="/assets/img/screenshots/zh-tw/detect-mosaic.webp" alt="只偵測「馬賽克」時的進度畫面。步驟指示器為準備、偵測、分析 3 個階段，正在執行偵測階段" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">只偵測「馬賽克」時為 3 個階段（在「偵測」階段中尋找既有馬賽克）</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">

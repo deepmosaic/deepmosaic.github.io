@@ -199,7 +199,7 @@
     <h3 class="mt-6 text-[16px] font-bold text-ink">手順</h3>
     <ol>
       <li><a href="#detect-options">検出オプション</a>の「検出対象」で「モザイク」を ON にします。デスクトップ版では、局部・顔のチェックとモザイクの初期設定が無効になり、モザイクの枠だけを検出します（Web 版は局部・顔と一緒に検出できます）</li>
-      <li>「開始」を押します。「モザイク」だけで検出するときはモザイクの精緻化を行わないため、<a href="#detect">AI検出</a>は「準備 → 前処理 → 検出 → 解析」の 4 段で進みます。「検出」の段の中で「既存のモザイクを検出」を行い、その間も進み具合と残り時間が表示されます</li>
+      <li>「開始」を押します。「モザイク」だけで検出するときはモザイクの精緻化を行わないため、<a href="#detect">AI検出</a>は「準備 → 検出 → 解析」の 3 段で進みます。「検出」の段の中で「既存のモザイクを検出」を行い、その間も進み具合と残り時間が表示されます</li>
       <li>検出が終わったら、完了の画面の「編集する」で<a href="#edit-overview">編集ページ</a>を開き、見つかった範囲を紫の多角形の枠（ラベル「モザイク」）で確認します</li>
       <li>必要なら枠を直します。多角形の点は動かせます（<a href="#edit-player">プレイヤーとタイムライン</a>）。粒の大きさを変えたいときは、<a href="#edit-mosaic">モザイク設定</a>で変えます（下の「粒の大きさを変える」）</li>
       <li><a href="#edit-encode">書き出す</a>と、枠の範囲に上からモザイクがかけ直されます。初期設定では、見つけたモザイクの粒の大きさのままかけ直します</li>
@@ -266,14 +266,14 @@
 <section id="detect" class="scroll-mt-24">
   {% include docs-h2.html kicker="読み込みと検出" title="AI検出" %}
   <div class="rich-prose pt-1.5 text-[14.5px] leading-[2.1] text-ink-2">
-    <p><a href="#detect-options">検出オプション</a>で「開始」を押すと、AIが動画内の対象物体を自動検出します。処理は「準備 → 前処理 → 検出 → 解析 → モザイクの精緻化」の 5 段階（モザイクの精緻化を使わないときは 4 段階）で進みます。検出オプションの「モザイク」を ON にしたときは、「検出」の段の中に、すでにかかっているモザイクを探す「既存のモザイクを検出」が加わり、モザイクの精緻化は行わないので 4 段階で進みます。この間も全体の進み具合と残り時間が表示されます（<a href="#detect-mosaic">すでにかかっているモザイクを見つけて、かけ直す</a>）。全体進捗・処理速度（fps）・残り時間が表示されます。使う段は開始した時点から全部表示されます。処理の一時停止・再開・キャンセルができます。複数の動画を読み込んだ場合の待ち行列は、メニューバーの「<a href="#queue">キュー</a>」で確認できます。</p>
+    <p><a href="#detect-options">検出オプション</a>で「開始」を押すと、AIが動画内の対象物体を自動検出します。処理は「準備 → 検出 → 解析 → モザイクの精緻化」の 4 段階（モザイクの精緻化を使わないときは 3 段階）で進みます。動画によっては、「検出」の前に「前処理」の段が加わることがあります。検出オプションの「モザイク」を ON にしたときは、「検出」の段の中に、すでにかかっているモザイクを探す「既存のモザイクを検出」が加わり、モザイクの精緻化は行わないので 3 段階で進みます。この間も全体の進み具合と残り時間が表示されます（<a href="#detect-mosaic">すでにかかっているモザイクを見つけて、かけ直す</a>）。全体進捗・処理速度（fps）・残り時間が表示されます。使う段は開始した時点から全部表示されます。処理の一時停止・再開・キャンセルができます。複数の動画を読み込んだ場合の待ち行列は、メニューバーの「<a href="#queue">キュー</a>」で確認できます。</p>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/detect.webp" alt="検出進捗画面（5段階ステッパー + ステップごとの所要時間 + 進捗バー）" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">検出進捗画面（ステッパー + ステップごとの所要時間 + 進捗バー。モザイクの精緻化を使うときは 5 段）</figcaption>
+      <img src="/assets/img/screenshots/detect.webp" alt="検出進捗画面（4段階ステッパー + ステップごとの所要時間 + 進捗バー）" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">検出進捗画面（ステッパー + ステップごとの所要時間 + 進捗バー。モザイクの精緻化を使うときは 4 段）</figcaption>
     </figure>
     <figure class="my-4">
-      <img src="/assets/img/screenshots/detect-mosaic.webp" alt="「モザイク」だけで検出している進捗画面。準備・前処理・検出・解析の 4 段のステッパーで、検出の段を実行中" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
-      <figcaption class="mt-2 text-[12.5px] text-ink-4">「モザイク」だけで検出するときは 4 段（「検出」の段の中で既存のモザイクを探します）</figcaption>
+      <img src="/assets/img/screenshots/detect-mosaic.webp" alt="「モザイク」だけで検出している進捗画面。準備・検出・解析の 3 段のステッパーで、検出の段を実行中" width="1280" height="800" loading="lazy" decoding="async" class="w-full rounded-[10px] border border-edge">
+      <figcaption class="mt-2 text-[12.5px] text-ink-4">「モザイク」だけで検出するときは 3 段（「検出」の段の中で既存のモザイクを探します）</figcaption>
     </figure>
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
