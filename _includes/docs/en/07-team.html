@@ -2,7 +2,7 @@
 source: _includes/docs/07-team.html
 hash:
   _head: 4c6f3cd5b77d47d5
-  team: 38089102a8ed04e5
+  team: 2c66f1d7bed22abf
 {%- endcomment -%}
 {%- assign ent = site.data.plans.tiers | where: "code", "enterprise" | first -%}
 {%- assign ent_t = site.data.l10n[page.lang].plans.tiers.enterprise -%}
@@ -51,11 +51,11 @@ hash:
     <div class="kv my-3.5" style="--kv-label-w: 200px">
       <div class="kv-row">
         <div class="kv-key">Each invite also uses one account</div>
-        <div class="kv-val">Accounts are counted as "joined members + invites that haven't expired". When there aren't enough available, "You need N more seats." appears and you can't invite anyone. Press "Add seats" to go to "Seats"; after you add them, you return to the invite with what you entered still there. You can also free up accounts by revoking invites you don't need</div>
+        <div class="kv-val">Accounts are counted as "joined members + invites that haven't expired". When there aren't enough available, "You need N more seats." appears (if none are available at all, "No seats are available." appears even before you enter anyone) and you can't send the invites. Press "Add seats" to go to "Seats"; after you add them, you return to the invite with what you entered still there. You can also free up accounts by revoking invites you don't need</div>
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">When a reduction is scheduled</div>
-        <div class="kv-val">While a reduction in the number of accounts is scheduled, availability is counted with the number after the reduction. When none are available, "No seats are available because a reduction to N is scheduled." appears. You can cancel the scheduled reduction in "Seats" (see "Seats (adding and reducing)" below)</div>
+        <div class="kv-val">While a reduction in the number of accounts is scheduled, availability is counted with the number after the reduction. When the reduction leaves none available, "No seats are available because a reduction to N is scheduled." appears even before you enter anyone to invite. You can cancel the scheduled reduction in "Seats" (see "Seats (adding and reducing)" below)</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">If the email couldn't be sent</div>
@@ -102,7 +102,7 @@ hash:
     <ol>
       <li>Open the link in the verification email you received</li>
       <li>Press "I've verified" in the notice. When you join the organization, "Joined the organization" appears ("Joined as an admin" if you were invited as an admin). If "It hasn't been verified yet. Open the link in the email, then try again." appears, open the link, then press it again</li>
-      <li>If you can't find the verification email, press "Resend verification email". "Sent a verification email. Check the inbox for X." appears. To send again, wait until the seconds shown on the button ("Resent (N seconds left)") have passed</li>
+      <li>If you can't find the verification email, press "Resend verification email". "Sent a verification email. Check the inbox for X." appears. There's a limit on how many can be sent per day, so if "You can't resend right now. …" appears, try again tomorrow or later</li>
     </ol>
     <p>If "It's verified. Sign out, then sign in again." appears, sign in again to join. If "Couldn't find an organization invite you can join. Check with the person who invited you." appears, the invite has been revoked or has expired. Ask your admin to resend it. You can close the notice with "×" at the right end.</p>
 
@@ -212,6 +212,7 @@ hash:
       </div>
     </div>
     <p>For organizations that previously subscribed by credit card, instead of the preview, "Change seats" and "Payment method and receipts", which opens the payment portal (change the payment method, view receipts, cancel), are shown. On some of these contracts, a reduction also takes effect right away. When a change takes effect is shown below the input field.</p>
+    <p>If the number of seats can't be changed under your contract, such as during a free period or after a cancellation date is set, the screen tells you so.</p>
 
     <h3 class="mt-6 text-[16px] font-bold text-ink">Invoices (viewing and PDF)</h3>
     <p><strong>Only admins can open</strong> "Organization management" &gt; "Invoices". The list of invoices appears below the payment method and the date of the next renewal. We also send invoices by email.</p>
@@ -222,7 +223,7 @@ hash:
       </div>
       <div class="kv-row kv-alt">
         <div class="kv-key">Status</div>
-        <div class="kv-val">One of "Upcoming", "Awaiting payment", or "Payment confirmed". "Awaiting payment" comes with the payment due date. When we confirm your payment, the status changes to "Payment confirmed"</div>
+        <div class="kv-val">One of "Upcoming", "Awaiting payment", or "Payment confirmed". "Awaiting payment" comes with the payment due date. After that date, it turns red and "Past the due date X" appears. When we confirm your payment, the status changes to "Payment confirmed"</div>
       </div>
       <div class="kv-row">
         <div class="kv-key">View</div>

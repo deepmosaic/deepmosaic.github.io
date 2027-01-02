@@ -200,15 +200,15 @@ test('「請求書」の節に一覧の列・状態 3 種・さらに読み込�
 /** 言語ごとの、節に在る画面の語と、今の画面に無い名前。 */
 const SCREEN_WORDS = {
 	'': {
-		has: ['「メンバーを招待」', '「氏名（任意）」', '「検出できる最大時間」', '「招待する人を追加」', '「N 人を招待する」', '「アカウント数を増やす」', '「時間を決める」', '「元に戻す」', '「N に増やす」', '「N に減らす」', '「予約を取り消す」', '「次回の請求書のプレビュー」', '「組織の今月」', '「あなたの今月」', '「メンバー別」', '「もう一度試す」'],
+		has: ['「メンバーを招待」', '「氏名（任意）」', '「検出できる最大時間」', '「招待する人を追加」', '「N 人を招待する」', '「アカウント数を増やす」', '「時間を決める」', '「元に戻す」', '「N に増やす」', '「N に減らす」', '「予約を取り消す」', '「次回の請求書のプレビュー」', '「組織の今月」', '「あなたの今月」', '「メンバー別」', '「もう一度試す」', '「アカウント数が N 足りません。」', '「アカウント数に空きがありません。」', '「減らす予約（N）があるため、空きがありません。」', '「いまは再送できません。…」', '「期限 〇〇 を過ぎています」'],
 		stale: ['参加中」', '「請求」', '「権限」の', '「再読み込み」', '当期の利用量'],
 	},
 	'en/': {
-		has: ['"Invite members"', '"Name (optional)"', '"Maximum detection time"', '"Add another person to invite"', '"Invite N people"', '"Add seats"', '"Set hours"', '"Undo"', '"Increase to N"', '"Decrease to N"', '"Cancel reduction"', '"Preview of the next invoice"', '"This month\'s organization usage"', '"Your usage this month"', '"By member"', '"Try again"'],
+		has: ['"Invite members"', '"Name (optional)"', '"Maximum detection time"', '"Add another person to invite"', '"Invite N people"', '"Add seats"', '"Set hours"', '"Undo"', '"Increase to N"', '"Decrease to N"', '"Cancel reduction"', '"Preview of the next invoice"', '"This month\'s organization usage"', '"Your usage this month"', '"By member"', '"Try again"', '"You need N more seats."', '"No seats are available."', '"No seats are available because a reduction to N is scheduled."', '"You can\'t resend right now. …"', '"Past the due date X"'],
 		stale: ['"Joined as Admin"', '"Joined as Member"', '"Billing"', '"Permissions"', '"Reload"', 'Usage this period'],
 	},
 	'zh-tw/': {
-		has: ['「邀請成員」', '「姓名（選填）」', '「可偵測的最長時間」', '「新增要邀請的人」', '「邀請 N 人」', '「增加帳號數」', '「設定時數」', '「復原」', '「增加至 N」', '「減少至 N」', '「取消預約」', '「下次請款單預覽」', '「組織本月的用量」', '「您本月的用量」', '「依成員」', '「再試一次」'],
+		has: ['「邀請成員」', '「姓名（選填）」', '「可偵測的最長時間」', '「新增要邀請的人」', '「邀請 N 人」', '「增加帳號數」', '「設定時數」', '「復原」', '「增加至 N」', '「減少至 N」', '「取消預約」', '「下次請款單預覽」', '「組織本月的用量」', '「您本月的用量」', '「依成員」', '「再試一次」', '「帳號數還差 N 個。」', '「沒有可用的帳號數。」', '「由於已預約減為 N 個，沒有可用的帳號數。」', '「目前無法重新傳送。…」', '「已超過期限 〇〇」'],
 		stale: ['身分加入」或', '「帳單」', '「重新載入」', '本期用量'],
 	},
 }
